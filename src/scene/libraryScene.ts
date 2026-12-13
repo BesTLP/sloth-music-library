@@ -346,8 +346,11 @@ export class LibraryScene {
     const aspect = w / Math.max(1, h);
     const vFov = THREE.MathUtils.degToRad(this.camera.fov);
 
-    const topChrome = 66;
-    const botChrome = 92;
+    const mastEl = document.querySelector<HTMLElement>('.mast');
+    const timelineEl = document.querySelector<HTMLElement>('.timeline');
+    const topChrome = mastEl ? mastEl.getBoundingClientRect().height || 84 : 84;
+    const botChrome =
+      timelineEl && !timelineEl.hidden ? timelineEl.getBoundingClientRect().height || 112 : 112;
     const visibleFracH = Math.max(0.55, (h - topChrome - botChrome) / Math.max(1, h));
     const centerBiasY = ((botChrome - topChrome) / 2 / Math.max(1, h)) * totalH * 1.15;
 
