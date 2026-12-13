@@ -469,7 +469,7 @@ const float LIFT_DIP_Z = 0.041;
 const float LIFT_MID_X = 0.72;
 const float LIFT_MID_Z = 0.048;
 const float LIFT_EDGE_Z = 0.033;
-const float WRINKLE_AMP = 0.13;
+const float WRINKLE_AMP = 0.045;
 
 uniform float uDir;
 uniform float uFoldActive;
@@ -526,9 +526,10 @@ vec3 evalBookSheet(vec2 uv, float noise, out float creaseU, out vec3 analyticN) 
   float u = dSigned + HALF_PI_VAL * uRadius;
   creaseU = u;
 
-  // Smoothly blend resting arch down to 0 right as the paper enters the curl lip (C1 seamless transition!)
-  float approachFlat = smoothstep(-0.22, -0.01, u);
-  float baseZ = (lift + wrinkle * 0.45) * (1.0 - approachFlat);
+  // CRITICAL Z-SEPARATION FIX:
+  // Ride the unfolded sheet, cylindrical roll, and folded flap strictly ABOVE the max resting dome + wrinkle
+  // of every stationary sheet underneath -> 100% ZERO underlying page slice-through at every curl angle!
+  float baseZ = max(lift + wrinkle, lift + 0.018);
 
   vec3 p;
   if (u <= 0.0) {
@@ -536,14 +537,19 @@ vec3 evalBookSheet(vec2 uv, float noise, out float creaseU, out vec3 analyticN) 
     analyticN = vec3(0.0, 0.0, uDir);
   } else if (uRadius > 1e-4 && u < PI_VAL * uRadius) {
     float theta = u / uRadius;
+    float frac = theta / PI_VAL;
     vec2 xy = basePos + (uRadius * sin(theta) - u) * uFoldN;
-    float z = uRadius * (1.0 - cos(theta));
+    float destDomeZ = sheetRestingLift(clamp(abs(xy.x), 0.0, 1.0)) * uBulgeScale + 0.022;
+    float supportZ = mix(baseZ, max(baseZ, destDomeZ), smoothstep(0.0, 0.60, frac));
+    float flapPad = 0.004 * smoothstep(0.60, 1.0, frac);
+    float z = supportZ + uRadius * (1.0 - cos(theta)) + flapPad;
     p = vec3(xy, z);
     analyticN = normalize(vec3(-sin(theta) * uFoldN, cos(theta))) * uDir;
   } else {
     vec2 xy = basePos + (PI_VAL * uRadius - 2.0 * u) * uFoldN;
-    // Slight paper-thickness clearance (+0.004) guarantees folded flap NEVER z-fights with unfolded base!
-    float z = 2.0 * uRadius + 0.004;
+    float destDomeZ = sheetRestingLift(clamp(abs(xy.x), 0.0, 1.0)) * uBulgeScale + 0.022;
+    float supportZ = max(baseZ, destDomeZ);
+    float z = supportZ + 2.0 * uRadius + 0.004;
     p = vec3(xy, z);
     analyticN = vec3(0.0, 0.0, -uDir);
   }
@@ -603,7 +609,7 @@ function createHybridSheetMaterial(
           float cU0, cUx, cUy;
           vec3 aN0, aNx, aNy;
           vec3 sheetP = evalBookSheet(uv, aNoise.x, cU0, aN0);
-          if (uFoldActive > 0.5 && cU0 > -0.05) {
+          if (uFoldActive > 0.5 && cU0 >= 0.0) {
             // Exact smooth analytic cylinder normal across the curling ridge & flap (zero stair-stepping!)
             objectNormal = aN0;
           } else {
@@ -611,7 +617,10 @@ function createHybridSheetMaterial(
             vec2 sheetStep = vec2(NORMAL_EPSILON, NORMAL_EPSILON / SHEET_ASPECT);
             vec3 sheetPx = evalBookSheet(uv + vec2(sheetStep.x, 0.0), aNoise.y, cUx, aNx);
             vec3 sheetPy = evalBookSheet(uv + vec2(0.0, sheetStep.y), aNoise.z, cUy, aNy);
-            objectNormal = normalize(cross(sheetPx - sheetP, sheetPy - sheetP));
+            vec3 fdN = normalize(cross(sheetPx - sheetP, sheetPy - sheetP));
+            objectNormal = uFoldActive > 0.5
+              ? normalize(mix(fdN, aN0, smoothstep(-0.05, 0.0, cU0)))
+              : fdN;
           }`
         )
         .replace(
@@ -1796,13 +1805,14 @@ export class ConicalBookReader {
       }
 
       const u = s.uniforms;
-      const activeLiftGap = s.active ? 0.004 : 0.0;
       u.uFlipProgress.value = s.progress;
       u.uWrinkleSide.value = -Math.cos(s.progress * PI);
       u.uBulgeScale.value = bulgeScale;
       u.uWrinkleScale.value = wrinkleScale;
-      u.uStackLift.value = effectiveLift;
-      u.uStackGap.value = SHEET_GAP * sheetsUnder(i, count, s.progress) + activeLiftGap;
+      u.uStackLift.value = s.active ? 1.0 : effectiveLift;
+      u.uStackGap.value = s.active
+        ? SHEET_GAP * count + 0.014
+        : SHEET_GAP * sheetsUnder(i, count, s.progress);
 
       if (this.flightMode === 'closing-pages' || s.isHardcover) {
         // Hardcover Front/Back covers & closing sequence use clean rigid spine-hinge rotation!

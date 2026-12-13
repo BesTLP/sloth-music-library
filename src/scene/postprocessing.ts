@@ -50,11 +50,11 @@ export function createPostPipeline(
   composer.addPass(renderPass);
 
   const n8aoPass = new N8AOPostPass(scene, camera, width, height);
-  // Crisp neutral charcoal crevice occlusion (zero brown/yellow cast!)
-  n8aoPass.configuration.color = new THREE.Color('#08090c');
+  // Deep BG3 obsidian crevice occlusion between volumes
+  n8aoPass.configuration.color = new THREE.Color('#050408');
   n8aoPass.configuration.aoRadius = 0.095;
   n8aoPass.configuration.distanceFalloff = 1.15;
-  n8aoPass.configuration.intensity = 2.15;
+  n8aoPass.configuration.intensity = 2.25;
   n8aoPass.configuration.denoiseRadius = 10;
   n8aoPass.configuration.denoiseSamples = 6;
   n8aoPass.configuration.gammaCorrection = false;
@@ -62,9 +62,9 @@ export function createPostPipeline(
 
   const bloomEffect = new BloomEffect({
     mipmapBlur: true,
-    luminanceThreshold: 1.22,
+    luminanceThreshold: 1.12,
     luminanceSmoothing: 0.28,
-    intensity: 0.22,
+    intensity: 0.28,
   });
 
   const toneMappingEffect = new ToneMappingEffect({
@@ -73,8 +73,8 @@ export function createPostPipeline(
 
   const vignetteEffect = new VignetteEffect({
     eskil: false,
-    offset: 0.28,
-    darkness: 0.34,
+    offset: 0.26,
+    darkness: 0.38,
   });
 
   const smaaEffect = new SMAAEffect({

@@ -23,38 +23,91 @@ interface ComposerMetaSeed {
   matchEn: string[];
 }
 
-/**
- * Approved Minimalist Gallery Palette (neutral chalk white, matte graphite, cool stone,
- * slate navy, muted pine, restrained oxblood — ZERO yellow/ochre cast!).
- */
-const MINIMAL_COMPOSER_PALETTE = [
-  '#ecebe6', // Gallery Chalk White
-  '#23262c', // Matte Graphite Obsidian
-  '#d9dad6', // Cool Architectural Stone
-  '#6c2e2e', // Restrained Editorial Oxblood
-  '#2c3c4b', // Deep Slate Navy
-  '#adb0ad', // Minimalist Concrete Grey
-  '#1c1e22', // Pure Matte Ink
-  '#f2f1ed', // Crisp Alabaster Paper
-  '#4e545c', // Smoked Pewter
-  '#2d3e38', // Deep Muted Pine
-  '#c6c5c0', // Soft Dove Grey
-  '#4a2d36', // Muted Plum Charcoal
-  '#3c4d5b', // Nordic Steel Blue
-  '#e3e2dd', // Pale Limestone
-  '#2e464a', // Deep Petrol Slate
-  '#7c3935', // Muted Terracotta Clay
-  '#8c9094', // Neutral Fog Grey
-  '#eeede9', // Clean Gallery White
-  '#242c38', // Midnight Slate
-  '#3b3e3d', // Charcoal Basalt
-  '#b9b8b2', // Warm-Neutral Linen Grey
-  '#5c2d2e', // Dark Burgundy
-  '#313e4a', // Cool Indigo Slate
-  '#d3d4d0', // Pale Mist Stone
-];
+interface EraStylePreset {
+  spines: string[];
+  lightIndices?: number[];
+  goldDark: string;
+  goldLight: string;
+  inkDark: string;
+  inkLight: string;
+  binding: 'leather' | 'cloth' | 'quarter' | 'artboard';
+  raisedBands: number;
+  edgeFinish: 'gilt' | 'aged' | 'deckle' | 'cream';
+}
 
-const LIGHT_COMPOSER_INDICES = new Set([0, 2, 5, 7, 10, 13, 17, 20, 23]);
+/**
+ * Researched Western Classical Music Era Aesthetics harmonized within Baldur's Gate 3 Obsidian & Antique Gold:
+ *  0 Medieval    — Gothic illuminated manuscripts: cathedral obsidian, ruby oxblood, stained-glass sapphire + heavy gold leaf
+ *  1 Renaissance — Venetian velvet & humanism: crimson velvet, cypress olive, Tuscan umber, royal plum + Venetian gold
+ *  2 Baroque     — Chiaroscuro imperial courts: pitch ebony, royal burgundy, court navy, emerald damask + radiant royal gold
+ *  3 Classical   — Enlightenment Neoclassicism: Wedgwood slate blue, marble alabaster, sage & pewter + restrained champagne gold
+ *  4 Romantic    — Sublime nocturne & passion: stormy indigo, blood-velvet crimson, twilight plum, misty pine + burnished brass
+ *  5 Modern 20th — Bauhaus / Impressionist twilight: jet obsidian, industrial graphite, petrol teal, Bauhaus vermilion, titanium stone
+ */
+const ERA_BG3_STYLES: Record<number, EraStylePreset> = {
+  0: {
+    spines: ['#17151a', '#43181e', '#162238', '#251f1b', '#26232b'],
+    goldDark: '#d8b366',
+    goldLight: '#8a6830',
+    inkDark: '#f3e4c2',
+    inkLight: '#19171b',
+    binding: 'leather',
+    raisedBands: 5,
+    edgeFinish: 'gilt',
+  },
+  1: {
+    spines: ['#561e24', '#1d3027', '#37241a', '#311c2b', '#202832'],
+    goldDark: '#d9b56c',
+    goldLight: '#8a6830',
+    inkDark: '#f4e8cd',
+    inkLight: '#19171b',
+    binding: 'cloth',
+    raisedBands: 4,
+    edgeFinish: 'gilt',
+  },
+  2: {
+    spines: ['#121116', '#4c151c', '#132033', '#122923', '#1d1816'],
+    goldDark: '#eccb7e',
+    goldLight: '#947133',
+    inkDark: '#f8ebd0',
+    inkLight: '#161418',
+    binding: 'leather',
+    raisedBands: 5,
+    edgeFinish: 'gilt',
+  },
+  3: {
+    spines: ['#283c4e', '#23262c', '#dedad0', '#253631', '#363b42'],
+    lightIndices: [2],
+    goldDark: '#d0b376',
+    goldLight: '#8c6d3b',
+    inkDark: '#f1eadc',
+    inkLight: '#19181b',
+    binding: 'cloth',
+    raisedBands: 0,
+    edgeFinish: 'cream',
+  },
+  4: {
+    spines: ['#182034', '#4b1720', '#2b1d2f', '#172924', '#242730'],
+    goldDark: '#d3aa60',
+    goldLight: '#8a6832',
+    inkDark: '#f2e5cb',
+    inkLight: '#18171c',
+    binding: 'leather',
+    raisedBands: 4,
+    edgeFinish: 'gilt',
+  },
+  5: {
+    spines: ['#121317', '#1b353e', '#282b33', '#5e201f', '#cbc8bf'],
+    lightIndices: [4],
+    goldDark: '#d4c298',
+    goldLight: '#7a6138',
+    inkDark: '#f2ede2',
+    inkLight: '#141519',
+    binding: 'artboard',
+    raisedBands: 0,
+    edgeFinish: 'cream',
+  },
+};
 
 const COMPOSER_SEEDS: ComposerMetaSeed[] = [
   {
@@ -891,11 +944,12 @@ export function buildComposerCatalog(manifest: ScoresManifestData = cachedManife
         ? `${seed.birthYear}–`
         : `c. ${seed.birthYear}`;
 
-    const pIdx = (idx * 5 + Math.floor(idx / 12) * 3) % MINIMAL_COMPOSER_PALETTE.length;
-    const spineColor = MINIMAL_COMPOSER_PALETTE[pIdx];
-    const isLight = LIGHT_COMPOSER_INDICES.has(pIdx);
-    const ink = isLight ? '#1f2125' : '#f4f3ef';
-    const accentGold = isLight ? '#6f6d68' : '#d2cec6';
+    const eraStyle = ERA_BG3_STYLES[seed.era] ?? ERA_BG3_STYLES[2];
+    const eraSlot = idx % eraStyle.spines.length;
+    const spineColor = eraStyle.spines[eraSlot];
+    const isLight = Boolean(eraStyle.lightIndices?.includes(eraSlot));
+    const ink = isLight ? eraStyle.inkLight : eraStyle.inkDark;
+    const accentGold = isLight ? eraStyle.goldLight : eraStyle.goldDark;
     const resolvedPortraitUrl = seed.portraitUrl || (seed.portraitKey ? getArtUrl(seed.portraitKey) : undefined);
 
     return {
@@ -932,6 +986,7 @@ export function computeComposerBookSpec(composer: ComposerProfile): PhysicalBook
 
   const height = Number((0.274 + hash01(composer.index + 11, 2) * 0.012).toFixed(4));
   const depth = Number((0.198 + hash01(composer.index + 17, 5) * 0.012).toFixed(4));
+  const eraStyle = ERA_BG3_STYLES[composer.era] ?? ERA_BG3_STYLES[2];
 
   return {
     id: composer.id,
@@ -940,16 +995,16 @@ export function computeComposerBookSpec(composer: ComposerProfile): PhysicalBook
     depth,
     boardThick: 0.0028,
     overhang: 0.0034,
-    bindingKind: composer.index % 3 === 0 ? 'cloth' : 'leather',
-    edgeFinish: composer.scores.length >= 3 ? 'gilt' : 'cream',
-    raisedBands: composer.scores.length >= 3 ? 4 : 0,
-    bandHeight: composer.scores.length >= 3 ? 0.0018 : 0,
+    bindingKind: eraStyle.binding,
+    edgeFinish: eraStyle.edgeFinish,
+    raisedBands: eraStyle.raisedBands,
+    bandHeight: eraStyle.raisedBands > 0 ? 0.0018 : 0,
     headbandPrimary: composer.spineColor,
     headbandSecondary: composer.accentGold,
-    spineFlair: composer.index % 4,
+    spineFlair: composer.era,
     coverStyle: 'portrait',
     zStagger: 0,
     microTilt: 0,
-    wearAmount: 0.16,
+    wearAmount: composer.era <= 1 ? 0.34 : 0.18,
   };
 }

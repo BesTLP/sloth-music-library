@@ -61,17 +61,17 @@ export function createLibraryLighting(
 ): LibraryLighting {
   RectAreaLightUniformsLib.init();
 
-  // Crisp neutral gallery HDRI speculars (restrained intensity so zero yellow tint bleeds onto neutral covers!)
+  // Baldur's Gate 3 Obsidian-Gold Studio HDRI (restrained so obsidian leather stays deep & gold foil gleams!)
   scene.environment = pbr.envMap;
-  scene.environmentIntensity = 0.28;
-  scene.background = new THREE.Color('#101114');
+  scene.environmentIntensity = 0.36;
+  scene.background = new THREE.Color('#0b0a0e');
 
-  // Pure neutral architectural museum ambient fill
-  const hemi = new THREE.HemisphereLight('#f5f7fb', '#21242b', 0.68);
+  // Deep obsidian floor bounce + clean archival gallery sky fill (zero muddy yellow wash!)
+  const hemi = new THREE.HemisphereLight('#f4f1ea', '#191720', 0.58);
   scene.add(hemi);
 
-  // 1. Primary Neutral Gallery Daylight (matches ConicalBookReader daylight temperature 1:1 -> zero spine/cover shift!)
-  const shelfSun = new THREE.DirectionalLight('#fcfbf9', 2.55);
+  // 1. Primary Crisp Archival Daylight (matches ConicalBookReader 1:1 -> true era colors + zero spine/cover shift!)
+  const shelfSun = new THREE.DirectionalLight('#faf7f0', 2.65);
   shelfSun.position.set(-3.4, 3.2, 4.4);
   shelfSun.target.position.set(0.05, -0.05, -0.05);
   shelfSun.castShadow = true;
@@ -91,20 +91,20 @@ export function createLibraryLighting(
   const goboGroup = createWindowMullionGobo(shelfSun.position, shelfSun.target.position);
   scene.add(goboGroup);
 
-  // 2. Soft Neutral Studio Softbox Fill (elongated silky specular gleam along curved spines)
-  const warmBounce = new THREE.RectAreaLight('#edf1f7', 0.78, 3.8, 1.9);
+  // 2. Soft Champagne-Ivory Side Softbox (catches silky specular curves & metallic gold foil along spines)
+  const warmBounce = new THREE.RectAreaLight('#ede8dd', 0.72, 3.8, 1.9);
   warmBounce.position.set(1.65, -0.35, 2.35);
   warmBounce.lookAt(-0.1, 0, 0);
   scene.add(warmBounce);
 
-  // Clean overhead gallery skylight grazing top page edges & raised spine bands
-  const topGalleryWash = new THREE.RectAreaLight('#f7f8fa', 0.54, 3.2, 0.42);
+  // 3. Subtle Gilded Royal-Gold Overhead Rim Wash grazing gilt top page edges & raised spine bands
+  const topGalleryWash = new THREE.RectAreaLight('#f0d794', 0.68, 3.2, 0.44);
   topGalleryWash.position.set(-0.1, 1.38, 1.15);
   topGalleryWash.lookAt(0, -0.1, -0.05);
   scene.add(topGalleryWash);
 
-  // Subtle neutral white gallery accent spotlight
-  const sunbeamSpot = new THREE.SpotLight('#ffffff', 1.85, 6.5, Math.PI * 0.28, 0.90, 1.4);
+  // 4. Crisp Museum Relic Center Spotlight illuminating the active front arc
+  const sunbeamSpot = new THREE.SpotLight('#fffbf2', 1.95, 6.5, Math.PI * 0.28, 0.90, 1.4);
   sunbeamSpot.position.set(-1.55, 1.35, 1.95);
   sunbeamSpot.target.position.set(-0.15, 0.14, -0.05);
   scene.add(sunbeamSpot);

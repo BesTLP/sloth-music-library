@@ -734,11 +734,26 @@ function drawPortraitCropped(
 const ERA_CN = ['中世纪', '文艺复兴', '巴洛克', '古典主义', '浪漫主义', '二十世纪'];
 const ERA_EN = ['MEDIEVAL', 'RENAISSANCE', 'BAROQUE', 'CLASSICAL', 'ROMANTIC', 'MODERN'];
 
+function isLightHex(hex: string): boolean {
+  const [r, g, b] = hexToRgb(hex);
+  return 0.299 * r + 0.587 * g + 0.114 * b > 152;
+}
+
+function drawDiamond(ctx: CanvasRenderingContext2D, cx: number, cy: number, rx: number, ry = rx * 1.25) {
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - ry);
+  ctx.lineTo(cx + rx, cy);
+  ctx.lineTo(cx, cy + ry);
+  ctx.lineTo(cx - rx, cy);
+  ctx.closePath();
+  ctx.fill();
+}
+
 /**
- * Minimalist Gallery Spine for a Composer Volume:
- *  - Approved neutral architectural palette (exact spineColor + crisp high-contrast ink)
- *  - Circular Portrait Medallion at top of spine (or clean serif monogram when portrait is pending AI backfill)
- *  - Crisp Vertical Composer Name + Birth Year
+ * Baldur's Gate 3 Black-Gold Era-Specific Spine for a Composer Volume:
+ *  - Distinct art-history ornaments per Western classical music era (0 Medieval .. 5 Modern)
+ *  - Synchronized Albedo + Metallic Gold Foil mask so gilded collar fillets & rings catch live 3D light!
+ *  - Circular Portrait Medallion + Crisp Vertical Composer Name + Birth Year
  */
 export function generateComposerSpineMaps(
   composer: ComposerProfile,
@@ -755,73 +770,184 @@ export function generateComposerSpineMaps(
   canvas.height = h;
   const a = canvas.getContext('2d')!;
 
+  const mCanvas = document.createElement('canvas');
+  mCanvas.width = w;
+  mCanvas.height = h;
+  const m = mCanvas.getContext('2d')!;
+
   const albedo = new THREE.CanvasTexture(canvas);
   albedo.colorSpace = THREE.SRGBColorSpace;
   albedo.anisotropy = pbr.maxAnisotropy;
 
-  const isLightInk = composer.ink !== '#1f2125' && composer.ink !== '#2c1f14';
-  const textColor = isLightInk ? '#f4f3ef' : '#1f2125';
-  const trimColor = composer.accentGold || (isLightInk ? '#d2cec6' : '#6f6d68');
+  const metalness = new THREE.CanvasTexture(mCanvas);
+  metalness.colorSpace = THREE.NoColorSpace;
+  metalness.anisotropy = pbr.maxAnisotropy;
+
+  const isLightCover = isLightHex(composer.spineColor);
+  const textColor = composer.ink || (isLightCover ? '#19181b' : '#f3e8d2');
+  const trimColor = composer.accentGold || (isLightCover ? '#8c6d3b' : '#d8b366');
+  const era = composer.era;
+  const foilMetalCss = isLightCover ? '#9a9a9a' : '#d8d8d8';
+  const textMetalCss = isLightCover ? '#000000' : '#4a4a4a';
 
   const paint = (portraitImg?: HTMLImageElement) => {
     const base = hexToRgb(composer.spineColor);
     const darkEdge: [number, number, number] = [
-      Math.max(8, Math.round(base[0] * 0.55)),
-      Math.max(8, Math.round(base[1] * 0.55)),
-      Math.max(8, Math.round(base[2] * 0.55)),
+      Math.max(6, Math.round(base[0] * 0.48)),
+      Math.max(5, Math.round(base[1] * 0.48)),
+      Math.max(6, Math.round(base[2] * 0.50)),
     ];
 
     a.clearRect(0, 0, w, h);
     a.fillStyle = composer.spineColor;
     a.fillRect(0, 0, w, h);
 
-    // Subtle neutral texture variation
-    for (let k = 0; k < 4; k++) {
+    m.fillStyle = '#000000';
+    m.fillRect(0, 0, w, h);
+
+    // Subtle organic leather/velvet mottling
+    for (let k = 0; k < 5; k++) {
       const cx = hash01(composer.index + 13 + k, 3) * w;
       const cy = hash01(composer.index + 13 + k, 9) * h;
-      const rad = (0.32 + hash01(composer.index + 13 + k, 17) * 0.35) * h;
+      const rad = (0.30 + hash01(composer.index + 13 + k, 17) * 0.36) * h;
       const grad = a.createRadialGradient(cx, cy, 0, cx, cy, rad);
-      grad.addColorStop(0, k % 2 === 0 ? 'rgba(255,255,255,0.025)' : 'rgba(10,12,16,0.035)');
+      grad.addColorStop(0, k % 2 === 0 ? 'rgba(255,248,232,0.032)' : 'rgba(6,5,10,0.065)');
       grad.addColorStop(1, 'rgba(0,0,0,0)');
       a.fillStyle = grad;
       a.fillRect(0, 0, w, h);
     }
 
-    // Pure neutral cylindrical spine lighting
+    // Romantic Era (4): moody chiaroscuro radial glow behind upper medallion
+    if (era === 4 && !isLightCover) {
+      const glow = a.createRadialGradient(w * 0.5, h * 0.16, 4, w * 0.5, h * 0.22, h * 0.30);
+      glow.addColorStop(0, 'rgba(235, 198, 128, 0.11)');
+      glow.addColorStop(0.55, 'rgba(180, 130, 72, 0.04)');
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      a.fillStyle = glow;
+      a.fillRect(0, 0, w, h);
+    }
+
+    // Cylindrical rounded-spine edge shading (pure obsidian depth, zero yellow wash)
     const sideGrad = a.createLinearGradient(0, 0, w, 0);
-    sideGrad.addColorStop(0, 'rgba(10,12,16,0.28)');
-    sideGrad.addColorStop(0.10, 'rgba(255,255,255,0.09)');
-    sideGrad.addColorStop(0.24, 'rgba(255,255,255,0.03)');
-    sideGrad.addColorStop(0.76, 'rgba(0,0,0,0)');
-    sideGrad.addColorStop(0.92, 'rgba(10,12,16,0.18)');
-    sideGrad.addColorStop(1, 'rgba(8,10,14,0.32)');
+    sideGrad.addColorStop(0, 'rgba(5,5,9,0.38)');
+    sideGrad.addColorStop(0.11, 'rgba(255,250,240,0.09)');
+    sideGrad.addColorStop(0.25, 'rgba(255,250,240,0.03)');
+    sideGrad.addColorStop(0.75, 'rgba(0,0,0,0)');
+    sideGrad.addColorStop(0.91, 'rgba(5,5,9,0.22)');
+    sideGrad.addColorStop(1, 'rgba(4,4,8,0.40)');
     a.fillStyle = sideGrad;
     a.fillRect(0, 0, w, h);
 
     const capH = h * 0.045;
     const botWear = a.createLinearGradient(0, h, 0, h - capH);
-    botWear.addColorStop(0, mixRgb(base, darkEdge, 0.25));
+    botWear.addColorStop(0, mixRgb(base, darkEdge, 0.30));
     botWear.addColorStop(1, 'rgba(0,0,0,0)');
     a.fillStyle = botWear;
     a.fillRect(0, h - capH, w, capH);
 
-    // Clean top & bottom minimalist hairline rules
-    a.save();
-    a.fillStyle = trimColor;
-    a.globalAlpha = 0.65;
-    a.fillRect(w * 0.14, h * 0.045, w * 0.72, 1.8);
-    a.fillRect(w * 0.14, h * 0.952, w * 0.72, 1.8);
-    a.restore();
+    // Helper: stamp gilded ornament simultaneously to Albedo + Metalness map
+    const stampFoil = (alpha: number, draw: (ctx: CanvasRenderingContext2D) => void) => {
+      a.save();
+      a.fillStyle = trimColor;
+      a.strokeStyle = trimColor;
+      a.globalAlpha = alpha;
+      draw(a);
+      a.restore();
+
+      m.save();
+      m.fillStyle = foilMetalCss;
+      m.strokeStyle = foilMetalCss;
+      m.globalAlpha = Math.min(1, alpha + 0.15);
+      draw(m);
+      m.restore();
+    };
+
+    // ERA-SPECIFIC SPINE ORNAMENTATION (harmonized inside BG3 Black-Gold!)
+    const medRadius = Math.min(w * 0.345, h * 0.055);
+    const medCx = w * 0.5;
+    const medCy = h * 0.145;
+
+    if (era === 0) {
+      // 0 MEDIEVAL: Gothic double gold-leaf collar fillets + cardinal Gothic diamonds
+      stampFoil(0.86, (ctx) => {
+        ctx.fillRect(w * 0.10, h * 0.036, w * 0.80, 2.6);
+        ctx.fillRect(w * 0.16, h * 0.046, w * 0.68, 1.3);
+        ctx.fillRect(w * 0.16, h * 0.952, w * 0.68, 1.3);
+        ctx.fillRect(w * 0.10, h * 0.962, w * 0.80, 2.6);
+        drawDiamond(ctx, w * 0.5, h * 0.068, Math.max(3.5, w * 0.036));
+        drawDiamond(ctx, w * 0.5, h * 0.934, Math.max(3.2, w * 0.032));
+      });
+    } else if (era === 1) {
+      // 1 RENAISSANCE: Balanced Venetian thick/thin collar rules + humanist triad (• ◆ •)
+      stampFoil(0.82, (ctx) => {
+        ctx.fillRect(w * 0.12, h * 0.040, w * 0.76, 2.2);
+        ctx.fillRect(w * 0.12, h * 0.050, w * 0.76, 1.1);
+        ctx.fillRect(w * 0.12, h * 0.949, w * 0.76, 1.1);
+        ctx.fillRect(w * 0.12, h * 0.959, w * 0.76, 2.2);
+        // Humanist triad below portrait
+        const ty = h * 0.214;
+        drawDiamond(ctx, w * 0.5, ty, 3.0, 3.6);
+        ctx.beginPath();
+        ctx.arc(w * 0.5 - 11, ty, 1.7, 0, Math.PI * 2);
+        ctx.arc(w * 0.5 + 11, ty, 1.7, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    } else if (era === 2) {
+      // 2 BAROQUE: Peak BG3 Imperial Gold — triple collar fillets + subtle gilded side framing + sunburst diamonds
+      stampFoil(0.92, (ctx) => {
+        ctx.fillRect(w * 0.08, h * 0.034, w * 0.84, 2.8);
+        ctx.fillRect(w * 0.13, h * 0.044, w * 0.74, 1.4);
+        ctx.fillRect(w * 0.22, h * 0.053, w * 0.56, 1.0);
+        ctx.fillRect(w * 0.22, h * 0.945, w * 0.56, 1.0);
+        ctx.fillRect(w * 0.13, h * 0.954, w * 0.74, 1.4);
+        ctx.fillRect(w * 0.08, h * 0.964, w * 0.84, 2.8);
+        // Fine gilded vertical rails flanking the title panel
+        ctx.globalAlpha *= 0.48;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.11, h * 0.23);
+        ctx.lineTo(w * 0.11, h * 0.79);
+        ctx.moveTo(w * 0.89, h * 0.23);
+        ctx.lineTo(w * 0.89, h * 0.79);
+        ctx.stroke();
+      });
+    } else if (era === 3) {
+      // 3 CLASSICAL: Crisp Enlightenment Neoclassical inset rectangular frame
+      stampFoil(0.76, (ctx) => {
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(w * 0.11, h * 0.036, w * 0.78, h * 0.928);
+        ctx.lineWidth = 0.8;
+        ctx.strokeRect(w * 0.15, h * 0.046, w * 0.70, h * 0.908);
+      });
+    } else if (era === 4) {
+      // 4 ROMANTIC: Expressive twin vertical brass rails + upper star-lozenge crest
+      stampFoil(0.84, (ctx) => {
+        ctx.fillRect(w * 0.18, h * 0.044, w * 0.64, 1.8);
+        ctx.fillRect(w * 0.18, h * 0.954, w * 0.64, 1.8);
+        drawDiamond(ctx, w * 0.5, h * 0.068, 3.2, 5.2);
+        ctx.globalAlpha *= 0.42;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.14, h * 0.24);
+        ctx.lineTo(w * 0.14, h * 0.78);
+        ctx.moveTo(w * 0.86, h * 0.24);
+        ctx.lineTo(w * 0.86, h * 0.78);
+        ctx.stroke();
+      });
+    } else {
+      // 5 MODERN 20TH: Sleek Bauhaus asymmetric vertical brass bar + crisp head/tail tick
+      stampFoil(0.84, (ctx) => {
+        ctx.fillRect(w * 0.11, h * 0.042, 2.4, h * 0.916);
+        ctx.fillRect(w * 0.11, h * 0.042, w * 0.42, 2.0);
+        ctx.fillRect(w * 0.47, h * 0.956, w * 0.42, 2.0);
+      });
+    }
 
     // Circular Composer Portrait Medallion (top of spine)
-    const medRadius = Math.min(w * 0.35, h * 0.056);
-    const medCx = w * 0.5;
-    const medCy = h * 0.142;
-
     a.save();
     a.beginPath();
     a.arc(medCx, medCy, medRadius, 0, Math.PI * 2);
-    a.fillStyle = isLightInk ? 'rgba(12,14,18,0.55)' : 'rgba(24,26,30,0.12)';
+    a.fillStyle = isLightCover ? 'rgba(20,20,24,0.12)' : 'rgba(8,8,12,0.68)';
     a.fill();
     a.clip();
 
@@ -838,8 +964,8 @@ export function generateComposerSpineMaps(
     } else {
       const mono =
         (composer.shortName[lang] || composer.name[lang] || 'M').slice(0, 1).toUpperCase();
-      a.fillStyle = textColor;
-      a.globalAlpha = 0.85;
+      a.fillStyle = trimColor;
+      a.globalAlpha = 0.92;
       a.textAlign = 'center';
       a.textBaseline = 'middle';
       a.font = `500 ${Math.round(medRadius * 0.95)}px ${SERIF_FONT}`;
@@ -847,64 +973,105 @@ export function generateComposerSpineMaps(
     }
     a.restore();
 
-    // Crisp hairline ring around medallion
-    a.save();
-    a.strokeStyle = trimColor;
-    a.lineWidth = Math.max(1.8, w * 0.015);
-    a.globalAlpha = 0.82;
-    a.beginPath();
-    a.arc(medCx, medCy, medRadius + 1, 0, Math.PI * 2);
-    a.stroke();
-    a.restore();
+    // Era-distinct Metallic Gold Portrait Ring
+    stampFoil(0.92, (ctx) => {
+      ctx.lineWidth = era === 2 || era === 0 ? Math.max(2.2, w * 0.018) : Math.max(1.6, w * 0.014);
+      ctx.beginPath();
+      ctx.arc(medCx, medCy, medRadius + 1.5, 0, Math.PI * 2);
+      ctx.stroke();
 
-    // Crisp Vertical Composer Name
+      if (era === 0 || era === 2) {
+        // Double concentric gold ring (Medieval & Baroque)
+        ctx.lineWidth = 1.0;
+        ctx.beginPath();
+        ctx.arc(medCx, medCy, medRadius + 5.5, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Cardinal / sunburst micro-diamonds
+        const pts = era === 2 ? 8 : 4;
+        const ringR = medRadius + (era === 2 ? 8.5 : 8.0);
+        for (let p = 0; p < pts; p++) {
+          const ang = (p / pts) * Math.PI * 2;
+          const dx = medCx + Math.cos(ang) * ringR;
+          const dy = medCy + Math.sin(ang) * ringR;
+          drawDiamond(ctx, dx, dy, era === 2 && p % 2 === 1 ? 1.6 : 2.3, era === 2 && p % 2 === 1 ? 1.6 : 2.3);
+        }
+      } else if (era === 1) {
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.arc(medCx, medCy, medRadius + 4.8, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    });
+
+    // Crisp Vertical Composer Name (with subtle satin foil catchlight on dark covers)
     const displayTitle = composer.shortName[lang] || composer.shortName[0];
-    a.save();
-    a.fillStyle = textColor;
-    a.shadowColor = isLightInk ? 'rgba(8,10,14,0.45)' : 'rgba(255,255,255,0.22)';
-    a.shadowOffsetY = 1;
-    a.shadowBlur = 1.2;
     const isLatin = /^[^\u4e00-\u9fa5]+$/.test(displayTitle);
     const fontSize = isLatin
       ? Math.round(Math.min(w * 0.34, 42))
       : Math.round(Math.min(w * 0.48, 52));
-    drawVerticalChineseOrLatin([a], displayTitle, w * 0.5, h * 0.235, h * 0.55, fontSize, '600', false);
+
+    a.save();
+    a.fillStyle = textColor;
+    a.shadowColor = isLightCover ? 'rgba(255,255,255,0.22)' : 'rgba(5,4,8,0.58)';
+    a.shadowOffsetY = 1.2;
+    a.shadowBlur = 1.5;
+    drawVerticalChineseOrLatin([a], displayTitle, w * 0.5, h * 0.242, h * 0.54, fontSize, '600', era === 4);
     a.restore();
 
-    // Birth Year + Score count subtle footer
-    a.save();
-    a.strokeStyle = trimColor;
-    a.globalAlpha = 0.45;
-    a.lineWidth = 1;
-    a.beginPath();
-    a.moveTo(w * 0.30, h * 0.822);
-    a.lineTo(w * 0.70, h * 0.822);
-    a.stroke();
+    if (!isLightCover) {
+      m.save();
+      m.fillStyle = textMetalCss;
+      drawVerticalChineseOrLatin([m], displayTitle, w * 0.5, h * 0.242, h * 0.54, fontSize, '600', era === 4);
+      m.restore();
+    }
 
-    a.globalAlpha = 0.86;
-    a.fillStyle = textColor;
+    // Divider + Birth Year + Score count subtle footer
+    stampFoil(0.62, (ctx) => {
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.26, h * 0.822);
+      ctx.lineTo(w * 0.74, h * 0.822);
+      ctx.stroke();
+      if (era === 0 || era === 2 || era === 4) {
+        drawDiamond(ctx, w * 0.5, h * 0.822, 2.4, 2.4);
+      }
+    });
+
+    a.save();
+    a.globalAlpha = 0.92;
+    a.fillStyle = trimColor;
     a.textAlign = 'center';
     a.textBaseline = 'middle';
     const yrSize = Math.max(15, Math.min(23, Math.round(w * 0.165)));
-    a.font = `500 ${yrSize}px ${SERIF_FONT}`;
+    a.font = `600 ${yrSize}px ${SERIF_FONT}`;
     a.fillText(String(composer.birthYear), w * 0.5, h * 0.868, w * 0.84);
 
-    a.globalAlpha = 0.52;
+    a.globalAlpha = 0.62;
+    a.fillStyle = textColor;
     a.font = `400 ${Math.max(12, Math.round(yrSize * 0.72))}px ${SERIF_FONT}`;
-    a.fillText(`· ${composer.scores.length} ·`, w * 0.5, h * 0.914, w * 0.8);
+    a.fillText(`· ${composer.scores.length} ·`, w * 0.5, h * 0.912, w * 0.8);
     a.restore();
 
     albedo.needsUpdate = true;
+    metalness.needsUpdate = true;
   };
 
   const img = resolveComposerPortraitImage(composer, pbr, (loaded) => paint(loaded));
   paint(img);
 
-  return { albedo, dispose: () => albedo.dispose() };
+  return {
+    albedo,
+    metalness,
+    dispose: () => {
+      albedo.dispose();
+      metalness.dispose();
+    },
+  };
 }
 
 /**
- * Minimalist Gallery Front Cover for a Composer Volume (100% color-matched with its spine!).
+ * Baldur's Gate 3 Black-Gold Era-Specific Front Cover for a Composer Volume (100% color-matched with its spine!).
  */
 export function generateComposerCoverMaps(
   composer: ComposerProfile,
@@ -919,31 +1086,60 @@ export function generateComposerCoverMaps(
   const allCtxs = [a, b, r, m];
   const maps = finalizePbrMaps(canvases, pbr.maxAnisotropy);
 
-  const isLightInk = composer.ink !== '#1f2125' && composer.ink !== '#2c1f14';
-  const textColor = isLightInk ? '#f4f3ef' : '#1f2125';
-  const trimColor = composer.accentGold || (isLightInk ? '#d2cec6' : '#6f6d68');
+  const isLightCover = isLightHex(composer.spineColor);
+  const textColor = composer.ink || (isLightCover ? '#19181b' : '#f3e8d2');
+  const trimColor = composer.accentGold || (isLightCover ? '#8c6d3b' : '#d8b366');
+  const era = composer.era;
+  const foilOn = !isLightCover;
 
   const paint = (portraitImg?: HTMLImageElement) => {
     paintBasePatina(a, b, r, m, w, h, composer.spineColor, spec, composer.index + 503, false);
 
-    // Hairline outer frame
-    setStampStyle(a, b, r, m, trimColor, isLightInk, 0.55);
+    // Era-distinct border & corner craft
+    setStampStyle(a, b, r, m, trimColor, foilOn, 0.62);
     const padX = w * 0.095;
     const padY = h * 0.055;
     const frameW = w - padX * 1.85;
     const frameH = h - padY * 2;
     const frameX = padX * 1.12;
+
     for (const ctx of allCtxs) {
       ctx.save();
-      ctx.lineWidth = 1.8;
-      ctx.strokeRect(frameX, padY, frameW, frameH);
+      if (era === 5) {
+        // Modern Bauhaus asymmetric vertical brass bar + clean top/bottom rules
+        ctx.fillRect(frameX, padY, 4.2, frameH);
+        ctx.fillRect(frameX, padY, frameW * 0.55, 2.0);
+        ctx.fillRect(frameX + frameW * 0.45, padY + frameH - 2, frameW * 0.55, 2.0);
+      } else {
+        ctx.lineWidth = era === 2 || era === 0 ? 2.4 : 1.8;
+        ctx.strokeRect(frameX, padY, frameW, frameH);
+
+        if (era === 0 || era === 1 || era === 2 || era === 3) {
+          const inset = era === 2 ? 9 : 7;
+          ctx.lineWidth = 1.0;
+          ctx.strokeRect(frameX + inset, padY + inset, frameW - inset * 2, frameH - inset * 2);
+        }
+
+        if (era === 0 || era === 2) {
+          // Corner Gothic/Baroque diamond bosses
+          const corners = [
+            [frameX, padY],
+            [frameX + frameW, padY],
+            [frameX, padY + frameH],
+            [frameX + frameW, padY + frameH],
+          ];
+          for (const [cx0, cy0] of corners) {
+            drawDiamond(ctx, cx0, cy0, 5.5, 5.5);
+          }
+        }
+      }
       ctx.restore();
     }
 
     // Era + Lifespan eyebrow
     const eraStr = lang === 0 ? ERA_CN[composer.era] || '' : ERA_EN[composer.era] || '';
     const eyebrow = `${eraStr}  ·  ${composer.lifespanLabel}`;
-    setStampStyle(a, b, r, m, trimColor, isLightInk, 0.42);
+    setStampStyle(a, b, r, m, trimColor, foilOn, 0.45);
     for (const ctx of allCtxs) {
       ctx.save();
       ctx.textAlign = 'center';
@@ -958,19 +1154,19 @@ export function generateComposerCoverMaps(
     const nameFontSize = Math.round(
       Math.max(28, Math.min(48, (frameW * 0.88) / Math.max(displayName.length * 0.62, 4.5)))
     );
-    setStampStyle(a, b, r, m, textColor, isLightInk, 0.68);
+    setStampStyle(a, b, r, m, textColor, foilOn, 0.70);
     for (const ctx of allCtxs) {
       ctx.save();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = `600 ${nameFontSize}px ${SERIF_FONT}`;
+      ctx.font = `${era === 4 ? 'italic ' : ''}600 ${nameFontSize}px ${SERIF_FONT}`;
       ctx.fillText(displayName, frameX + frameW * 0.5, padY + 114, frameW * 0.88);
       ctx.restore();
     }
 
     const altName = composer.name[lang === 0 ? 1 : 0];
     if (altName && altName !== displayName) {
-      setStampStyle(a, b, r, m, trimColor, isLightInk, 0.35);
+      setStampStyle(a, b, r, m, trimColor, foilOn, 0.38);
       for (const ctx of allCtxs) {
         ctx.save();
         ctx.textAlign = 'center';
@@ -989,7 +1185,7 @@ export function generateComposerCoverMaps(
     a.save();
     a.beginPath();
     a.arc(cx, cy, diam * 0.5, 0, Math.PI * 2);
-    a.fillStyle = isLightInk ? 'rgba(14,16,20,0.45)' : 'rgba(20,22,26,0.08)';
+    a.fillStyle = isLightCover ? 'rgba(20,22,26,0.08)' : 'rgba(8,8,12,0.62)';
     a.fill();
     a.clip();
 
@@ -997,8 +1193,8 @@ export function generateComposerCoverMaps(
       drawPortraitCropped(a, portraitImg, cx - diam * 0.5, cy - diam * 0.5, diam, diam, 0.20);
     } else {
       const mono = (composer.shortName[lang] || composer.name[lang] || 'M').slice(0, 1).toUpperCase();
-      a.fillStyle = textColor;
-      a.globalAlpha = 0.72;
+      a.fillStyle = trimColor;
+      a.globalAlpha = 0.82;
       a.textAlign = 'center';
       a.textBaseline = 'middle';
       a.font = `500 76px ${SERIF_FONT}`;
@@ -1006,13 +1202,29 @@ export function generateComposerCoverMaps(
     }
     a.restore();
 
-    setStampStyle(a, b, r, m, trimColor, isLightInk, 0.58);
+    // Era-distinct portrait gold frame
+    setStampStyle(a, b, r, m, trimColor, foilOn, 0.64);
     for (const ctx of allCtxs) {
       ctx.save();
-      ctx.lineWidth = 2;
+      ctx.lineWidth = era === 2 || era === 0 ? 2.8 : 2.0;
       ctx.beginPath();
       ctx.arc(cx, cy, diam * 0.5 + 4, 0, Math.PI * 2);
       ctx.stroke();
+
+      if (era === 0 || era === 1 || era === 2) {
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, diam * 0.5 + 11, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      if (era === 0 || era === 2) {
+        const pts = era === 2 ? 8 : 4;
+        const rr = diam * 0.5 + 18;
+        for (let p = 0; p < pts; p++) {
+          const ang = (p / pts) * Math.PI * 2;
+          drawDiamond(ctx, cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr, 3.6, 3.6);
+        }
+      }
       ctx.restore();
     }
 
@@ -1020,7 +1232,7 @@ export function generateComposerCoverMaps(
       lang === 0
         ? `谱例分析 · ${composer.scores.length} 份`
         : `SCORE ANALYSES · ${composer.scores.length}`;
-    setStampStyle(a, b, r, m, trimColor, isLightInk, 0.46);
+    setStampStyle(a, b, r, m, trimColor, foilOn, 0.48);
     for (const ctx of allCtxs) {
       ctx.save();
       ctx.textAlign = 'center';

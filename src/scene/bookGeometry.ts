@@ -707,25 +707,28 @@ export function buildComposerBookAssembly(
   const spineMaps = generateComposerSpineMaps(composer, spec, pbr, lang);
   let coverMaps: BookPbrMaps | null = null;
 
+  const isBaroque = composer.era === 2;
+  const isMedievalOrRomantic = composer.era === 0 || composer.era === 4;
   const sharedBindingProps = {
     normalMap: bindingSet.nor,
-    normalScale: new THREE.Vector2(spec.bindingKind === 'cloth' ? 0.50 : 0.42, spec.bindingKind === 'cloth' ? 0.50 : 0.42),
+    normalScale: new THREE.Vector2(spec.bindingKind === 'cloth' ? 0.52 : 0.44, spec.bindingKind === 'cloth' ? 0.52 : 0.44),
     aoMap: bindingSet.ao,
-    aoMapIntensity: 0.36,
-    clearcoat: spec.bindingKind === 'leather' ? 0.14 : 0.02,
-    clearcoatRoughness: 0.36,
-    sheen: spec.bindingKind === 'cloth' ? 0.12 : 0.0,
-    sheenRoughness: 0.80,
-    sheenColor: new THREE.Color('#e8e6e0'),
-    envMapIntensity: 0.95,
+    aoMapIntensity: 0.40,
+    clearcoat: isBaroque ? 0.24 : isMedievalOrRomantic ? 0.16 : spec.bindingKind === 'leather' ? 0.14 : 0.03,
+    clearcoatRoughness: isBaroque ? 0.30 : 0.38,
+    sheen: spec.bindingKind === 'cloth' ? 0.16 : 0.06,
+    sheenRoughness: 0.72,
+    sheenColor: new THREE.Color('#c8a258'),
+    envMapIntensity: 1.05,
   };
 
   const spineMat = new THREE.MeshPhysicalMaterial({
     ...sharedBindingProps,
     map: spineMaps.albedo,
+    metalnessMap: spineMaps.metalness ?? null,
     roughnessMap: bindingSet.rough,
-    roughness: spec.bindingKind === 'cloth' ? 0.86 : 0.56,
-    metalness: 0.04,
+    roughness: spec.bindingKind === 'cloth' ? 0.84 : isBaroque ? 0.50 : 0.56,
+    metalness: spineMaps.metalness ? 0.86 : 0.04,
   });
   disposables.push(spineMat);
 

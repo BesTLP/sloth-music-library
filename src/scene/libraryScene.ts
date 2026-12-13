@@ -81,7 +81,7 @@ export class LibraryScene {
   private post!: PostPipeline;
   private dust!: DustMotesSystem;
   private cyclesRefine!: CyclesRefineController;
-  private ringFog = new THREE.Fog('#101114', 1.5, 2.5);
+  private ringFog = new THREE.Fog('#0b0a0e', 1.5, 2.5);
   private floorGroup = new THREE.Group();
   private floorDisposables: { dispose: () => void }[] = [];
 
@@ -335,10 +335,10 @@ export class LibraryScene {
     glowCanvas.height = 512;
     const ctx = glowCanvas.getContext('2d')!;
     const grad = ctx.createRadialGradient(256, 256, 40, 256, 256, 252);
-    grad.addColorStop(0, 'rgba(30, 33, 40, 0.18)');
-    grad.addColorStop(0.55, 'rgba(46, 50, 58, 0.34)');
-    grad.addColorStop(0.76, 'rgba(28, 30, 36, 0.18)');
-    grad.addColorStop(1, 'rgba(16, 17, 20, 0)');
+    grad.addColorStop(0, 'rgba(30, 26, 22, 0.16)');
+    grad.addColorStop(0.54, 'rgba(56, 44, 28, 0.30)');
+    grad.addColorStop(0.76, 'rgba(26, 22, 18, 0.16)');
+    grad.addColorStop(1, 'rgba(11, 10, 14, 0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 512, 512);
 

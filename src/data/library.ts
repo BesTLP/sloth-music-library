@@ -168,13 +168,13 @@ for (let eraIdx = 0; eraIdx < 6; eraIdx++) {
 }
 
 const LESSON_PALETTE = [
-  '#22252b',
-  '#2d3d38',
-  '#384552',
-  '#4d4f54',
-  '#5d2f31',
-  '#2c3e45',
-  '#35373c',
+  '#15141a',
+  '#38171d',
+  '#172435',
+  '#172a24',
+  '#2c1f2e',
+  '#231f1c',
+  '#1e2028',
 ];
 
 export const lessons: LessonRecord[] = catalog.lessons.map((raw, idx) => {
@@ -183,8 +183,8 @@ export const lessons: LessonRecord[] = catalog.lessons.map((raw, idx) => {
     ...raw,
     no: idx,
     color: LESSON_PALETTE[numId % LESSON_PALETTE.length],
-    ink: '#f1f0ec',
-    foilColor: '#cfcbc2',
+    ink: '#f3e7cf',
+    foilColor: '#d4b16a',
     img: ART_POOL[raw.era]?.[idx % ART_POOL[raw.era].length] || 'pic0',
   };
 });
