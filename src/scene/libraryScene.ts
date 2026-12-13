@@ -88,6 +88,7 @@ export class LibraryScene {
   private post!: PostPipeline;
   private dust!: DustMotesSystem;
   private cyclesRefine!: CyclesRefineController;
+  private ringFog = new THREE.Fog('#190c06', 1.5, 2.5);
   private floorGroup = new THREE.Group();
   private floorDisposables: { dispose: () => void }[] = [];
 
@@ -197,6 +198,7 @@ export class LibraryScene {
     onProgress?.(74, '搭建午后窗棂 4K 软阴影、N8AO 与 ACES 电影光影管线...');
     this.lighting = createLibraryLighting(this.scene, this.pbr);
     this.lighting.setQuality(quality);
+    this.scene.fog = this.ringFog;
 
     const w = this.container.clientWidth || window.innerWidth;
     const h = this.container.clientHeight || window.innerHeight;
@@ -511,13 +513,27 @@ export class LibraryScene {
     const zoomOutFactor = THREE.MathUtils.clamp((1.0 - this.zoomLevel) / (1.0 - ZOOM_MIN), 0, 1);
     const zoomInFactor = THREE.MathUtils.clamp((this.zoomLevel - 1.0) / (ZOOM_MAX - 1.0), 0, 1);
 
-    const camY = 0.44 + zoomOutFactor * 0.72 - zoomInFactor * 0.17;
-    const lookZ = THREE.MathUtils.lerp(-ring.centerRadius * 0.32, -ring.centerRadius * 0.92, zoomOutFactor);
+    const camY = 0.42 + zoomOutFactor * 0.56 - zoomInFactor * 0.16;
+    // Frame the visible front 180° semicircle gracefully (never centering on the hidden back 180°!)
+    const lookZ = THREE.MathUtils.lerp(-ring.centerRadius * 0.28, -ring.centerRadius * 0.54, zoomOutFactor);
     const chromeShiftY = ((botChrome - topChrome) / Math.max(1, h)) * (baseVisibleH / this.zoomLevel) * 0.18;
-    const lookY = 0.145 - chromeShiftY - zoomOutFactor * 0.04;
+    const lookY = 0.145 - chromeShiftY - zoomOutFactor * 0.03;
 
     this.camTargetPos.set(0, camY, dist);
     this.camTargetLook.set(0, lookY, lookZ);
+  }
+
+  /**
+   * Keeps warm studio atmospheric falloff synced to the ±90° tips of the front semicircle so books
+   * stay 100% vivid across the front arc and dissolve gently into darkness right as they reach ±90°!
+   */
+  private updateRingEdgeFog(): void {
+    const ring = this.getActiveRingMetrics();
+    const frontDist = Math.hypot(this.camPos.y - 0.14, this.camPos.z - 0.0);
+    const sideDist = Math.hypot(ring.centerRadius, this.camPos.y - 0.14, this.camPos.z + ring.centerRadius);
+    const span = Math.max(0.25, sideDist - frontDist);
+    this.ringFog.near = frontDist + span * 0.58;
+    this.ringFog.far = sideDist + 0.06;
   }
 
   public getFocusedItem(): BookRecord | LessonRecord | null {
@@ -788,11 +804,13 @@ export class LibraryScene {
 
     for (let i = 0; i < n; i++) {
       const node = nodes[i];
-      const isVis = node.assembly !== this.hiddenReadingBook;
+      const theta = this.wrapAngle(node.angle - scrollAngle);
+      // Strictly show ONLY the front 180° arc (|theta| <= 90°); the far/back 180° is 100% invisible!
+      const inFrontHalf = Math.abs(theta) <= Math.PI * 0.5;
+      const isVis = inFrontHalf && node.assembly !== this.hiddenReadingBook;
       node.assembly.group.visible = isVis;
       if (!isVis) continue;
 
-      const theta = this.wrapAngle(node.angle - scrollAngle);
       const isHovered = !this.pointerDown && this.hoveredId === node.id;
       const isFrontCenter = i === nearestIdx && !this.pointerDown;
 
@@ -814,6 +832,7 @@ export class LibraryScene {
       node.assembly.group.position.set(x, yLift, z);
       node.assembly.group.rotation.set(node.hoverLift * 0.045, theta, 0);
     }
+    this.updateRingEdgeFog();
   }
 
   private getRaycastHit(clientX: number, clientY: number): { bookId: string; isLesson: boolean } | null {

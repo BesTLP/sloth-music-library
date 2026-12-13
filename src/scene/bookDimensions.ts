@@ -47,44 +47,28 @@ export function buildBookSpec(book: BookRecord): PhysicalBookSpec {
   const rW = hash01(i, 71);
   const rTilt = hash01(i, 89);
 
-  // Height (0.228m - 0.342m inside a 0.365m bay -> lush 63%–94% height filling just like the reference image!)
-  let height: number;
-  if (MONUMENTAL_IDS.has(book.id)) {
-    height = 0.305 + rH * 0.036; // 30.5cm - 34.1cm grand folio
-  } else if (POCKET_IDS.has(book.id)) {
-    height = 0.228 + rH * 0.040; // 22.8cm - 26.8cm compact edition
-  } else {
-    const bucket = (i * 7 + book.era * 3) % 10;
-    if (bucket <= 1) height = 0.232 + rH * 0.030;       // 23.2 - 26.2 cm
-    else if (bucket <= 4) height = 0.262 + rH * 0.032;  // 26.2 - 29.4 cm
-    else if (bucket <= 7) height = 0.292 + rH * 0.030;  // 29.2 - 32.2 cm
-    else height = 0.315 + rH * 0.027;                   // 31.5 - 34.2 cm
-  }
+  // Cohesive, nearly uniform collector-edition height (27.4cm - 28.6cm, subtle ±0.6cm handmade variance)
+  const height = 0.274 + rH * 0.012;
 
-  if (book.ht) {
-    height = Math.min(0.344, Math.max(0.228, height * 0.60 + (book.ht * 0.345) * 0.40));
-  }
-
-  // Thickness (0.028m - 0.060m): rich 2.1x+ physical thickness variety AND large legible spines that fit all 16 books cleanly inside every bay!
+  // Distinct, clearly readable thickness variety (2.2cm slim score -> 6.4cm weighty symphony/passion tome!)
   let thickness: number;
   if (MONUMENTAL_IDS.has(book.id)) {
-    thickness = 0.047 + rT * 0.013; // 4.7cm - 6.0cm weighty complete edition
+    thickness = 0.050 + rT * 0.014; // 5.0cm - 6.4cm weighty complete edition
   } else if (POCKET_IDS.has(book.id)) {
-    thickness = 0.028 + rT * 0.011; // 2.8cm - 3.9cm slim score
+    thickness = 0.022 + rT * 0.008; // 2.2cm - 3.0cm slim lyrical score
   } else {
     const tBucket = (i * 11 + book.era * 5) % 10;
-    if (tBucket <= 2) thickness = 0.029 + rT * 0.010;       // 2.9 - 3.9 cm
-    else if (tBucket <= 6) thickness = 0.039 + rT * 0.013;  // 3.9 - 5.2 cm
-    else thickness = 0.049 + rT * 0.011;                    // 4.9 - 6.0 cm
+    if (tBucket <= 2) thickness = 0.023 + rT * 0.008;       // 2.3 - 3.1 cm (slim)
+    else if (tBucket <= 6) thickness = 0.034 + rT * 0.012;  // 3.4 - 4.6 cm (medium)
+    else thickness = 0.048 + rT * 0.014;                    // 4.8 - 6.2 cm (thick)
   }
 
   if (book.wd) {
-    thickness = Math.min(0.062, Math.max(0.028, thickness * (0.88 + (book.wd - 0.8) * 0.36)));
+    thickness = Math.min(0.065, Math.max(0.022, thickness * (0.86 + (book.wd - 0.8) * 0.42)));
   }
 
-  // Depth (book width front-to-back, 17.5cm - 24.0cm)
-  const aspect = 0.70 + rD * 0.09;
-  const depth = Math.min(0.240, Math.max(0.175, height * aspect));
+  // Harmonized front-to-back depth (19.8cm - 21.0cm) so the circular arc sweeps cleanly
+  const depth = 0.198 + rD * 0.012;
 
   // Historical evolution of bookbinding materials across the 6 music eras
   let bindingKind: BindingMaterialKind;
@@ -149,9 +133,9 @@ export function buildLessonSpec(lesson: LessonRecord): PhysicalBookSpec {
   const rT = hash01(numId + 200, 19);
   const rZ = hash01(numId + 200, 41);
 
-  const height = 0.225 + rH * 0.068; // 22.5cm - 29.3cm varied lecture volumes
-  const thickness = 0.024 + rT * 0.026; // 2.4cm - 5.0cm varied thickness
-  const depth = height * 0.74;
+  const height = 0.274 + rH * 0.010; // Cohesive 27.4cm - 28.4cm lecture volumes
+  const thickness = 0.022 + rT * 0.036; // Distinct 2.2cm - 5.8cm thickness contrast
+  const depth = 0.202;
   const [headbandPrimary, headbandSecondary] = HEADBAND_PAIRS[numId % HEADBAND_PAIRS.length];
 
   return {
