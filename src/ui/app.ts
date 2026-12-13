@@ -133,6 +133,7 @@ export class SlothLibraryApp {
       onBookCloseSound: () => this.foley.playBookClose(),
       onCyclesSample: (active, spp, label) => this.updateCyclesBadge(active, spp, label),
       onFocusBook: (item) => this.handleFocusCarouselBook(item),
+      onZoomChange: (zoom) => this.updateZoomLabel(zoom),
     });
   }
 
@@ -182,6 +183,11 @@ export class SlothLibraryApp {
         </button>
 
         <div class="tools">
+          <div class="zoom-control" role="group" aria-label="${this.say('视图缩放', 'View Zoom')}" ${this.section === 'weekly' ? 'hidden' : ''}>
+            <button class="zoom-step-btn" data-action="zoom-out" title="${this.say('缩小视图 (-)', 'Zoom out (-)')}">−</button>
+            <button id="btn-zoom-reset" class="zoom-val-btn" data-action="zoom-reset" title="${this.say('重置缩放 (0)', 'Reset zoom (0)')}">${Math.round(this.scene3d.getZoom() * 100)}%</button>
+            <button class="zoom-step-btn" data-action="zoom-in" title="${this.say('放大视图 (+)', 'Zoom in (+)')}">+</button>
+          </div>
           <button id="btn-cycles" class="pill-btn" data-action="cycles" title="${this.say('开启/关闭 Cycles 路径追踪精渲', 'Toggle Cycles Path Tracing')}">
             ${ICONS.sparkle}
             <span>${this.say('Cycles 精渲', 'Cycles PT')}</span>
@@ -386,6 +392,15 @@ export class SlothLibraryApp {
           this.foley.playHoverBrush();
           this.scene3d.stepCarousel(1);
           break;
+        case 'zoom-in':
+          this.scene3d.zoomIn();
+          break;
+        case 'zoom-out':
+          this.scene3d.zoomOut();
+          break;
+        case 'zoom-reset':
+          this.scene3d.resetZoom();
+          break;
         case 'cycles':
           this.toggleCyclesMode();
           break;
@@ -505,6 +520,8 @@ export class SlothLibraryApp {
     this.weeklyOverlayEl.hidden = next !== 'weekly';
     this.timelineEl.hidden = next === 'weekly';
     this.shelfCameraToolsEl.hidden = next === 'weekly';
+    const zoomCtrl = this.uiRoot.querySelector<HTMLElement>('.zoom-control');
+    if (zoomCtrl) zoomCtrl.hidden = next === 'weekly';
 
     if (next === 'scores' || next === 'history') {
       this.scene3d.setShelfMode(next);
@@ -516,6 +533,11 @@ export class SlothLibraryApp {
     this.activeEraFocus = era;
     this.scene3d.focusEra(era);
     this.syncEraButtons(era);
+  }
+
+  private updateZoomLabel(zoom: number): void {
+    const el = document.getElementById('btn-zoom-reset');
+    if (el) el.textContent = `${Math.round(zoom * 100)}%`;
   }
 
   private handleFocusCarouselBook(item: BookRecord | LessonRecord): void {
@@ -1128,6 +1150,21 @@ export class SlothLibraryApp {
             e.preventDefault();
             this.openReader(focused, null);
           }
+          return;
+        }
+        if (e.key === '+' || e.key === '=') {
+          e.preventDefault();
+          this.scene3d.zoomIn();
+          return;
+        }
+        if (e.key === '-') {
+          e.preventDefault();
+          this.scene3d.zoomOut();
+          return;
+        }
+        if (e.key === '0') {
+          e.preventDefault();
+          this.scene3d.resetZoom();
           return;
         }
       }

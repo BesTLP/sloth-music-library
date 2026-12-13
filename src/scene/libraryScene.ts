@@ -30,6 +30,7 @@ export interface SceneCallbacks {
   onBookCloseSound: () => void;
   onCyclesSample?: (active: boolean, spp: number, label: string) => void;
   onFocusBook?: (item: BookRecord | LessonRecord) => void;
+  onZoomChange?: (zoom: number) => void;
 }
 
 export interface BookLaunchPose {
@@ -42,26 +43,39 @@ export interface BookLaunchPose {
   spineTexture: THREE.CanvasTexture;
 }
 
-interface CarouselNode {
+interface RingNode {
   id: string;
   era: number;
   isLesson: boolean;
   item: BookRecord | LessonRecord;
   spec: PhysicalBookSpec;
   assembly: BookAssembly;
-  focusBlend: number;
+  /** Precomputed angular slot around [0, 2*PI) based on physical inner-edge thickness */
+  angle: number;
+  /** Book center radius = ringInnerRadius + spec.depth * 0.5 */
+  radius: number;
   hoverLift: number;
+  focusPull: number;
 }
 
-const BOOK_GAP = 0.0045; // Crisp 4.5 mm breathing gap between spines
+interface RingMetrics {
+  innerRadius: number;
+  centerRadius: number;
+  outerRadius: number;
+}
+
+const INNER_BOOK_GAP = 0.0055; // Guaranteed 5.5 mm clearance at inner edge -> ZERO corner clipping!
+const TWO_PI = Math.PI * 2;
+const ZOOM_MIN = 0.45;
+const ZOOM_MAX = 1.75;
 
 /**
- * Bookcase-free Single-Row Continuous Infinite-Looping 3D Library Carousel:
+ * Bookcase-free 3D Circular Ring Library Carousel:
  *  - Preserves 100% of the warm classical studio lighting, vivid leather/cloth hardcovers,
  *    varied physical heights & thicknesses, raised spine bands, headbands & satin ribbons
- *  - Removes the 3×2 wooden bookcase wall completely; books stand in ONE infinite continuous row
- *    casting soft contact shadows onto a seamless warm studio ground plane
- *  - Centered hero book gently parts neighbors, pulls forward & pivots 90° to display its front cover
+ *  - Arranges all standing volumes along a genuine 360° 3D circle with spines facing radially outward
+ *    (NO 90° horizontal cover pivot — books stay upright spine-out, single-click opens directly!)
+ *  - Supports smooth top-right view zoom (45% full 360° ring overview <-> 175% spine close-up)
  */
 export class LibraryScene {
   public readonly container: HTMLElement;
@@ -81,12 +95,14 @@ export class LibraryScene {
   private historyGroup = new THREE.Group();
   private scoreBooks = new Map<string, BookAssembly>();
   private historyBooks = new Map<string, BookAssembly>();
-  private scoreNodes: CarouselNode[] = [];
-  private historyNodes: CarouselNode[] = [];
+  private scoreNodes: RingNode[] = [];
+  private historyNodes: RingNode[] = [];
+  private scoreRing: RingMetrics = { innerRadius: 0.65, centerRadius: 0.75, outerRadius: 0.86 };
+  private historyRing: RingMetrics = { innerRadius: 0.56, centerRadius: 0.66, outerRadius: 0.76 };
   private scoreSpecs = new Map<string, PhysicalBookSpec>();
   private historySpecs = new Map<string, PhysicalBookSpec>();
 
-  // Continuous infinite-loop scroll state per mode (wraps seamlessly modulo N!)
+  // Continuous infinite-loop rotation state per mode (in book-index units, wraps seamlessly modulo N!)
   private scrollState: Record<'scores' | 'history', { pos: number; target: number; vel: number; activeIndex: number }> = {
     scores: { pos: 0, target: 0, vel: 0, activeIndex: 0 },
     history: { pos: 0, target: 0, vel: 0, activeIndex: 0 },
@@ -101,11 +117,14 @@ export class LibraryScene {
   private favorites = new Set<string>();
   private hoveredId: string | null = null;
 
-  // Close-up architectural lens (26° FOV)
-  private camPos = new THREE.Vector3(0, 0.18, 1.32);
-  private camLook = new THREE.Vector3(0, 0.142, 0.02);
-  private camTargetPos = new THREE.Vector3(0, 0.18, 1.32);
-  private camTargetLook = new THREE.Vector3(0, 0.142, 0.02);
+  // View Zoom (controlled cleanly from top-right toolbar, keyboard +/-/0, or Ctrl+Wheel)
+  private zoomLevel = 1.0;
+
+  // Camera state (gracefully elevated slightly to show the curved 3D circular ring & top gilt edges!)
+  private camPos = new THREE.Vector3(0, 0.44, 1.38);
+  private camLook = new THREE.Vector3(0, 0.14, -0.22);
+  private camTargetPos = new THREE.Vector3(0, 0.44, 1.38);
+  private camTargetLook = new THREE.Vector3(0, 0.14, -0.22);
 
   private pointerNdc = new THREE.Vector2(0, 0);
   private pointerDown = false;
@@ -130,7 +149,7 @@ export class LibraryScene {
 
     const w = container.clientWidth || window.innerWidth;
     const h = container.clientHeight || window.innerHeight;
-    this.camera = new THREE.PerspectiveCamera(26, w / Math.max(1, h), 0.04, 24);
+    this.camera = new THREE.PerspectiveCamera(28, w / Math.max(1, h), 0.04, 24);
     this.camera.position.copy(this.camPos);
 
     this.renderer = new THREE.WebGLRenderer({
@@ -147,7 +166,7 @@ export class LibraryScene {
     this.renderer.domElement.style.touchAction = 'none';
     container.appendChild(this.renderer.domElement);
 
-    this.floorGroup.name = 'studio-shadow-floor';
+    this.floorGroup.name = 'studio-ring-floor';
     this.scoreGroup.name = 'score-books-group';
     this.historyGroup.name = 'history-books-group';
     this.historyGroup.visible = false;
@@ -178,7 +197,6 @@ export class LibraryScene {
     onProgress?.(74, '搭建午后窗棂 4K 软阴影、N8AO 与 ACES 电影光影管线...');
     this.lighting = createLibraryLighting(this.scene, this.pbr);
     this.lighting.setQuality(quality);
-    this.buildSeamlessShadowFloor();
 
     const w = this.container.clientWidth || window.innerWidth;
     const h = this.container.clientHeight || window.innerHeight;
@@ -206,15 +224,12 @@ export class LibraryScene {
     this.historySpecs = historySpecs;
 
     this.buildAllScoreBooks();
+    this.buildCircularShadowFloor();
 
-    // Start centered on Mozart (or index 0 fallback)
+    // Start centered on Mozart (spine-forward in front of camera)
     const mozartIdx = books.findIndex((b) => b.id === 'mozart');
     const startIdx = mozartIdx >= 0 ? mozartIdx : 0;
     this.scrollState.scores = { pos: startIdx, target: startIdx, vel: 0, activeIndex: startIdx };
-    if (this.scoreNodes[startIdx]) {
-      this.scoreNodes[startIdx].focusBlend = 1;
-      this.scoreNodes[startIdx].assembly.upgradeCoverToHero();
-    }
 
     const tBooks = performance.now();
 
@@ -224,7 +239,7 @@ export class LibraryScene {
     this.camera.position.copy(this.camPos);
     this.camera.lookAt(this.camLook);
 
-    this.layoutCarouselBooks(1);
+    this.layoutRingBooks(1);
     this.bindEvents();
     this.post.render(0.016);
     const tRender = performance.now();
@@ -234,6 +249,7 @@ export class LibraryScene {
     if (this.scoreNodes[startIdx]) {
       this.callbacks.onFocusBook?.(this.scoreNodes[startIdx].item);
     }
+    this.callbacks.onZoomChange?.(this.zoomLevel);
 
     this.startLoop();
 
@@ -246,25 +262,63 @@ export class LibraryScene {
   }
 
   /**
-   * Seamless bookcase-free shadow catcher + subtle warm studio spotlight pool beneath the standing books,
-   * fading completely into the warm #190c06 background at its edges (ZERO shelf/cabinet geometry!).
+   * Computes exact circular ring geometry from inner-edge book thicknesses so every book around the
+   * full 360° circle has guaranteed breathing room with ZERO inner-edge clipping!
    */
-  private buildSeamlessShadowFloor(): void {
+  private assignRingAngles(nodes: RingNode[], minInnerRadius: number): RingMetrics {
+    const arcs = nodes.map((n) => n.spec.thickness + INNER_BOOK_GAP);
+    const totalInnerCirc = arcs.reduce((acc, v) => acc + v, 0);
+    const innerRadius = Math.max(minInnerRadius, totalInnerCirc / TWO_PI);
+    const actualCirc = innerRadius * TWO_PI;
+    const extraGapPerBook = Math.max(0, (actualCirc - totalInnerCirc) / Math.max(1, nodes.length));
+
+    let cursor = 0;
+    let maxDepth = 0;
+    let avgDepth = 0;
+    for (let i = 0; i < nodes.length; i++) {
+      const span = arcs[i] + extraGapPerBook;
+      const midArc = cursor + span * 0.5;
+      nodes[i].angle = (midArc / actualCirc) * TWO_PI;
+      nodes[i].radius = innerRadius + nodes[i].spec.depth * 0.5;
+      cursor += span;
+      maxDepth = Math.max(maxDepth, nodes[i].spec.depth);
+      avgDepth += nodes[i].spec.depth;
+    }
+    avgDepth /= Math.max(1, nodes.length);
+
+    return {
+      innerRadius,
+      centerRadius: innerRadius + avgDepth * 0.5,
+      outerRadius: innerRadius + maxDepth,
+    };
+  }
+
+  /**
+   * Seamless circular shadow-catching floor centered right under the 3D book ring (NO bookcase!),
+   * paired with a whisper-soft warm radial spotlight pool matching the studio atmosphere.
+   */
+  private buildCircularShadowFloor(): void {
+    for (const d of this.floorDisposables) d.dispose();
+    this.floorDisposables = [];
+    this.floorGroup.clear();
+
+    const ring = this.getActiveRingMetrics();
     const glowCanvas = document.createElement('canvas');
     glowCanvas.width = 512;
     glowCanvas.height = 512;
     const ctx = glowCanvas.getContext('2d')!;
-    const grad = ctx.createRadialGradient(256, 256, 12, 256, 256, 250);
-    grad.addColorStop(0, 'rgba(66, 36, 18, 0.52)');
-    grad.addColorStop(0.45, 'rgba(42, 22, 11, 0.28)');
-    grad.addColorStop(0.82, 'rgba(25, 12, 6, 0.08)');
+    const grad = ctx.createRadialGradient(256, 256, 40, 256, 256, 252);
+    grad.addColorStop(0, 'rgba(34, 18, 9, 0.22)');
+    grad.addColorStop(0.55, 'rgba(66, 36, 17, 0.44)');
+    grad.addColorStop(0.76, 'rgba(42, 22, 11, 0.26)');
     grad.addColorStop(1, 'rgba(25, 12, 6, 0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 512, 512);
 
     const glowTex = new THREE.CanvasTexture(glowCanvas);
     glowTex.colorSpace = THREE.SRGBColorSpace;
-    const poolGeo = new THREE.PlaneGeometry(5.6, 1.8);
+    const discSize = ring.outerRadius * 3.4;
+    const poolGeo = new THREE.PlaneGeometry(discSize, discSize);
     poolGeo.rotateX(-Math.PI / 2);
     const poolMat = new THREE.MeshBasicMaterial({
       map: glowTex,
@@ -272,13 +326,13 @@ export class LibraryScene {
       depthWrite: false,
     });
     const poolMesh = new THREE.Mesh(poolGeo, poolMat);
-    poolMesh.position.set(0, -0.001, 0.04);
+    poolMesh.position.set(0, -0.001, -ring.centerRadius);
 
-    const shadowGeo = new THREE.PlaneGeometry(9.0, 3.2);
+    const shadowGeo = new THREE.PlaneGeometry(ring.outerRadius * 4.4, ring.outerRadius * 4.4);
     shadowGeo.rotateX(-Math.PI / 2);
     const shadowMat = new THREE.ShadowMaterial({ opacity: 0.46 });
     const shadowMesh = new THREE.Mesh(shadowGeo, shadowMat);
-    shadowMesh.position.set(0, 0.0002, 0.04);
+    shadowMesh.position.set(0, 0.0002, -ring.centerRadius);
     shadowMesh.receiveShadow = true;
 
     this.floorGroup.add(poolMesh, shadowMesh);
@@ -289,12 +343,10 @@ export class LibraryScene {
     if (this.historyBooksBuilt) return;
     this.historyBooksBuilt = true;
     this.buildAllHistoryBooks();
-    if (this.historyNodes[0]) {
-      this.historyNodes[0].focusBlend = 1;
-      this.historyNodes[0].assembly.upgradeCoverToHero();
-    }
     if (this.activeShelfMode === 'history') {
-      this.layoutCarouselBooks(1);
+      this.buildCircularShadowFloor();
+      this.computeShelfOverviewCamera();
+      this.layoutRingBooks(1);
     }
   }
 
@@ -322,10 +374,13 @@ export class LibraryScene {
         item: book,
         spec,
         assembly: asm,
-        focusBlend: 0,
+        angle: 0,
+        radius: 0.75,
         hoverLift: 0,
+        focusPull: 0,
       });
     }
+    this.scoreRing = this.assignRingAngles(this.scoreNodes, 0.62);
   }
 
   private buildAllHistoryBooks(): void {
@@ -352,17 +407,23 @@ export class LibraryScene {
         item: lesson,
         spec,
         assembly: asm,
-        focusBlend: 0,
+        angle: 0,
+        radius: 0.66,
         hoverLift: 0,
+        focusPull: 0,
       });
     }
+    this.historyRing = this.assignRingAngles(this.historyNodes, 0.52);
   }
 
-  // Kept as no-op signature compatibility with app.ts
   public applyScoreLayouts(_layouts: ShelfBayLayout[], _instant = false): void {}
 
-  private getActiveNodes(): CarouselNode[] {
+  private getActiveNodes(): RingNode[] {
     return this.activeShelfMode === 'scores' ? this.scoreNodes : this.historyNodes;
+  }
+
+  private getActiveRingMetrics(): RingMetrics {
+    return this.activeShelfMode === 'scores' ? this.scoreRing : this.historyRing;
   }
 
   private getActiveScroll() {
@@ -373,12 +434,55 @@ export class LibraryScene {
     return ((v % n) + n) % n;
   }
 
-  private shortestDelta(index: number, center: number, n: number): number {
-    let d = index - center;
-    const half = n * 0.5;
-    while (d > half) d -= n;
-    while (d < -half) d += n;
-    return d;
+  private wrapAngle(a: number): number {
+    let r = a % TWO_PI;
+    if (r > Math.PI) r -= TWO_PI;
+    if (r < -Math.PI) r += TWO_PI;
+    return r;
+  }
+
+  /**
+   * Computes smooth ring angle for any continuous floating-point scroll index `pos`.
+   */
+  private sampleScrollAngle(nodes: RingNode[], pos: number): number {
+    const n = nodes.length;
+    if (!n) return 0;
+    const wrapped = this.wrapMod(pos, n);
+    const i0 = Math.floor(wrapped) % n;
+    const i1 = (i0 + 1) % n;
+    const frac = wrapped - Math.floor(wrapped);
+    const a0 = nodes[i0].angle;
+    let diff = nodes[i1].angle - a0;
+    if (diff < 0) diff += TWO_PI;
+    return a0 + diff * frac;
+  }
+
+  // -------------------------------------------------------------------------
+  // Top-Right View Zoom API (45% full 360° ring overview <-> 175% spine close-up)
+  // -------------------------------------------------------------------------
+  public getZoom(): number {
+    return this.zoomLevel;
+  }
+
+  public setZoom(next: number): void {
+    const clamped = Math.round(THREE.MathUtils.clamp(next, ZOOM_MIN, ZOOM_MAX) * 100) / 100;
+    if (Math.abs(clamped - this.zoomLevel) < 0.001) return;
+    this.stopCyclesRefine();
+    this.zoomLevel = clamped;
+    this.computeShelfOverviewCamera();
+    this.callbacks.onZoomChange?.(this.zoomLevel);
+  }
+
+  public zoomIn(): void {
+    this.setZoom(this.zoomLevel + 0.15);
+  }
+
+  public zoomOut(): void {
+    this.setZoom(this.zoomLevel - 0.15);
+  }
+
+  public resetZoom(): void {
+    this.setZoom(1.0);
   }
 
   public computeShelfOverviewCamera(): void {
@@ -386,22 +490,34 @@ export class LibraryScene {
     const h = this.container.clientHeight || window.innerHeight;
     const aspect = w / Math.max(1, h);
     const vFov = THREE.MathUtils.degToRad(this.camera.fov);
+    const ring = this.getActiveRingMetrics();
 
     const mastEl = document.querySelector<HTMLElement>('.mast');
     const timelineEl = document.querySelector<HTMLElement>('.timeline');
-    const topChrome = mastEl ? mastEl.getBoundingClientRect().height || 66 : 66;
+    const topChrome = mastEl ? mastEl.getBoundingClientRect().height || 68 : 68;
     const botChrome =
-      timelineEl && !timelineEl.hidden ? timelineEl.getBoundingClientRect().height || 92 : 92;
-    const visibleFracH = Math.max(0.58, (h - topChrome - botChrome) / Math.max(1, h));
+      timelineEl && !timelineEl.hidden ? timelineEl.getBoundingClientRect().height || 94 : 94;
+    const visibleFracH = Math.max(0.56, (h - topChrome - botChrome) / Math.max(1, h));
 
-    // Close-up framing: standing books (~0.29–0.34 m tall) fill ~66% of the clear stage cleanly!
-    const desiredVisibleH = (aspect < 1.25 ? 0.54 : 0.455) / visibleFracH;
-    const camZ = (desiredVisibleH * 0.5) / Math.tan(vFov * 0.5) + 0.14;
-    const chromeShiftY = ((botChrome - topChrome) / Math.max(1, h)) * desiredVisibleH * 0.32;
-    const lookY = 0.152 - chromeShiftY;
+    // Base distance shows the curved front arc heroically (~16-22 spines curving smoothly in 3D!).
+    // Zooming OUT (< 1.0) glides back & elevates gently to admire the entire 360° circular ring!
+    // Zooming IN (> 1.0) glides closer & lower to read every spine detail up close!
+    const baseVisibleH = (aspect < 1.25 ? 0.68 : 0.56) / visibleFracH;
+    const baseDist = (baseVisibleH * 0.5) / Math.tan(vFov * 0.5) + 0.12;
+    const dist = baseDist / this.zoomLevel;
 
-    this.camTargetPos.set(0, lookY + 0.042, camZ);
-    this.camTargetLook.set(0, lookY, 0.02);
+    // Smooth elevation curve: ~0.46m at 100% zoom (clearly shows ring curvature & gilt top edges),
+    // rises smoothly toward ~1.18m when zoomed out to 45%, lowers toward ~0.26m when zoomed in to 175%!
+    const zoomOutFactor = THREE.MathUtils.clamp((1.0 - this.zoomLevel) / (1.0 - ZOOM_MIN), 0, 1);
+    const zoomInFactor = THREE.MathUtils.clamp((this.zoomLevel - 1.0) / (ZOOM_MAX - 1.0), 0, 1);
+
+    const camY = 0.44 + zoomOutFactor * 0.72 - zoomInFactor * 0.17;
+    const lookZ = THREE.MathUtils.lerp(-ring.centerRadius * 0.32, -ring.centerRadius * 0.92, zoomOutFactor);
+    const chromeShiftY = ((botChrome - topChrome) / Math.max(1, h)) * (baseVisibleH / this.zoomLevel) * 0.18;
+    const lookY = 0.145 - chromeShiftY - zoomOutFactor * 0.04;
+
+    this.camTargetPos.set(0, camY, dist);
+    this.camTargetLook.set(0, lookY, lookZ);
   }
 
   public getFocusedItem(): BookRecord | LessonRecord | null {
@@ -451,8 +567,8 @@ export class LibraryScene {
   }
 
   /**
-   * Captures the exact 3D world-space camera & clicked book transform so ConicalBookReader
-   * lifts THIS EXACT hardcover book straight off the single row with ZERO jump!
+   * Captures the exact 3D world-space camera & clicked book transform on the circular ring so
+   * ConicalBookReader lifts THIS EXACT hardcover straight out of its angular slot with ZERO jump!
    */
   public getBookWorldLaunchPose(bookId: string, isLessonBook: boolean): BookLaunchPose | null {
     if (isLessonBook) this.ensureHistoryBooksBuilt();
@@ -460,19 +576,21 @@ export class LibraryScene {
     const asm = map.get(bookId);
     if (!asm) return null;
 
-    // If opened from Search/Bookmarks while off-screen in the infinite row, snap it into center focus first!
-    if (!asm.group.visible) {
-      const targetMode: 'scores' | 'history' = isLessonBook ? 'history' : 'scores';
-      if (this.activeShelfMode !== targetMode) {
-        this.setShelfMode(targetMode);
+    const targetMode: 'scores' | 'history' = isLessonBook ? 'history' : 'scores';
+    if (this.activeShelfMode !== targetMode) {
+      this.setShelfMode(targetMode);
+    }
+
+    // If opened from Search/Bookmarks while on the back half of the ring, bring it to the front first!
+    const nodes = this.getActiveNodes();
+    const idx = nodes.findIndex((n) => n.id === bookId);
+    if (idx >= 0) {
+      const scrollAng = this.sampleScrollAngle(nodes, this.getActiveScroll().pos);
+      const relAng = Math.abs(this.wrapAngle(nodes[idx].angle - scrollAng));
+      if (relAng > Math.PI * 0.42) {
+        this.scrollToIndex(idx, true);
+        this.layoutRingBooks(1);
       }
-      this.focusBook(bookId, true);
-      const nodes = this.getActiveNodes();
-      const idx = nodes.findIndex((n) => n.id === bookId);
-      if (idx >= 0) {
-        nodes[idx].focusBlend = 1;
-      }
-      this.layoutCarouselBooks(1);
     }
 
     asm.upgradeCoverToHero();
@@ -528,7 +646,9 @@ export class LibraryScene {
     this.historyGroup.visible = mode === 'history';
     this.hoveredId = null;
     this.callbacks.onHoverBook(null, 0, 0);
-    this.layoutCarouselBooks(1);
+    this.buildCircularShadowFloor();
+    this.computeShelfOverviewCamera();
+    this.layoutRingBooks(1);
     const focused = this.getFocusedItem();
     if (focused) this.callbacks.onFocusBook?.(focused);
   }
@@ -591,7 +711,7 @@ export class LibraryScene {
         this.pbr,
         lang,
         this.favorites.has(node.id),
-        node.focusBlend > 0.3,
+        false,
         false
       );
       fresh.setEaselVisible(false);
@@ -612,7 +732,7 @@ export class LibraryScene {
           this.pbr,
           lang,
           this.favorites.has('l' + node.id),
-          node.focusBlend > 0.3,
+          false,
           false
         );
         fresh.setEaselVisible(false);
@@ -623,19 +743,25 @@ export class LibraryScene {
       }
     }
 
-    this.layoutCarouselBooks(1);
+    this.layoutRingBooks(1);
   }
 
-  private layoutCarouselBooks(dt: number): void {
+  /**
+   * Positions every volume cleanly around the 360° 3D circular ring (spines facing radially outward,
+   * NEVER pivoting 90° horizontally!). Hovered books slide gently outward radially like pulling a book
+   * by its spine; clicking any book opens it immediately!
+   */
+  private layoutRingBooks(dt: number): void {
     const nodes = this.getActiveNodes();
     const n = nodes.length;
     if (!n) return;
 
+    const ring = this.getActiveRingMetrics();
     const st = this.getActiveScroll();
     const smoothPos = dt >= 1 ? 1 : 1 - Math.exp(-dt * 10.5);
-    const smoothFocus = dt >= 1 ? 1 : 1 - Math.exp(-dt * 9.0);
+    const smoothHover = dt >= 1 ? 1 : 1 - Math.exp(-dt * 11.0);
 
-    // Smooth inertia coasting after drag release, then crisp snap onto nearest book
+    // Smooth inertia coasting after drag release, then gentle settle onto nearest book
     if (!this.pointerDown) {
       if (Math.abs(st.vel) > 0.02) {
         st.target += st.vel * dt;
@@ -648,89 +774,45 @@ export class LibraryScene {
     }
     st.pos += (st.target - st.pos) * smoothPos;
 
-    const centerMod = this.wrapMod(st.pos, n);
     const nearestIdx = this.wrapMod(Math.round(st.pos), n);
-
     if (nearestIdx !== st.activeIndex) {
       st.activeIndex = nearestIdx;
       const focusedNode = nodes[nearestIdx];
       if (focusedNode) {
-        focusedNode.assembly.upgradeCoverToHero();
         this.callbacks.onFocusBook?.(focusedNode.item);
       }
     }
 
-    // Upgrade hero cover textures lazily for focused book and immediate neighbors
-    nodes[nearestIdx]?.assembly.upgradeCoverToHero();
-    nodes[this.wrapMod(nearestIdx - 1, n)]?.assembly.upgradeCoverToHero();
-    nodes[this.wrapMod(nearestIdx + 1, n)]?.assembly.upgradeCoverToHero();
-
-    const speedFrac = THREE.MathUtils.clamp(Math.abs(st.target - st.pos) * 0.85, 0, 1);
-    for (let i = 0; i < n; i++) {
-      const node = nodes[i];
-      const d = Math.abs(this.shortestDelta(i, centerMod, n));
-      const wantFocus = d < 0.42 ? (1 - d / 0.42) * (1 - speedFrac * 0.55) : 0;
-      node.focusBlend += (wantFocus - node.focusBlend) * smoothFocus;
-
-      const wantHover = !this.pointerDown && this.hoveredId === node.id && node.focusBlend < 0.5 ? 1 : 0;
-      node.hoverLift += (wantHover - node.hoverLift) * smoothFocus;
-    }
-
-    // Walk outward left & right from center book so varied real thicknesses NEVER overlap!
-    const visibleHalfWindow = Math.min(18, Math.floor((n - 1) / 2));
-    const xPositions = new Float32Array(n);
-    const visibleFlags = new Uint8Array(n);
-
-    const effectiveWidth = (idx: number) => {
-      const node = nodes[idx];
-      const spineW = node.spec.thickness;
-      const coverW = node.spec.depth + 0.036;
-      return THREE.MathUtils.lerp(spineW, coverW, node.focusBlend);
-    };
-
-    const centerIdx = nearestIdx;
-    const fracOffset = this.shortestDelta(centerIdx, centerMod, n);
-    const centerW = effectiveWidth(centerIdx);
-    xPositions[centerIdx] = fracOffset * (centerW + BOOK_GAP);
-    visibleFlags[centerIdx] = 1;
-
-    // Walk right (+1 .. +visibleHalfWindow)
-    let cursorRight = xPositions[centerIdx] + centerW * 0.5;
-    for (let step = 1; step <= visibleHalfWindow; step++) {
-      const idx = this.wrapMod(centerIdx + step, n);
-      const w = effectiveWidth(idx);
-      xPositions[idx] = cursorRight + BOOK_GAP + w * 0.5;
-      cursorRight = xPositions[idx] + w * 0.5;
-      visibleFlags[idx] = 1;
-    }
-
-    // Walk left (-1 .. -visibleHalfWindow)
-    let cursorLeft = xPositions[centerIdx] - centerW * 0.5;
-    for (let step = 1; step <= visibleHalfWindow; step++) {
-      const idx = this.wrapMod(centerIdx - step, n);
-      const w = effectiveWidth(idx);
-      xPositions[idx] = cursorLeft - BOOK_GAP - w * 0.5;
-      cursorLeft = xPositions[idx] - w * 0.5;
-      visibleFlags[idx] = 1;
-    }
+    const scrollAngle = this.sampleScrollAngle(nodes, st.pos);
+    const centerZ = -ring.centerRadius;
 
     for (let i = 0; i < n; i++) {
       const node = nodes[i];
-      const isVis = visibleFlags[i] === 1 && node.assembly !== this.hiddenReadingBook;
+      const isVis = node.assembly !== this.hiddenReadingBook;
       node.assembly.group.visible = isVis;
       if (!isVis) continue;
 
-      const fb = node.focusBlend;
-      const easeFb = fb * fb * (3 - 2 * fb);
-      const hl = node.hoverLift;
+      const theta = this.wrapAngle(node.angle - scrollAngle);
+      const isHovered = !this.pointerDown && this.hoveredId === node.id;
+      const isFrontCenter = i === nearestIdx && !this.pointerDown;
 
-      // Focused book pulls gently forward & pivots -90° (+0.10 rad gleam) to show its vivid hero cover!
-      const zPull = easeFb * 0.088 + hl * 0.030;
-      const yLift = easeFb * 0.006 + hl * 0.005;
-      const rotY = -easeFb * (Math.PI * 0.5 - 0.10);
+      node.hoverLift += ((isHovered ? 1 : 0) - node.hoverLift) * smoothHover;
+      node.focusPull += ((isFrontCenter ? 1 : 0) - node.focusPull) * smoothHover;
 
-      node.assembly.group.position.set(xPositions[i], yLift, zPull);
-      node.assembly.group.rotation.set(0, rotY, 0);
+      // Subtle tactile radial pull outward (NO 90° sideways pivot!)
+      const radialPull = node.hoverLift * 0.044 + node.focusPull * 0.012;
+      const yLift = node.hoverLift * 0.007;
+      const r = node.radius + radialPull;
+
+      const sinT = Math.sin(theta);
+      const cosT = Math.cos(theta);
+      const x = r * sinT;
+      const z = centerZ + r * cosT;
+
+      // Spine (+Z_local) faces radially outward along (sinT, 0, cosT)!
+      // Slight gentle pitch on hover for authentic tactile shelf pull feel.
+      node.assembly.group.position.set(x, yLift, z);
+      node.assembly.group.rotation.set(node.hoverLift * 0.045, theta, 0);
     }
   }
 
@@ -794,7 +876,8 @@ export class LibraryScene {
         }
         if (this.pointerMoved) {
           const st = this.getActiveScroll();
-          const pxPerBook = Math.max(46, (this.container.clientWidth || 1280) / 14);
+          // Drag sensitivity scales gently with zoom so both close-up and zoomed-out ring spin feel natural!
+          const pxPerBook = Math.max(28, ((this.container.clientWidth || 1280) / 16) * this.zoomLevel);
           st.target = this.dragStartScroll - dx / pxPerBook;
           const now = performance.now();
           const dtMs = Math.max(8, now - this.lastDragTime);
@@ -837,18 +920,10 @@ export class LibraryScene {
       if (!this.pointerMoved && e.type === 'pointerup') {
         const hit = this.getRaycastHit(e.clientX, e.clientY);
         if (hit?.bookId) {
-          const nodes = this.getActiveNodes();
-          const idx = nodes.findIndex((n) => n.id === hit.bookId);
-          if (idx >= 0) {
-            const node = nodes[idx];
-            if (idx === st.activeIndex && node.focusBlend > 0.60) {
-              // Clicking the centered hero cover -> launch 3D single-book open!
-              this.callbacks.onSelectBook(node.item);
-            } else {
-              // Clicking any side spine -> smoothly glide it into center hero cover view!
-              this.scrollToIndex(idx);
-              this.callbacks.onBookHoverSound();
-            }
+          const rec = hit.isLesson ? lessonById.get(hit.bookId) : bookById.get(hit.bookId);
+          if (rec) {
+            // Direct single-click opens the clicked book cleanly straight from the ring!
+            this.callbacks.onSelectBook(rec);
           }
         }
       } else if (Math.abs(st.vel) < 0.25) {
@@ -860,9 +935,16 @@ export class LibraryScene {
       if (this.modalPaused || this.hiddenReadingBook) return;
       e.preventDefault();
       this.stopCyclesRefine();
+
+      // Ctrl/Meta + Wheel zooms the view smoothly; standard wheel spins the 3D circular ring!
+      if (e.ctrlKey || e.metaKey) {
+        this.setZoom(this.zoomLevel - e.deltaY * 0.0016);
+        return;
+      }
+
       const st = this.getActiveScroll();
       const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      st.target += delta * 0.0042;
+      st.target += delta * 0.0046;
       st.vel = 0;
       window.clearTimeout(this.wheelSnapTimer);
       this.wheelSnapTimer = window.setTimeout(() => {
@@ -901,7 +983,7 @@ export class LibraryScene {
       const elapsed = this.clock.elapsedTime;
       const smooth = 1 - Math.exp(-dt * 7.5);
 
-      const parallaxX = !this.cyclesRefine.active ? this.pointerNdc.x * 0.028 : 0;
+      const parallaxX = !this.cyclesRefine.active ? this.pointerNdc.x * 0.026 : 0;
       const parallaxY = !this.cyclesRefine.active ? this.pointerNdc.y * 0.014 : 0;
 
       const desiredPos = this.camTargetPos.clone();
@@ -913,7 +995,7 @@ export class LibraryScene {
       this.camera.position.copy(this.camPos);
       this.camera.lookAt(this.camLook);
 
-      this.layoutCarouselBooks(dt);
+      this.layoutRingBooks(dt);
       this.dust.update(elapsed);
 
       if (!this.cyclesRefine.active || this.cyclesRefine.modeLabel !== 'WebGPU Cycles Path Tracing') {

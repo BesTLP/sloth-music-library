@@ -989,3 +989,47 @@ button {
 .carousel-arrow-btn.next {
   right: clamp(16px, 2vw, 36px);
 }
+
+/* Warm-Brass Top-Right View Zoom Pill Control */
+.zoom-control {
+  display: inline-flex;
+  align-items: center;
+  height: clamp(32px, 3.2vh, 52px);
+  border-radius: 999px;
+  border: 1px solid var(--border-gold);
+  background: var(--walnut-glass);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  color: var(--gold);
+}
+
+.zoom-step-btn {
+  width: clamp(28px, 2.4vw, 38px);
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: clamp(15px, 1.15vw, 20px);
+  line-height: 1;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.zoom-step-btn:hover {
+  background: rgba(201, 157, 85, 0.20);
+  color: #fff6dc;
+}
+
+.zoom-val-btn {
+  min-width: clamp(46px, 3.6vw, 62px);
+  height: 100%;
+  padding: 0 6px;
+  font-size: clamp(11px, 0.82vw, 15px);
+  letter-spacing: 0.04em;
+  border-left: 1px solid rgba(224, 185, 118, 0.18);
+  border-right: 1px solid rgba(224, 185, 118, 0.18);
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.zoom-val-btn:hover {
+  background: rgba(201, 157, 85, 0.14);
+  color: #fff6dc;
+}
