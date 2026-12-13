@@ -63,43 +63,40 @@ function loadSvgImage(url: string): Promise<HTMLImageElement | null> {
 }
 
 function paintArchivalPaper(ctx: CanvasRenderingContext2D, w: number, h: number, side: 'left' | 'right' | 'cover') {
-  // Warm antique cotton-rag paper base
-  ctx.fillStyle = '#f5eedc';
+  // Clean, luminous museum-grade archival cotton-rag paper base
+  // (3D LeafThrough fiber grain, resting page dome, raking specular sheen & physical gutter shadows are lit in WebGL!)
+  ctx.fillStyle = '#f8f4eb';
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle laid-paper horizontal chain & wire lines (real rag-paper tooth!)
-  ctx.fillStyle = 'rgba(130, 102, 62, 0.028)';
-  for (let y = 0; y < h; y += 5) {
+  // Ultra-subtle laid-paper horizontal wire lines
+  ctx.fillStyle = 'rgba(130, 108, 76, 0.014)';
+  for (let y = 0; y < h; y += 6) {
     ctx.fillRect(0, y, w, 1);
   }
-  ctx.fillStyle = 'rgba(130, 102, 62, 0.022)';
-  for (let x = 36; x < w; x += 68) {
-    ctx.fillRect(x, 0, 1, h);
-  }
 
-  // Gentle organic paper aging vignette around outer edges
-  const edgeVig = ctx.createRadialGradient(w * 0.5, h * 0.48, w * 0.28, w * 0.5, h * 0.5, h * 0.72);
-  edgeVig.addColorStop(0, 'rgba(255,252,244,0.18)');
-  edgeVig.addColorStop(0.75, 'rgba(218,198,158,0.06)');
-  edgeVig.addColorStop(1, 'rgba(165,134,88,0.22)');
+  // Whisper-soft tonal warmth near outer perimeter (avoids muddy brown corners while keeping organic paper warmth)
+  const edgeVig = ctx.createRadialGradient(w * 0.5, h * 0.48, w * 0.34, w * 0.5, h * 0.5, h * 0.78);
+  edgeVig.addColorStop(0, 'rgba(255,254,250,0.22)');
+  edgeVig.addColorStop(0.8, 'rgba(235,224,202,0.03)');
+  edgeVig.addColorStop(1, 'rgba(182,162,132,0.07)');
   ctx.fillStyle = edgeVig;
   ctx.fillRect(0, 0, w, h);
 
-  // Soft authentic center-binding gutter shadow toward spine
+  // Subtle physical binding crease hint (real 3D gutter shadow comes from LeafThrough raking key light + contact shadow!)
   if (side === 'left') {
-    const g = ctx.createLinearGradient(w * 0.84, 0, w, 0);
-    g.addColorStop(0, 'rgba(65, 45, 22, 0)');
-    g.addColorStop(0.65, 'rgba(65, 45, 22, 0.06)');
-    g.addColorStop(1, 'rgba(42, 26, 10, 0.24)');
+    const g = ctx.createLinearGradient(w * 0.90, 0, w, 0);
+    g.addColorStop(0, 'rgba(55, 42, 26, 0)');
+    g.addColorStop(0.7, 'rgba(55, 42, 26, 0.03)');
+    g.addColorStop(1, 'rgba(38, 28, 18, 0.11)');
     ctx.fillStyle = g;
-    ctx.fillRect(w * 0.84, 0, w * 0.16, h);
+    ctx.fillRect(w * 0.90, 0, w * 0.10, h);
   } else if (side === 'right') {
-    const g = ctx.createLinearGradient(0, 0, w * 0.16, 0);
-    g.addColorStop(0, 'rgba(42, 26, 10, 0.24)');
-    g.addColorStop(0.35, 'rgba(65, 45, 22, 0.06)');
-    g.addColorStop(1, 'rgba(65, 45, 22, 0)');
+    const g = ctx.createLinearGradient(0, 0, w * 0.10, 0);
+    g.addColorStop(0, 'rgba(38, 28, 18, 0.11)');
+    g.addColorStop(0.3, 'rgba(55, 42, 26, 0.03)');
+    g.addColorStop(1, 'rgba(55, 42, 26, 0)');
     ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w * 0.16, h);
+    ctx.fillRect(0, 0, w * 0.10, h);
   }
 }
 
