@@ -1,7 +1,13 @@
 import * as THREE from 'three';
-import type { BookRecord, EdgeFinishKind, LessonRecord, PhysicalBookSpec } from '../types';
+import type { BookRecord, ComposerProfile, EdgeFinishKind, LessonRecord, PhysicalBookSpec } from '../types';
 import type { PbrLibrary } from '../materials/pbrLibrary';
-import { generateCoverMaps, generateSpineMaps, type BookPbrMaps } from '../materials/bookTextureAtlas';
+import {
+  generateComposerCoverMaps,
+  generateComposerSpineMaps,
+  generateCoverMaps,
+  generateSpineMaps,
+  type BookPbrMaps,
+} from '../materials/bookTextureAtlas';
 
 interface SharedBookMaterials {
   headbandMats: Map<string, THREE.MeshStandardMaterial>;
@@ -671,6 +677,197 @@ export function buildBookAssembly(
     setEaselVisible: (v: boolean) => {
       easelGroup.visible = v;
     },
+    dispose: () => {
+      for (const d of disposables) d.dispose();
+      spineMaps.dispose();
+      coverMaps?.dispose();
+    },
+  };
+}
+
+/**
+ * Builds a minimalist gallery 3D hardcover volume for a Composer (spine displays circular portrait
+ * medallion + crisp composer name + birth year; thickness reflects curated score count).
+ */
+export function buildComposerBookAssembly(
+  composer: ComposerProfile,
+  spec: PhysicalBookSpec,
+  pbr: PbrLibrary,
+  lang: 0 | 1,
+  initialFavorited = false
+): BookAssembly {
+  const group = new THREE.Group();
+  group.name = `composer-${composer.id}`;
+  group.userData = { bookId: composer.id, isComposer: true, isLesson: false, era: composer.era };
+
+  const disposables: { dispose: () => void }[] = [];
+  const shared = getSharedBookMaterials(pbr);
+  const bindingSet = spec.bindingKind === 'cloth' ? pbr.cloth : pbr.leather;
+
+  const spineMaps = generateComposerSpineMaps(composer, spec, pbr, lang);
+  let coverMaps: BookPbrMaps | null = null;
+
+  const sharedBindingProps = {
+    normalMap: bindingSet.nor,
+    normalScale: new THREE.Vector2(spec.bindingKind === 'cloth' ? 0.50 : 0.42, spec.bindingKind === 'cloth' ? 0.50 : 0.42),
+    aoMap: bindingSet.ao,
+    aoMapIntensity: 0.36,
+    clearcoat: spec.bindingKind === 'leather' ? 0.14 : 0.02,
+    clearcoatRoughness: 0.36,
+    sheen: spec.bindingKind === 'cloth' ? 0.12 : 0.0,
+    sheenRoughness: 0.80,
+    sheenColor: new THREE.Color('#e8e6e0'),
+    envMapIntensity: 0.95,
+  };
+
+  const spineMat = new THREE.MeshPhysicalMaterial({
+    ...sharedBindingProps,
+    map: spineMaps.albedo,
+    roughnessMap: bindingSet.rough,
+    roughness: spec.bindingKind === 'cloth' ? 0.86 : 0.56,
+    metalness: 0.04,
+  });
+  disposables.push(spineMat);
+
+  const backCoverMat = new THREE.MeshPhysicalMaterial({
+    ...sharedBindingProps,
+    color: new THREE.Color(composer.spineColor),
+    roughnessMap: bindingSet.rough,
+    roughness: spec.bindingKind === 'cloth' ? 0.88 : 0.60,
+    metalness: 0.02,
+  });
+  disposables.push(backCoverMat);
+
+  // Rounded Spine
+  const spineGeo = createRoundedSpineGeometry(spec.thickness, spec.height, spec.depth, spec.boardThick);
+  disposables.push(spineGeo);
+  const spineMesh = new THREE.Mesh(spineGeo, spineMat);
+  spineMesh.castShadow = true;
+  spineMesh.receiveShadow = true;
+  spineMesh.userData = group.userData;
+  group.add(spineMesh);
+
+  // Subtle collar bands on thicker master volumes
+  if (spec.raisedBands > 0) {
+    const bandGeo = createRaisedBandsGeometry(
+      spec.thickness,
+      spec.height,
+      spec.depth,
+      spec.boardThick,
+      spec.raisedBands,
+      spec.bandHeight
+    );
+    disposables.push(bandGeo);
+    const bandMat = new THREE.MeshPhysicalMaterial({
+      ...sharedBindingProps,
+      color: new THREE.Color(composer.spineColor).multiplyScalar(1.04),
+      roughness: 0.48,
+      metalness: 0.02,
+    });
+    disposables.push(bandMat);
+    const bandMesh = new THREE.Mesh(bandGeo, bandMat);
+    bandMesh.castShadow = true;
+    bandMesh.receiveShadow = true;
+    bandMesh.userData = group.userData;
+    group.add(bandMesh);
+  }
+
+  // Beveled Front & Back Boards
+  const boardGeo = createBeveledBoardGeometry(spec.boardThick, spec.height, spec.depth);
+  disposables.push(boardGeo);
+
+  const frontBoard = new THREE.Mesh(boardGeo, backCoverMat);
+  frontBoard.position.set(spec.thickness / 2 - spec.boardThick / 2, spec.height / 2, 0);
+  frontBoard.castShadow = true;
+  frontBoard.receiveShadow = true;
+  frontBoard.userData = group.userData;
+  group.add(frontBoard);
+
+  const backBoard = new THREE.Mesh(boardGeo, backCoverMat);
+  backBoard.position.set(-spec.thickness / 2 + spec.boardThick / 2, spec.height / 2, 0);
+  backBoard.castShadow = true;
+  backBoard.receiveShadow = true;
+  backBoard.userData = group.userData;
+  group.add(backBoard);
+
+  // Recessed Layered Paper Text Block
+  const blockGeo = createTextBlockGeometry(spec);
+  disposables.push(blockGeo);
+  const pageSideMat = shared.pageSideMats.get(spec.edgeFinish)!;
+  const pageTopMat = shared.pageTopMats.get(spec.edgeFinish)!;
+  const blockMesh = new THREE.Mesh(blockGeo, [
+    pageSideMat,
+    pageSideMat,
+    pageTopMat,
+    pageSideMat,
+    pageSideMat,
+    spec.edgeFinish === 'gilt' ? pageTopMat : pageSideMat,
+  ]);
+  blockMesh.position.set(0, spec.height / 2, (spec.overhang - spec.boardThick * 0.5) * 0.5);
+  blockMesh.castShadow = true;
+  blockMesh.receiveShadow = true;
+  blockMesh.userData = group.userData;
+  group.add(blockMesh);
+
+  // Woven Headband & Tailband
+  const hbMat = getHeadbandMaterial(shared, spec.headbandPrimary, spec.headbandSecondary);
+  const hbRadius = Math.min(0.0024, spec.thickness * 0.08);
+  const hbGeo = new THREE.CylinderGeometry(hbRadius, hbRadius, Math.max(0.008, spec.thickness - spec.boardThick * 2.5), 10);
+  hbGeo.rotateZ(Math.PI / 2);
+  disposables.push(hbGeo);
+
+  const headband = new THREE.Mesh(hbGeo, hbMat);
+  headband.position.set(0, spec.height - spec.overhang - hbRadius * 0.35, spec.depth / 2 - spec.boardThick * 0.9);
+  group.add(headband);
+
+  const tailband = new THREE.Mesh(hbGeo, hbMat);
+  tailband.position.set(0, spec.overhang + hbRadius * 0.35, spec.depth / 2 - spec.boardThick * 0.9);
+  group.add(tailband);
+
+  // Satin Ribbon Bookmark
+  const ribbonGeo = createRibbonGeometry(spec);
+  disposables.push(ribbonGeo);
+  const ribbonMesh = new THREE.Mesh(ribbonGeo, shared.ribbonMat);
+  ribbonMesh.visible = initialFavorited;
+  ribbonMesh.castShadow = true;
+  group.add(ribbonMesh);
+
+  const easelGroup = new THREE.Group();
+  easelGroup.visible = false;
+
+  let isHeroCover = false;
+  const upgradeCoverToHero = () => {
+    if (isHeroCover) return;
+    isHeroCover = true;
+    coverMaps = generateComposerCoverMaps(composer, spec, pbr, lang);
+    const frontCoverMat = new THREE.MeshPhysicalMaterial({
+      ...sharedBindingProps,
+      map: coverMaps.albedo,
+      bumpMap: coverMaps.bump,
+      bumpScale: 0.0005,
+      roughnessMap: coverMaps.roughness,
+      metalnessMap: coverMaps.metalness,
+      roughness: 1.0,
+      metalness: 1.0,
+    });
+    disposables.push(frontCoverMat);
+    frontBoard.material = frontCoverMat;
+  };
+
+  return {
+    group,
+    id: composer.id,
+    spec,
+    ribbonMesh,
+    easelGroup,
+    coverMesh: frontBoard,
+    getSpineTexture: () => spineMaps.albedo,
+    setSpineOrientation: () => {},
+    upgradeCoverToHero,
+    setRibbonVisible: (v: boolean) => {
+      ribbonMesh.visible = v;
+    },
+    setEaselVisible: () => {},
     dispose: () => {
       for (const d of disposables) d.dispose();
       spineMaps.dispose();

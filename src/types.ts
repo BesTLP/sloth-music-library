@@ -112,3 +112,79 @@ export interface PlacedBookTransform {
 
 export type SectionMode = 'scores' | 'history' | 'weekly';
 export type QualityPreset = 'ultra' | 'high' | 'balanced';
+
+// ---------------------------------------------------------------------------
+// Composer-Centric Archive & Multi-Format Score Engine Types
+// ---------------------------------------------------------------------------
+export type ScoreFormat = 'image' | 'pdf' | 'svg' | 'musicxml' | 'mscz';
+
+export interface ScoreAssetItem {
+  id: string;
+  composerId: string;
+  order: number;
+  title: Bilingual;
+  subtitle?: Bilingual;
+  yearLabel?: Bilingual;
+  format: ScoreFormat;
+  fileUrl?: string;
+  pageUrls?: string[];
+  coverUrl?: string;
+  audioUrl?: string;
+  audioDurationSec?: number;
+  citationUrl?: string;
+  analysisText?: Bilingual;
+  tags?: string[];
+  legacyBook?: BookRecord;
+  isUploaded?: boolean;
+  createdAt?: string;
+}
+
+export interface CustomComposerRecord {
+  id: string;
+  name: Bilingual;
+  shortName: Bilingual;
+  era: number; // 0..5
+  birthYear: number;
+  deathYear?: number;
+  portraitUrl?: string;
+  portraitStatus?: 'pending-ai' | 'ready';
+  createdAt?: string;
+}
+
+export interface ComposerProfile {
+  id: string;
+  index: number; // 0-based chronological rank
+  name: Bilingual;
+  shortName: Bilingual;
+  birthYear: number;
+  deathYear?: number;
+  lifespanLabel: string;
+  era: number; // 0..5
+  portraitKey?: string;
+  portraitUrl?: string;
+  portraitStatus: 'pending-ai' | 'ready';
+  spineColor: string;
+  ink: string;
+  accentGold: string;
+  scores: ScoreAssetItem[];
+  isCustom?: boolean;
+}
+
+export interface ScoresManifestData {
+  version: number;
+  updatedAt: string;
+  customComposers?: CustomComposerRecord[];
+  composerOrderOverrides?: Record<string, number>;
+  scoreOrderOverrides?: Record<string, string[]>;
+  extraScores: Omit<ScoreAssetItem, 'legacyBook'>[];
+}
+
+export interface CuratorAuthState {
+  enabled: boolean;
+  mode: 'none' | 'github' | 'local';
+  login?: string;
+  token?: string;
+  repoOwner: string;
+  repoName: string;
+  branch: string;
+}

@@ -12,6 +12,7 @@ export interface ConicalBookOptions {
   pbr: PbrLibrary;
   launchPose?: BookLaunchPose | null;
   startClosed?: boolean;
+  openOffsetX?: number;
   onPageChange: (detail: PageChangeDetail) => void;
   onTurnStart?: () => void;
   onClickOutside?: () => void;
@@ -752,6 +753,11 @@ export class ConicalBookReader {
   private sheets: SheetState[] = [];
   private hotspots: PageHotspot[];
   private disposables: { dispose: () => void }[] = [];
+  private sheetDisposables: { dispose: () => void }[] = [];
+  private sheetGeo!: THREE.PlaneGeometry;
+  private patternTex!: THREE.CanvasTexture;
+  private blankTex!: THREE.CanvasTexture;
+  private openOffsetX = 0;
 
   // Exact world-space launch & reading transforms
   private hasLaunchPose: boolean;
@@ -816,6 +822,7 @@ export class ConicalBookReader {
     this.pageCount = opts.canvases.length;
     this.hotspots = opts.hotspots;
     this.hasLaunchPose = Boolean(opts.launchPose);
+    this.openOffsetX = opts.openOffsetX ?? 0;
     this.callbacks = {
       onPageChange: opts.onPageChange,
       onTurnStart: opts.onTurnStart,
@@ -1011,19 +1018,9 @@ export class ConicalBookReader {
     );
     this.scene.add(this.bookGroup);
 
-    const sheetGeo = createHighResSheetGeometry();
-    const patternTex = createPaperPatternTexture(this.renderer);
-    this.disposables.push(sheetGeo, patternTex);
-
-    const maxAniso = Math.min(16, this.renderer.capabilities.getMaxAnisotropy());
-    const makePageTex = (canvas: HTMLCanvasElement) => {
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.anisotropy = maxAniso;
-      tex.needsUpdate = true;
-      this.disposables.push(tex);
-      return tex;
-    };
+    this.sheetGeo = createHighResSheetGeometry();
+    this.patternTex = createPaperPatternTexture(this.renderer);
+    this.disposables.push(this.sheetGeo, this.patternTex);
 
     const blankCanvas = document.createElement('canvas');
     blankCanvas.width = 4;
@@ -1031,61 +1028,14 @@ export class ConicalBookReader {
     const bCtx = blankCanvas.getContext('2d')!;
     bCtx.fillStyle = '#f8f4eb';
     bCtx.fillRect(0, 0, 4, 4);
-    const blankTex = makePageTex(blankCanvas);
+    this.blankTex = new THREE.CanvasTexture(blankCanvas);
+    this.blankTex.colorSpace = THREE.SRGBColorSpace;
+    this.blankTex.needsUpdate = true;
+    this.disposables.push(this.blankTex);
 
     const sheetCount = Math.ceil(opts.canvases.length / 2);
     this.current = opts.startClosed ? 0 : Math.min(1, sheetCount);
-
-    for (let i = 0; i < sheetCount; i++) {
-      const frontTex = makePageTex(opts.canvases[2 * i]);
-      const backTex = opts.canvases[2 * i + 1] ? makePageTex(opts.canvases[2 * i + 1]) : blankTex;
-      const frontIsCover = i === 0;
-      const backIsCover = i === sheetCount - 1;
-      const isHardcover = frontIsCover || backIsCover;
-      const { material, depthMaterial, uniforms } = createHybridSheetMaterial(
-        frontTex,
-        backTex,
-        patternTex,
-        frontIsCover,
-        backIsCover
-      );
-      this.disposables.push(material, depthMaterial);
-
-      const mesh = new THREE.Mesh(sheetGeo, material);
-      mesh.customDepthMaterial = depthMaterial;
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      mesh.frustumCulled = false;
-      this.bookGroup.add(mesh);
-
-      const initialSide: 0 | 1 = i < this.current ? 1 : 0;
-      const lift0 = stackLift(i, sheetCount, 0);
-      const lift1 = stackLift(i, sheetCount, 1);
-
-      this.sheets.push({
-        index: i,
-        isHardcover,
-        frontIsCover,
-        backIsCover,
-        mesh,
-        uniforms,
-        frontTex,
-        backTex,
-        side: initialSide,
-        active: false,
-        dir: initialSide === 1 ? -1 : 1,
-        cornerY: -HALF_H,
-        pointerX: initialSide === 1 ? -1 : 1,
-        pointerY: -HALF_H,
-        targetX: initialSide === 1 ? -1 : 1,
-        targetY: -HALF_H,
-        progress: initialSide,
-        liftBase: lift0,
-        liftSpan: lift1 - lift0,
-        flight: null,
-        rigidClose: null,
-      });
-    }
+    this.rebuildSheetMeshes(opts.canvases, this.current);
 
     this.flightProgress = this.hasLaunchPose ? 0 : 1;
     this.updateAllSheets(0.016, performance.now());
@@ -1121,11 +1071,13 @@ export class ConicalBookReader {
     const fitH = 1.40 * H * S;
     const dRead = Math.max((fitH * 0.5) / tanHalf, (fitW * 0.5) / (tanHalf * aspect));
     const visibleH = 2 * dRead * tanHalf;
+    const visibleW = visibleH * aspect;
 
     this.readCenterPos
       .copy(this.camera.position)
       .addScaledVector(this.camForward, dRead)
-      .addScaledVector(this.camUp, 0.026 * visibleH);
+      .addScaledVector(this.camRight, this.openOffsetX * visibleW)
+      .addScaledVector(this.camUp, 0.022 * visibleH);
 
     if (lp) {
       const qAlign = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 2);
@@ -1917,12 +1869,108 @@ export class ConicalBookReader {
     this.renderer.render(this.scene, this.camera);
   };
 
+  private rebuildSheetMeshes(canvases: HTMLCanvasElement[], initialCurrent: number): void {
+    for (const s of this.sheets) {
+      this.bookGroup.remove(s.mesh);
+    }
+    this.sheets = [];
+    for (const d of this.sheetDisposables) d.dispose();
+    this.sheetDisposables = [];
+
+    const maxAniso = Math.min(16, this.renderer.capabilities.getMaxAnisotropy());
+    const makePageTex = (canvas: HTMLCanvasElement) => {
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = maxAniso;
+      tex.needsUpdate = true;
+      this.sheetDisposables.push(tex);
+      return tex;
+    };
+
+    this.pageCount = canvases.length;
+    const sheetCount = Math.ceil(canvases.length / 2);
+    this.current = THREE.MathUtils.clamp(initialCurrent, 0, sheetCount);
+
+    for (let i = 0; i < sheetCount; i++) {
+      const frontTex = makePageTex(canvases[2 * i]);
+      const backTex = canvases[2 * i + 1] ? makePageTex(canvases[2 * i + 1]) : this.blankTex;
+      const frontIsCover = i === 0;
+      const backIsCover = i === sheetCount - 1;
+      const isHardcover = frontIsCover || backIsCover;
+      const { material, depthMaterial, uniforms } = createHybridSheetMaterial(
+        frontTex,
+        backTex,
+        this.patternTex,
+        frontIsCover,
+        backIsCover
+      );
+      this.sheetDisposables.push(material, depthMaterial);
+
+      const mesh = new THREE.Mesh(this.sheetGeo, material);
+      mesh.customDepthMaterial = depthMaterial;
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      mesh.frustumCulled = false;
+      this.bookGroup.add(mesh);
+
+      const initialSide: 0 | 1 = i < this.current ? 1 : 0;
+      const lift0 = stackLift(i, sheetCount, 0);
+      const lift1 = stackLift(i, sheetCount, 1);
+
+      this.sheets.push({
+        index: i,
+        isHardcover,
+        frontIsCover,
+        backIsCover,
+        mesh,
+        uniforms,
+        frontTex,
+        backTex,
+        side: initialSide,
+        active: false,
+        dir: initialSide === 1 ? -1 : 1,
+        cornerY: -HALF_H,
+        pointerX: initialSide === 1 ? -1 : 1,
+        pointerY: -HALF_H,
+        targetX: initialSide === 1 ? -1 : 1,
+        targetY: -HALF_H,
+        progress: initialSide,
+        liftBase: lift0,
+        liftSpan: lift1 - lift0,
+        flight: null,
+        rigidClose: null,
+      });
+    }
+  }
+
+  public replaceCanvases(
+    canvases: HTMLCanvasElement[],
+    hotspots: PageHotspot[],
+    targetSpread = 1
+  ): void {
+    if (this.disposed) return;
+    this.drag = null;
+    this.updateHotspotHighlight(null);
+    this.hotspots = hotspots;
+    this.rebuildSheetMeshes(canvases, targetSpread);
+
+    const backMat = this.closedBackMesh.material as THREE.MeshStandardMaterial;
+    if (backMat.map && canvases.length > 0) {
+      backMat.map.image = canvases[canvases.length - 1];
+      backMat.map.needsUpdate = true;
+    }
+
+    this.lastNotifiedKey = '';
+    this.emitPageDetail();
+  }
+
   public dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
     cancelAnimationFrame(this.rafId);
     this.abort.abort();
     this.resizeObs.disconnect();
+    for (const d of this.sheetDisposables) d.dispose();
     for (const d of this.disposables) d.dispose();
     this.renderer.dispose();
     this.mountEl.innerHTML = '';

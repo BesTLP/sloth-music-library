@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-13T13:55:00.000Z",
+  "customComposers": [],
+  "scoreOrderOverrides": {},
+  "extraScores": [
+    {
+      "id": "webern-op27-ii",
+      "composerId": "webern",
+      "order": 0,
+      "title": [
+        "钢琴变奏曲 Op. 27 · 第二乐章",
+        "Variations for Piano, Op. 27 — II. Sehr schnell"
+      ],
+      "subtitle": [
+        "极快地 · 二段体与十二音镜像对称分析",
+        "Sehr schnell · Binary Form & Twelve-Tone Inversions"
+      ],
+      "yearLabel": [
+        "1936 年 · Op. 27",
+        "1936 · Op. 27"
+      ],
+      "format": "image",
+      "fileUrl": "scores/webern/op27-ii-analysis.jpg",
+      "coverUrl": "scores/webern/op27-ii-analysis.jpg",
+      "tags": [
+        "十二音序列",
+        "镜像对称",
+        "二段体",
+        "手写分析谱例"
+      ],
+      "analysisText": [
+        "韦伯恩《钢琴变奏曲》Op. 27 第二乐章（Sehr schnell，♩≈160）是二十世纪十二音音乐结构精炼的典范：全曲仅 22 小节，采用严格二段体（Binary Form），以 A 音为对称轴展开倒影镜像对称（Inversional Symmetry）。左右手以快速交替的卡农织体织出 P8/I10、P3/I3、I8/P10、I5/P1 等序列对位，每一个音高、力度（f / p / ff）与奏法标记均构成精确的几何平衡。",
+        "Anton Webern's Variations for Piano, Op. 27, Movement II (Sehr schnell, ca. 160) condenses twelve-tone mirror symmetry into 22 razor-sharp bars in binary form. Centered around the pitch-class axis A, paired row forms (P8/I10, P3/I3, I8/P10, I5/P1) unfold as an interlocking two-voice inversional canon where every dynamic accent and articulation forms exact geometric equilibrium."
+      ],
+      "isUploaded": true,
+      "createdAt": "2026-12-13"
+    }
+  ]
+}

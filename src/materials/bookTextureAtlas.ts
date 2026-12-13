@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { COVER_PRESETS, getAudioUrl, hash01, isLesson } from '../data/library';
-import type { BookRecord, LessonRecord, PhysicalBookSpec } from '../types';
+import type { BookRecord, ComposerProfile, LessonRecord, PhysicalBookSpec } from '../types';
 import type { PbrLibrary } from './pbrLibrary';
 
 export interface BookPbrMaps {
@@ -680,4 +680,365 @@ export function generateCoverMaps(
   }
 
   return finalizePbrMaps(canvases, pbr.maxAnisotropy);
+}
+
+const composerImgCache = new Map<string, HTMLImageElement>();
+
+function resolveComposerPortraitImage(
+  composer: ComposerProfile,
+  pbr: PbrLibrary,
+  onAsyncLoad?: (img: HTMLImageElement) => void
+): HTMLImageElement | undefined {
+  if (composer.portraitKey) {
+    const cached = pbr.artImages.get(composer.portraitKey);
+    if (cached && cached.complete && cached.naturalWidth > 0) return cached;
+  }
+  const url = composer.portraitUrl;
+  if (!url) return undefined;
+  const existing = composerImgCache.get(url);
+  if (existing) {
+    if (existing.complete && existing.naturalWidth > 0) return existing;
+    if (onAsyncLoad) existing.addEventListener('load', () => onAsyncLoad(existing), { once: true });
+    return undefined;
+  }
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  composerImgCache.set(url, img);
+  if (onAsyncLoad) img.addEventListener('load', () => onAsyncLoad(img), { once: true });
+  img.src = url;
+  return undefined;
+}
+
+function drawPortraitCropped(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  dx: number,
+  dy: number,
+  dw: number,
+  dh: number,
+  biasTop = 0.20
+) {
+  const ir = img.naturalWidth / Math.max(1, img.naturalHeight);
+  const tr = dw / Math.max(1, dh);
+  let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+  if (ir > tr) {
+    sw = img.naturalHeight * tr;
+    sx = (img.naturalWidth - sw) * 0.5;
+  } else {
+    sh = img.naturalWidth / tr;
+    sy = (img.naturalHeight - sh) * biasTop;
+  }
+  ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+}
+
+const ERA_CN = ['中世纪', '文艺复兴', '巴洛克', '古典主义', '浪漫主义', '二十世纪'];
+const ERA_EN = ['MEDIEVAL', 'RENAISSANCE', 'BAROQUE', 'CLASSICAL', 'ROMANTIC', 'MODERN'];
+
+/**
+ * Minimalist Gallery Spine for a Composer Volume:
+ *  - Approved neutral architectural palette (exact spineColor + crisp high-contrast ink)
+ *  - Circular Portrait Medallion at top of spine (or clean serif monogram when portrait is pending AI backfill)
+ *  - Crisp Vertical Composer Name + Birth Year
+ */
+export function generateComposerSpineMaps(
+  composer: ComposerProfile,
+  spec: PhysicalBookSpec,
+  pbr: PbrLibrary,
+  lang: 0 | 1
+): BookPbrMaps {
+  const h = 768;
+  const aspect = Math.max(0.10, Math.min(0.28, spec.thickness / spec.height));
+  const w = Math.max(108, Math.min(220, Math.round(h * aspect * 1.18)));
+
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const a = canvas.getContext('2d')!;
+
+  const albedo = new THREE.CanvasTexture(canvas);
+  albedo.colorSpace = THREE.SRGBColorSpace;
+  albedo.anisotropy = pbr.maxAnisotropy;
+
+  const isLightInk = composer.ink !== '#1f2125' && composer.ink !== '#2c1f14';
+  const textColor = isLightInk ? '#f4f3ef' : '#1f2125';
+  const trimColor = composer.accentGold || (isLightInk ? '#d2cec6' : '#6f6d68');
+
+  const paint = (portraitImg?: HTMLImageElement) => {
+    const base = hexToRgb(composer.spineColor);
+    const darkEdge: [number, number, number] = [
+      Math.max(8, Math.round(base[0] * 0.55)),
+      Math.max(8, Math.round(base[1] * 0.55)),
+      Math.max(8, Math.round(base[2] * 0.55)),
+    ];
+
+    a.clearRect(0, 0, w, h);
+    a.fillStyle = composer.spineColor;
+    a.fillRect(0, 0, w, h);
+
+    // Subtle neutral texture variation
+    for (let k = 0; k < 4; k++) {
+      const cx = hash01(composer.index + 13 + k, 3) * w;
+      const cy = hash01(composer.index + 13 + k, 9) * h;
+      const rad = (0.32 + hash01(composer.index + 13 + k, 17) * 0.35) * h;
+      const grad = a.createRadialGradient(cx, cy, 0, cx, cy, rad);
+      grad.addColorStop(0, k % 2 === 0 ? 'rgba(255,255,255,0.025)' : 'rgba(10,12,16,0.035)');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      a.fillStyle = grad;
+      a.fillRect(0, 0, w, h);
+    }
+
+    // Pure neutral cylindrical spine lighting
+    const sideGrad = a.createLinearGradient(0, 0, w, 0);
+    sideGrad.addColorStop(0, 'rgba(10,12,16,0.28)');
+    sideGrad.addColorStop(0.10, 'rgba(255,255,255,0.09)');
+    sideGrad.addColorStop(0.24, 'rgba(255,255,255,0.03)');
+    sideGrad.addColorStop(0.76, 'rgba(0,0,0,0)');
+    sideGrad.addColorStop(0.92, 'rgba(10,12,16,0.18)');
+    sideGrad.addColorStop(1, 'rgba(8,10,14,0.32)');
+    a.fillStyle = sideGrad;
+    a.fillRect(0, 0, w, h);
+
+    const capH = h * 0.045;
+    const botWear = a.createLinearGradient(0, h, 0, h - capH);
+    botWear.addColorStop(0, mixRgb(base, darkEdge, 0.25));
+    botWear.addColorStop(1, 'rgba(0,0,0,0)');
+    a.fillStyle = botWear;
+    a.fillRect(0, h - capH, w, capH);
+
+    // Clean top & bottom minimalist hairline rules
+    a.save();
+    a.fillStyle = trimColor;
+    a.globalAlpha = 0.65;
+    a.fillRect(w * 0.14, h * 0.045, w * 0.72, 1.8);
+    a.fillRect(w * 0.14, h * 0.952, w * 0.72, 1.8);
+    a.restore();
+
+    // Circular Composer Portrait Medallion (top of spine)
+    const medRadius = Math.min(w * 0.35, h * 0.056);
+    const medCx = w * 0.5;
+    const medCy = h * 0.142;
+
+    a.save();
+    a.beginPath();
+    a.arc(medCx, medCy, medRadius, 0, Math.PI * 2);
+    a.fillStyle = isLightInk ? 'rgba(12,14,18,0.55)' : 'rgba(24,26,30,0.12)';
+    a.fill();
+    a.clip();
+
+    if (portraitImg && portraitImg.naturalWidth > 0) {
+      drawPortraitCropped(
+        a,
+        portraitImg,
+        medCx - medRadius,
+        medCy - medRadius,
+        medRadius * 2,
+        medRadius * 2,
+        0.18
+      );
+    } else {
+      const mono =
+        (composer.shortName[lang] || composer.name[lang] || 'M').slice(0, 1).toUpperCase();
+      a.fillStyle = textColor;
+      a.globalAlpha = 0.85;
+      a.textAlign = 'center';
+      a.textBaseline = 'middle';
+      a.font = `500 ${Math.round(medRadius * 0.95)}px ${SERIF_FONT}`;
+      a.fillText(mono, medCx, medCy + 1);
+    }
+    a.restore();
+
+    // Crisp hairline ring around medallion
+    a.save();
+    a.strokeStyle = trimColor;
+    a.lineWidth = Math.max(1.8, w * 0.015);
+    a.globalAlpha = 0.82;
+    a.beginPath();
+    a.arc(medCx, medCy, medRadius + 1, 0, Math.PI * 2);
+    a.stroke();
+    a.restore();
+
+    // Crisp Vertical Composer Name
+    const displayTitle = composer.shortName[lang] || composer.shortName[0];
+    a.save();
+    a.fillStyle = textColor;
+    a.shadowColor = isLightInk ? 'rgba(8,10,14,0.45)' : 'rgba(255,255,255,0.22)';
+    a.shadowOffsetY = 1;
+    a.shadowBlur = 1.2;
+    const isLatin = /^[^\u4e00-\u9fa5]+$/.test(displayTitle);
+    const fontSize = isLatin
+      ? Math.round(Math.min(w * 0.34, 42))
+      : Math.round(Math.min(w * 0.48, 52));
+    drawVerticalChineseOrLatin([a], displayTitle, w * 0.5, h * 0.235, h * 0.55, fontSize, '600', false);
+    a.restore();
+
+    // Birth Year + Score count subtle footer
+    a.save();
+    a.strokeStyle = trimColor;
+    a.globalAlpha = 0.45;
+    a.lineWidth = 1;
+    a.beginPath();
+    a.moveTo(w * 0.30, h * 0.822);
+    a.lineTo(w * 0.70, h * 0.822);
+    a.stroke();
+
+    a.globalAlpha = 0.86;
+    a.fillStyle = textColor;
+    a.textAlign = 'center';
+    a.textBaseline = 'middle';
+    const yrSize = Math.max(15, Math.min(23, Math.round(w * 0.165)));
+    a.font = `500 ${yrSize}px ${SERIF_FONT}`;
+    a.fillText(String(composer.birthYear), w * 0.5, h * 0.868, w * 0.84);
+
+    a.globalAlpha = 0.52;
+    a.font = `400 ${Math.max(12, Math.round(yrSize * 0.72))}px ${SERIF_FONT}`;
+    a.fillText(`· ${composer.scores.length} ·`, w * 0.5, h * 0.914, w * 0.8);
+    a.restore();
+
+    albedo.needsUpdate = true;
+  };
+
+  const img = resolveComposerPortraitImage(composer, pbr, (loaded) => paint(loaded));
+  paint(img);
+
+  return { albedo, dispose: () => albedo.dispose() };
+}
+
+/**
+ * Minimalist Gallery Front Cover for a Composer Volume (100% color-matched with its spine!).
+ */
+export function generateComposerCoverMaps(
+  composer: ComposerProfile,
+  spec: PhysicalBookSpec,
+  pbr: PbrLibrary,
+  lang: 0 | 1
+): BookPbrMaps {
+  const w = 512;
+  const h = 768;
+  const { canvases, ctxs } = makeCanvasPair(w, h);
+  const { a, b, r, m } = ctxs;
+  const allCtxs = [a, b, r, m];
+  const maps = finalizePbrMaps(canvases, pbr.maxAnisotropy);
+
+  const isLightInk = composer.ink !== '#1f2125' && composer.ink !== '#2c1f14';
+  const textColor = isLightInk ? '#f4f3ef' : '#1f2125';
+  const trimColor = composer.accentGold || (isLightInk ? '#d2cec6' : '#6f6d68');
+
+  const paint = (portraitImg?: HTMLImageElement) => {
+    paintBasePatina(a, b, r, m, w, h, composer.spineColor, spec, composer.index + 503, false);
+
+    // Hairline outer frame
+    setStampStyle(a, b, r, m, trimColor, isLightInk, 0.55);
+    const padX = w * 0.095;
+    const padY = h * 0.055;
+    const frameW = w - padX * 1.85;
+    const frameH = h - padY * 2;
+    const frameX = padX * 1.12;
+    for (const ctx of allCtxs) {
+      ctx.save();
+      ctx.lineWidth = 1.8;
+      ctx.strokeRect(frameX, padY, frameW, frameH);
+      ctx.restore();
+    }
+
+    // Era + Lifespan eyebrow
+    const eraStr = lang === 0 ? ERA_CN[composer.era] || '' : ERA_EN[composer.era] || '';
+    const eyebrow = `${eraStr}  ·  ${composer.lifespanLabel}`;
+    setStampStyle(a, b, r, m, trimColor, isLightInk, 0.42);
+    for (const ctx of allCtxs) {
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `500 18px ${SERIF_FONT}`;
+      ctx.fillText(eyebrow, frameX + frameW * 0.5, padY + 46, frameW * 0.86);
+      ctx.restore();
+    }
+
+    // Main Composer Name
+    const displayName = composer.name[lang] || composer.name[0];
+    const nameFontSize = Math.round(
+      Math.max(28, Math.min(48, (frameW * 0.88) / Math.max(displayName.length * 0.62, 4.5)))
+    );
+    setStampStyle(a, b, r, m, textColor, isLightInk, 0.68);
+    for (const ctx of allCtxs) {
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `600 ${nameFontSize}px ${SERIF_FONT}`;
+      ctx.fillText(displayName, frameX + frameW * 0.5, padY + 114, frameW * 0.88);
+      ctx.restore();
+    }
+
+    const altName = composer.name[lang === 0 ? 1 : 0];
+    if (altName && altName !== displayName) {
+      setStampStyle(a, b, r, m, trimColor, isLightInk, 0.35);
+      for (const ctx of allCtxs) {
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `italic 400 19px ${SERIF_FONT}`;
+        ctx.fillText(altName, frameX + frameW * 0.5, padY + 156, frameW * 0.84);
+        ctx.restore();
+      }
+    }
+
+    // Circular Portrait Plate
+    const diam = frameW * 0.64;
+    const cx = frameX + frameW * 0.5;
+    const cy = padY + 375;
+
+    a.save();
+    a.beginPath();
+    a.arc(cx, cy, diam * 0.5, 0, Math.PI * 2);
+    a.fillStyle = isLightInk ? 'rgba(14,16,20,0.45)' : 'rgba(20,22,26,0.08)';
+    a.fill();
+    a.clip();
+
+    if (portraitImg && portraitImg.naturalWidth > 0) {
+      drawPortraitCropped(a, portraitImg, cx - diam * 0.5, cy - diam * 0.5, diam, diam, 0.20);
+    } else {
+      const mono = (composer.shortName[lang] || composer.name[lang] || 'M').slice(0, 1).toUpperCase();
+      a.fillStyle = textColor;
+      a.globalAlpha = 0.72;
+      a.textAlign = 'center';
+      a.textBaseline = 'middle';
+      a.font = `500 76px ${SERIF_FONT}`;
+      a.fillText(mono, cx, cy);
+    }
+    a.restore();
+
+    setStampStyle(a, b, r, m, trimColor, isLightInk, 0.58);
+    for (const ctx of allCtxs) {
+      ctx.save();
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, diam * 0.5 + 4, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    const countText =
+      lang === 0
+        ? `谱例分析 · ${composer.scores.length} 份`
+        : `SCORE ANALYSES · ${composer.scores.length}`;
+    setStampStyle(a, b, r, m, trimColor, isLightInk, 0.46);
+    for (const ctx of allCtxs) {
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `500 18px ${SERIF_FONT}`;
+      ctx.fillText(countText, frameX + frameW * 0.5, padY + frameH - 64, frameW * 0.84);
+      ctx.font = `400 13px ${SERIF_FONT}`;
+      ctx.fillText('SLOTH MUSIC STUDIO', frameX + frameW * 0.5, padY + frameH - 32, frameW * 0.84);
+      ctx.restore();
+    }
+
+    maps.albedo.needsUpdate = true;
+    if (maps.bump) maps.bump.needsUpdate = true;
+    if (maps.roughness) maps.roughness.needsUpdate = true;
+    if (maps.metalness) maps.metalness.needsUpdate = true;
+  };
+
+  const img = resolveComposerPortraitImage(composer, pbr, (loaded) => paint(loaded));
+  paint(img);
+  return maps;
 }

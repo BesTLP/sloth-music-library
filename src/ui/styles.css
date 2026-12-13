@@ -1035,3 +1035,689 @@ button {
   background: rgba(255, 255, 255, 0.09);
   color: #ffffff;
 }
+
+/* Discreet Repository Admin Key Button & Admin Action Pills */
+.curator-key-btn {
+  opacity: 0.28;
+}
+
+.curator-key-btn:hover {
+  opacity: 0.92;
+}
+
+.curator-key-btn.is-unlocked {
+  opacity: 1;
+  color: #14161a;
+  background: #f0efe9;
+  border-color: transparent;
+}
+
+.admin-action-btn {
+  background: rgba(242, 241, 237, 0.14);
+  border-color: rgba(242, 241, 237, 0.34);
+  color: #f6f5f1;
+}
+
+.admin-action-btn:hover {
+  background: #f2f1ed;
+  color: #14161a;
+  border-color: transparent;
+}
+
+/* ============================================================================
+ * ULTRA-MINIMALIST RIGHT-EDGE TINY-DOT macOS DOCK SCORE SELECTOR
+ * Zero box, zero border, zero divider line — pure dots that swell on hover!
+ * ============================================================================ */
+.dot-dock-rail {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  z-index: 50;
+  padding: 28px clamp(16px, 2vw, 30px) 28px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: auto;
+  /* Whisper-soft invisible hit zone so moving to the right edge feels effortless */
+  background: linear-gradient(90deg, rgba(16, 17, 20, 0) 0%, rgba(16, 17, 20, 0) 100%);
+  transition: background 0.32s ease;
+}
+
+.dot-dock-rail.is-active {
+  background: linear-gradient(90deg, rgba(16, 17, 20, 0) 0%, rgba(16, 17, 20, 0.34) 55%, rgba(16, 17, 20, 0.62) 100%);
+}
+
+.dot-dock-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-height: 74vh;
+  overflow-y: auto;
+  overflow-x: visible;
+  padding: 14px 4px;
+  scrollbar-width: none;
+}
+
+.dot-dock-list::-webkit-scrollbar {
+  display: none;
+}
+
+.dot-dock-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 4px 2px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Tiny 6px minimalist dot at rest -> swells smoothly via JS macOS Dock wave! */
+.dot-dock-orb {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: rgba(242, 241, 237, 0.36);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+  transform-origin: center center;
+  will-change: transform;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.dot-dock-item.is-active .dot-dock-orb {
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.72), 0 0 0 2px rgba(255, 255, 255, 0.22);
+}
+
+.dot-dock-item.is-dock-peak .dot-dock-orb {
+  background: #ffffff;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.82);
+}
+
+/* Floating Score Name Pill revealed smoothly on macOS Dock hover! */
+.dot-dock-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: clamp(200px, 24vw, 340px);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(18, 20, 25, 0.86);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  color: #f2f1ed;
+  opacity: 0;
+  transform: translate3d(14px, 0, 0) scale(0.84);
+  transform-origin: right center;
+  will-change: transform, opacity;
+  white-space: nowrap;
+  pointer-events: auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.dot-dock-item.is-dock-peak .dot-dock-label {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(24, 26, 32, 0.94);
+  color: #ffffff;
+}
+
+.dot-dock-item.is-active .dot-dock-label {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.dot-dock-num {
+  font-style: normal;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: #a6a9b0;
+  flex-shrink: 0;
+}
+
+.dot-dock-title {
+  font-family: var(--serif);
+  font-size: clamp(12.5px, 0.9vw, 15px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dot-dock-fmt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  color: #d4d6db;
+  flex-shrink: 0;
+}
+
+.dot-dock-item.is-dragging {
+  opacity: 0.38;
+}
+
+.dot-dock-item.is-drop-before::before,
+.dot-dock-item.is-drop-after::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  width: 28px;
+  height: 2px;
+  background: #ffffff;
+}
+
+.dot-dock-item.is-drop-before::before {
+  top: -2px;
+}
+
+.dot-dock-item.is-drop-after::after {
+  bottom: -2px;
+}
+
+/* ============================================================================
+ * BOTTOM 20% HOVER-REVEAL GRADIENT DOWNLOAD & ZOOM BAR
+ * ============================================================================ */
+.score-bottom-hover-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20vh;
+  min-height: 112px;
+  max-height: 186px;
+  z-index: 49;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: clamp(18px, 2.4vh, 28px);
+  background: linear-gradient(
+    0deg,
+    rgba(12, 13, 16, 0.88) 0%,
+    rgba(12, 13, 16, 0.42) 55%,
+    rgba(12, 13, 16, 0) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.score-bottom-hover-bar.is-interactive .score-bottom-pill {
+  pointer-events: auto;
+}
+
+.score-bottom-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 22px);
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(18, 20, 25, 0.88);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.58);
+  pointer-events: none;
+}
+
+.score-bottom-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: clamp(180px, 28vw, 380px);
+}
+
+.score-bottom-fmt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #e4e6eb;
+  flex-shrink: 0;
+}
+
+.score-bottom-title {
+  font-size: clamp(12.5px, 0.9vw, 15px);
+  color: #f2f1ed;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.score-bottom-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.score-bottom-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: clamp(12px, 0.85vw, 14px);
+  color: #e8e7e2;
+  transition: all 0.18s ease;
+}
+
+.score-bottom-btn:hover {
+  border-color: rgba(255, 255, 255, 0.42);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.score-bottom-btn-primary {
+  background: #f0efe9;
+  color: #14161a;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.score-bottom-btn-primary:hover {
+  background: #ffffff;
+  color: #101114;
+}
+
+/* 400% Pan & Zoom Deep-Inspect Lightbox */
+.score-zoom-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(10, 11, 14, 0.95);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+}
+
+.zoom-lb-toolbar {
+  height: 54px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(16, 17, 21, 0.92);
+}
+
+.zoom-lb-title {
+  font-size: 15px;
+  color: #f2f1ed;
+}
+
+.zoom-lb-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zoom-lb-btns button {
+  min-width: 32px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f2f1ed;
+  font-size: 13px;
+}
+
+.zoom-lb-btns button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.zoom-lb-pct {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: #d6d8dd;
+  min-width: 48px;
+  text-align: center;
+}
+
+.zoom-lb-stage {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.zoom-lb-img {
+  max-width: 90vw;
+  max-height: 86vh;
+  background: #ffffff;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* ============================================================================
+ * MINIMALIST REPOSITORY ADMIN MODALS (Create Composer / Upload Score / Auth)
+ * ============================================================================ */
+.curator-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(8, 9, 12, 0.78);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.curator-modal-card {
+  width: min(480px, 92vw);
+  max-height: 88vh;
+  background: #16181d;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #f2f1ed;
+}
+
+.curator-modal-wide {
+  width: min(660px, 94vw);
+}
+
+.curator-modal-head {
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.curator-modal-eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: #9b9fa8;
+  margin-bottom: 4px;
+}
+
+.curator-modal-head h3 {
+  font-size: 20px;
+  font-weight: 500;
+  margin: 0;
+  color: #f6f5f1;
+}
+
+.curator-modal-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  color: #a6a9b0;
+  display: grid;
+  place-items: center;
+}
+
+.curator-modal-close:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
+}
+
+.curator-modal-body {
+  padding: 18px 22px 22px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.curator-hint {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #a9adb5;
+  margin: 0;
+}
+
+.curator-status-pill {
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  font-size: 13px;
+  color: #f2f1ed;
+}
+
+.curator-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: #b7bac2;
+}
+
+.curator-field input,
+.curator-field textarea {
+  padding: 9px 12px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #101115;
+  color: #f4f3ef;
+  font-size: 13.5px;
+  outline: none;
+}
+
+.curator-field input:focus,
+.curator-field textarea:focus {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.curator-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.curator-year-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.curator-era-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.curator-era-chip {
+  padding: 8px 10px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #111318;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: all 0.16s ease;
+}
+
+.curator-era-chip strong {
+  font-size: 13px;
+  font-weight: 500;
+  color: #e4e3de;
+}
+
+.curator-era-chip small {
+  font-size: 10.5px;
+  color: #8f939c;
+}
+
+.curator-era-chip:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.curator-era-chip.is-active {
+  background: #f0efe9;
+  border-color: transparent;
+}
+
+.curator-era-chip.is-active strong {
+  color: #14161a;
+  font-weight: 600;
+}
+
+.curator-era-chip.is-active small {
+  color: #4d515a;
+}
+
+.curator-ai-portrait-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #c2c5cc;
+}
+
+.curator-ai-portrait-note p {
+  margin: 0;
+}
+
+.curator-dropzone {
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  padding: 18px;
+  background: #101115;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.curator-dropzone:hover,
+.curator-dropzone.is-over {
+  border-color: rgba(255, 255, 255, 0.60);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.curator-preview-wrap {
+  position: relative;
+  width: 64px;
+  height: 86px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  flex-shrink: 0;
+}
+
+.curator-preview-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.curator-preview-badge {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  padding: 1px 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9px;
+  background: rgba(12, 13, 16, 0.85);
+  color: #f2f1ed;
+  border-radius: 2px;
+}
+
+.curator-drop-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.curator-drop-copy strong {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #f2f1ed;
+}
+
+.curator-drop-copy span {
+  font-size: 12px;
+  color: #9a9ea7;
+}
+
+.curator-err {
+  padding: 9px 12px;
+  border-radius: 5px;
+  background: rgba(180, 50, 50, 0.20);
+  border: 1px solid rgba(220, 96, 96, 0.45);
+  color: #f6b8b8;
+  font-size: 12.5px;
+}
+
+.curator-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.curator-btn-ghost {
+  padding: 8px 16px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #c2c5cc;
+  font-size: 13px;
+}
+
+.curator-btn-ghost:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.40);
+}
+
+.curator-btn-primary {
+  padding: 8px 18px;
+  border-radius: 5px;
+  background: #f0efe9;
+  color: #14161a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.curator-btn-primary:hover:not(:disabled) {
+  background: #ffffff;
+}
+
+.curator-btn-primary:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Minimalist Toast Notification */
+.sloth-toast {
+  position: fixed;
+  left: 50%;
+  top: calc(var(--header-h) + 14px);
+  transform: translateX(-50%) translateY(-8px);
+  z-index: 98;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(20, 22, 27, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f2f1ed;
+  font-size: 13px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.sloth-toast.is-shown {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
