@@ -53,43 +53,43 @@ function paintBasePatina(
   aCtx.fillStyle = baseHex;
   aCtx.fillRect(0, 0, w, h);
 
-  // Subtle organic cloth/leather mottling (restrained so colors never turn muddy!)
-  for (let k = 0; k < 10; k++) {
+  // Subtle neutral cloth/leather mottling (zero yellow/brown cast!)
+  for (let k = 0; k < 8; k++) {
     const cx = hash01(seed + k, 3) * w;
     const cy = hash01(seed + k, 9) * h;
     const rad = (0.28 + hash01(seed + k, 17) * 0.4) * Math.max(w, h);
     const grad = aCtx.createRadialGradient(cx, cy, 0, cx, cy, rad);
-    grad.addColorStop(0, k % 2 === 0 ? 'rgba(255,244,220,0.035)' : 'rgba(20,9,2,0.055)');
+    grad.addColorStop(0, k % 2 === 0 ? 'rgba(255,255,255,0.025)' : 'rgba(12,14,18,0.035)');
     grad.addColorStop(1, 'rgba(0,0,0,0)');
     aCtx.fillStyle = grad;
     aCtx.fillRect(0, 0, w, h);
   }
 
-  // Spine cylindrical edge highlight & soft hinge shadow (just like real rounded cloth/leather spines!)
+  // Spine cylindrical edge highlight & soft hinge shadow (pure neutral tones)
   if (isSpine) {
     const sideGrad = aCtx.createLinearGradient(0, 0, w, 0);
-    sideGrad.addColorStop(0, 'rgba(18,7,2,0.34)');
-    sideGrad.addColorStop(0.10, 'rgba(255,242,216,0.12)');
-    sideGrad.addColorStop(0.24, 'rgba(255,245,228,0.04)');
+    sideGrad.addColorStop(0, 'rgba(10,12,16,0.28)');
+    sideGrad.addColorStop(0.10, 'rgba(255,255,255,0.09)');
+    sideGrad.addColorStop(0.24, 'rgba(255,255,255,0.03)');
     sideGrad.addColorStop(0.76, 'rgba(0,0,0,0)');
-    sideGrad.addColorStop(0.92, 'rgba(20,8,2,0.22)');
-    sideGrad.addColorStop(1, 'rgba(14,5,1,0.40)');
+    sideGrad.addColorStop(0.92, 'rgba(10,12,16,0.18)');
+    sideGrad.addColorStop(1, 'rgba(8,10,14,0.32)');
     aCtx.fillStyle = sideGrad;
     aCtx.fillRect(0, 0, w, h);
 
     const capH = h * 0.045;
     const botWear = aCtx.createLinearGradient(0, h, 0, h - capH);
-    botWear.addColorStop(0, mixRgb(base, darkEdge, 0.35));
+    botWear.addColorStop(0, mixRgb(base, darkEdge, 0.25));
     botWear.addColorStop(1, 'rgba(0,0,0,0)');
     aCtx.fillStyle = botWear;
     aCtx.fillRect(0, h - capH, w, capH);
   } else {
-    // Cover French hinge groove shadow on left
+    // Cover French hinge groove shadow on left (pure neutral monochrome)
     const hingeGrad = aCtx.createLinearGradient(0, 0, w * 0.085, 0);
-    hingeGrad.addColorStop(0, 'rgba(16,6,2,0.46)');
-    hingeGrad.addColorStop(0.32, 'rgba(255,238,205,0.14)');
-    hingeGrad.addColorStop(0.56, 'rgba(12,5,2,0.38)');
-    hingeGrad.addColorStop(0.75, 'rgba(255,238,200,0.10)');
+    hingeGrad.addColorStop(0, 'rgba(10,12,16,0.34)');
+    hingeGrad.addColorStop(0.32, 'rgba(255,255,255,0.09)');
+    hingeGrad.addColorStop(0.56, 'rgba(10,12,16,0.26)');
+    hingeGrad.addColorStop(0.75, 'rgba(255,255,255,0.06)');
     hingeGrad.addColorStop(1, 'rgba(0,0,0,0)');
     aCtx.fillStyle = hingeGrad;
     aCtx.fillRect(0, 0, w * 0.085, h);
@@ -286,25 +286,25 @@ export function generateSpineMaps(
     const cy = hash01(item.no + 13 + k, 9) * h;
     const rad = (0.32 + hash01(item.no + 13 + k, 17) * 0.35) * h;
     const grad = a.createRadialGradient(cx, cy, 0, cx, cy, rad);
-    grad.addColorStop(0, k % 2 === 0 ? 'rgba(255,244,220,0.035)' : 'rgba(20,9,2,0.055)');
+    grad.addColorStop(0, k % 2 === 0 ? 'rgba(255,255,255,0.025)' : 'rgba(10,12,16,0.035)');
     grad.addColorStop(1, 'rgba(0,0,0,0)');
     a.fillStyle = grad;
     a.fillRect(0, 0, w, h);
   }
 
   const sideGrad = a.createLinearGradient(0, 0, w, 0);
-  sideGrad.addColorStop(0, 'rgba(18,7,2,0.34)');
-  sideGrad.addColorStop(0.10, 'rgba(255,242,216,0.12)');
-  sideGrad.addColorStop(0.24, 'rgba(255,245,228,0.04)');
+  sideGrad.addColorStop(0, 'rgba(10,12,16,0.28)');
+  sideGrad.addColorStop(0.10, 'rgba(255,255,255,0.09)');
+  sideGrad.addColorStop(0.24, 'rgba(255,255,255,0.03)');
   sideGrad.addColorStop(0.76, 'rgba(0,0,0,0)');
-  sideGrad.addColorStop(0.92, 'rgba(20,8,2,0.22)');
-  sideGrad.addColorStop(1, 'rgba(14,5,1,0.40)');
+  sideGrad.addColorStop(0.92, 'rgba(10,12,16,0.18)');
+  sideGrad.addColorStop(1, 'rgba(8,10,14,0.32)');
   a.fillStyle = sideGrad;
   a.fillRect(0, 0, w, h);
 
   const capH = h * 0.045;
   const botWear = a.createLinearGradient(0, h, 0, h - capH);
-  botWear.addColorStop(0, mixRgb(base, darkEdge, 0.35));
+  botWear.addColorStop(0, mixRgb(base, darkEdge, 0.25));
   botWear.addColorStop(1, 'rgba(0,0,0,0)');
   a.fillStyle = botWear;
   a.fillRect(0, h - capH, w, capH);
@@ -312,14 +312,14 @@ export function generateSpineMaps(
   const flair = spec.spineFlair;
   const artImg = pbr.artImages.get(item.img);
   const hasAudio = !isLesson(item) && Boolean(getAudioUrl(item.id));
-  const isLightInk = item.ink !== '#2c1f14';
-  const titleColor = flair === 7 ? '#ffffff' : isLightInk ? '#faf0d6' : '#261a10';
+  const isLightInk = item.ink !== '#1f2125' && item.ink !== '#2c1f14';
+  const titleColor = flair === 7 ? '#ffffff' : isLightInk ? '#f4f3ef' : '#1f2125';
 
   const applySpineInk = (color: string, subtleShadow = true) => {
     a.fillStyle = color;
     a.strokeStyle = color;
     if (subtleShadow) {
-      a.shadowColor = isLightInk ? 'rgba(14,5,1,0.52)' : 'rgba(255,246,225,0.28)';
+      a.shadowColor = isLightInk ? 'rgba(8,10,14,0.48)' : 'rgba(255,255,255,0.25)';
       a.shadowOffsetX = 0;
       a.shadowOffsetY = 1;
       a.shadowBlur = 1.2;
@@ -579,31 +579,34 @@ export function generateCoverMaps(
     }
   };
 
+  const isLightInk = item.ink !== '#1f2125' && item.ink !== '#2c1f14';
   let titleY = h * 0.12;
   let titleAlign: CanvasTextAlign = 'center';
   let titleX = w * 0.52;
-  let titleColor = '#faeccb';
-  let isFoil = true;
+  let titleColor = item.ink;
+  let isFoil = isLightInk;
 
   if (style === 'full' || style === 'sky' || style === 'sea') {
     drawCoverImage(0, 0, w, h, false, 0.35);
     const grad = a.createLinearGradient(0, style === 'full' ? h * 0.42 : 0, 0, style === 'full' ? h : h * 0.62);
     if (style === 'full') {
-      grad.addColorStop(0, 'rgba(18,9,3,0)');
-      grad.addColorStop(1, 'rgba(16,7,2,0.88)');
+      grad.addColorStop(0, 'rgba(12,14,18,0)');
+      grad.addColorStop(1, 'rgba(10,12,16,0.86)');
       titleY = h * 0.81;
-      titleColor = '#fff0cf';
+      titleColor = '#f4f3ef';
+      isFoil = true;
     } else if (style === 'sky') {
-      grad.addColorStop(0, 'rgba(247,242,223,0.72)');
-      grad.addColorStop(1, 'rgba(247,242,223,0)');
+      grad.addColorStop(0, 'rgba(242,243,245,0.78)');
+      grad.addColorStop(1, 'rgba(242,243,245,0)');
       titleY = h * 0.13;
-      titleColor = '#272620';
+      titleColor = '#1e2024';
       isFoil = false;
     } else {
-      grad.addColorStop(0, 'rgba(24,46,58,0.68)');
-      grad.addColorStop(1, 'rgba(24,46,58,0)');
+      grad.addColorStop(0, 'rgba(20,30,38,0.70)');
+      grad.addColorStop(1, 'rgba(20,30,38,0)');
       titleY = h * 0.13;
-      titleColor = '#fff2d6';
+      titleColor = '#f4f3ef';
+      isFoil = true;
     }
     a.fillStyle = grad;
     a.fillRect(0, 0, w, h);
@@ -613,27 +616,28 @@ export function generateCoverMaps(
     drawCoverImage(w * 0.08, h * 0.035, w * 0.86, h * 0.72, false, 0.45);
     titleY = h * 0.82;
     titleColor = item.ink;
-    isFoil = item.ink !== '#2c1f14';
+    isFoil = isLightInk;
   } else if (style === 'portrait') {
     const diam = w * 0.59;
     const px = w * 0.52 - diam / 2;
     const py = h * 0.36;
     drawCoverImage(px, py, diam, diam, true, 0.25);
 
-    setStampStyle(a, b, r, m, '#e6c884', true, 0.72);
+    setStampStyle(a, b, r, m, item.foilColor, isLightInk, 0.65);
     for (const ctx of allCtxs) {
-      ctx.lineWidth = Math.max(3, w * 0.007);
+      ctx.lineWidth = Math.max(2.5, w * 0.0055);
       ctx.beginPath();
       ctx.arc(w * 0.52, py + diam / 2, diam / 2 + w * 0.012, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.lineWidth = Math.max(2, w * 0.004);
+      ctx.lineWidth = Math.max(1.5, w * 0.0032);
       ctx.beginPath();
-      ctx.arc(w * 0.52, py + diam / 2, diam / 2 + w * 0.032, 0, Math.PI * 2);
+      ctx.arc(w * 0.52, py + diam / 2, diam / 2 + w * 0.030, 0, Math.PI * 2);
       ctx.stroke();
       ctx.strokeRect(w * 0.1, h * 0.045, w * 0.84, h * 0.91);
     }
     titleY = h * 0.14;
-    titleColor = '#f9e6ba';
+    titleColor = item.ink;
+    isFoil = isLightInk;
   } else {
     const ix = w * 0.19;
     const iy = h * 0.33;
@@ -641,15 +645,16 @@ export function generateCoverMaps(
     const ih = h * 0.49;
     drawCoverImage(ix, iy, iw, ih, false, 0.26);
 
-    setStampStyle(a, b, r, m, '#f2d9a0', true, 0.70);
+    setStampStyle(a, b, r, m, item.foilColor, isLightInk, 0.65);
     for (const ctx of allCtxs) {
-      ctx.lineWidth = Math.max(2.5, w * 0.0055);
+      ctx.lineWidth = Math.max(2.2, w * 0.0048);
       ctx.strokeRect(ix - 4, iy - 4, iw + 8, ih + 8);
-      ctx.lineWidth = Math.max(2, w * 0.004);
+      ctx.lineWidth = Math.max(1.6, w * 0.0034);
       ctx.strokeRect(w * 0.10, h * 0.042, w * 0.84, h * 0.916);
     }
     titleY = h * 0.14;
-    titleColor = '#faebca';
+    titleColor = item.ink;
+    isFoil = isLightInk;
   }
 
   setStampStyle(a, b, r, m, titleColor, isFoil, 0.72);

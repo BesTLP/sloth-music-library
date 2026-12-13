@@ -50,8 +50,8 @@ export function createPostPipeline(
   composer.addPass(renderPass);
 
   const n8aoPass = new N8AOPostPass(scene, camera, width, height);
-  // Rich warm walnut crevice occlusion (sharpens every book gap, raised spine band & shelf contact line!)
-  n8aoPass.configuration.color = new THREE.Color('#180a03');
+  // Crisp neutral charcoal crevice occlusion (zero brown/yellow cast!)
+  n8aoPass.configuration.color = new THREE.Color('#08090c');
   n8aoPass.configuration.aoRadius = 0.095;
   n8aoPass.configuration.distanceFalloff = 1.15;
   n8aoPass.configuration.intensity = 2.15;

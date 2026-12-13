@@ -56,7 +56,7 @@ export function createDustMotes(count = 140): DustMotesSystem {
         float beamDist = abs((p.x + 0.25) * 0.58 + (p.y - 0.12) * 0.81);
         float inBeam = smoothstep(1.05, 0.15, beamDist);
         float twinkle = 0.55 + 0.45 * sin(uTime * 1.3 + aSeed.x * 3.0);
-        vAlpha = inBeam * twinkle * 0.26;
+        vAlpha = inBeam * twinkle * 0.14;
 
         vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
         gl_PointSize = aSeed.y * uPixelRatio * (4.6 / max(0.8, -mvPosition.z));
@@ -68,7 +68,7 @@ export function createDustMotes(count = 140): DustMotesSystem {
       void main() {
         float d = length(gl_PointCoord - vec2(0.5));
         float glow = smoothstep(0.5, 0.05, d);
-        gl_FragColor = vec4(1.0, 0.86, 0.62, glow * glow * vAlpha);
+        gl_FragColor = vec4(0.92, 0.94, 0.98, glow * glow * vAlpha);
       }
     `,
   });

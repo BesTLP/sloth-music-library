@@ -61,18 +61,18 @@ export function createLibraryLighting(
 ): LibraryLighting {
   RectAreaLightUniformsLib.init();
 
-  // Balanced warm interior HDRI -> vibrant jewel-toned book covers, crisp gold foil, rich walnut sheen
+  // Crisp neutral gallery HDRI speculars (restrained intensity so zero yellow tint bleeds onto neutral covers!)
   scene.environment = pbr.envMap;
-  scene.environmentIntensity = 0.60;
-  scene.background = new THREE.Color('#190c06');
+  scene.environmentIntensity = 0.28;
+  scene.background = new THREE.Color('#101114');
 
-  // Warm natural library ambient fill (keeps all 96 book titles vibrant & legible while preserving deep shadows!)
-  const hemi = new THREE.HemisphereLight('#fff2da', '#3c1d0c', 0.36);
+  // Pure neutral architectural museum ambient fill
+  const hemi = new THREE.HemisphereLight('#f5f7fb', '#21242b', 0.68);
   scene.add(hemi);
 
-  // 1. Primary Afternoon Golden Window Sunlight (raking from upper-left-front across the deep wooden wall!)
-  const shelfSun = new THREE.DirectionalLight('#ffdfa8', 3.75);
-  shelfSun.position.set(-3.8, 3.2, 4.4);
+  // 1. Primary Neutral Gallery Daylight (matches ConicalBookReader daylight temperature 1:1 -> zero spine/cover shift!)
+  const shelfSun = new THREE.DirectionalLight('#fcfbf9', 2.55);
+  shelfSun.position.set(-3.4, 3.2, 4.4);
   shelfSun.target.position.set(0.05, -0.05, -0.05);
   shelfSun.castShadow = true;
   shelfSun.shadow.mapSize.set(4096, 4096);
@@ -91,22 +91,22 @@ export function createLibraryLighting(
   const goboGroup = createWindowMullionGobo(shelfSun.position, shelfSun.target.position);
   scene.add(goboGroup);
 
-  // 2. Warm Wood Room Bounce (soft elongated specular gleam along curved book spines & brass plaques)
-  const warmBounce = new THREE.RectAreaLight('#ffc77d', 0.95, 3.8, 1.9);
-  warmBounce.position.set(1.65, -0.4, 2.35);
+  // 2. Soft Neutral Studio Softbox Fill (elongated silky specular gleam along curved spines)
+  const warmBounce = new THREE.RectAreaLight('#edf1f7', 0.78, 3.8, 1.9);
+  warmBounce.position.set(1.65, -0.35, 2.35);
   warmBounce.lookAt(-0.1, 0, 0);
   scene.add(warmBounce);
 
-  // Gentle overhead gallery warm light grazing the walnut shelf lips, gilt top edges & brass era plaques
-  const topGalleryWash = new THREE.RectAreaLight('#ffe0a8', 0.68, 3.2, 0.42);
+  // Clean overhead gallery skylight grazing top page edges & raised spine bands
+  const topGalleryWash = new THREE.RectAreaLight('#f7f8fa', 0.54, 3.2, 0.42);
   topGalleryWash.position.set(-0.1, 1.38, 1.15);
   topGalleryWash.lookAt(0, -0.1, -0.05);
   scene.add(topGalleryWash);
 
-  // Soft poetic diagonal golden spotlight accent over the upper-left Medieval / Baroque bays
-  const sunbeamSpot = new THREE.SpotLight('#ffd282', 4.5, 6.5, Math.PI * 0.24, 0.85, 1.4);
-  sunbeamSpot.position.set(-1.65, 1.25, 1.85);
-  sunbeamSpot.target.position.set(-0.35, 0.15, -0.05);
+  // Subtle neutral white gallery accent spotlight
+  const sunbeamSpot = new THREE.SpotLight('#ffffff', 1.85, 6.5, Math.PI * 0.28, 0.90, 1.4);
+  sunbeamSpot.position.set(-1.55, 1.35, 1.95);
+  sunbeamSpot.target.position.set(-0.15, 0.14, -0.05);
   scene.add(sunbeamSpot);
   scene.add(sunbeamSpot.target);
 

@@ -678,13 +678,18 @@ function createHybridSheetMaterial(
           roughnessFactor *= 1.0 - inkAmount * INK_GLOSS;
           float paperPattern = texture2D(uPattern, vSheetUv * PATTERN_SIZE * vec2(1.0, SHEET_ASPECT)).r;
           paperPattern = 2.0 * pow(paperPattern, 7.0);
-          float patRough = mix(PATTERN_ROUGHNESS, 0.12, isCoverFace);
+          float patRough = mix(PATTERN_ROUGHNESS, 0.08, isCoverFace);
           roughnessFactor = clamp(mix(roughnessFactor, 1.0, clamp(paperPattern * patRough, 0.0, 1.0)), 0.0, 1.0);`
+        )
+        .replace(
+          '#include <metalnessmap_fragment>',
+          `#include <metalnessmap_fragment>
+          metalnessFactor = mix(metalnessFactor, 0.02, isCoverFace);`
         )
         .replace(
           '#include <opaque_fragment>',
           `#include <opaque_fragment>
-          float patDarken = mix(0.17, 0.045, isCoverFace);
+          float patDarken = mix(0.17, 0.0, isCoverFace);
           gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.0), paperPattern * patDarken);`
         );
 

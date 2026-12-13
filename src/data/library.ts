@@ -79,42 +79,42 @@ const IMAGE_OVERRIDES: Record<string, string> = {
   'purcell-dido': 'concert',
 };
 
-// Exact rich, vibrant museum palette from the original Sloth Music Studio index.html
+// Minimalist Architectural & Art-Monograph Gallery Palette (zero yellow/ochre cast!)
 const SLEEVE_PALETTE = [
-  '#e9dbbe',
-  '#383c3b',
-  '#e6d6b8',
-  '#8e3929',
-  '#314754',
-  '#b9a27b',
-  '#262523',
-  '#f5ecdc',
-  '#b8723e',
-  '#465544',
-  '#d1baa6',
-  '#5c3740',
-  '#b79141',
-  '#dfd1b6',
-  '#34565b',
-  '#81352b',
-  '#908777',
-  '#f2e6ca',
-  '#2a323f',
-  '#424133',
-  '#cbb28a',
-  '#73332d',
-  '#2c3c4a',
-  '#d7cfc1',
+  '#ecebe6', // Gallery Chalk White
+  '#23262c', // Matte Graphite Obsidian
+  '#d9dad6', // Cool Architectural Stone
+  '#6c2e2e', // Restrained Editorial Oxblood
+  '#2c3c4b', // Deep Slate Navy
+  '#adb0ad', // Minimalist Concrete Grey
+  '#1c1e22', // Pure Matte Ink
+  '#f2f1ed', // Crisp Alabaster Paper
+  '#4e545c', // Smoked Pewter
+  '#2d3e38', // Deep Muted Pine
+  '#c6c5c0', // Soft Dove Grey
+  '#4a2d36', // Muted Plum Charcoal
+  '#3c4d5b', // Nordic Steel Blue
+  '#e3e2dd', // Pale Limestone
+  '#2e464a', // Deep Petrol Slate
+  '#7c3935', // Muted Terracotta Clay
+  '#8c9094', // Neutral Fog Grey
+  '#eeede9', // Clean Gallery White
+  '#242c38', // Midnight Slate
+  '#3b3e3d', // Charcoal Basalt
+  '#b9b8b2', // Warm-Neutral Linen Grey
+  '#5c2d2e', // Dark Burgundy
+  '#313e4a', // Cool Indigo Slate
+  '#d3d4d0', // Pale Mist Stone
 ];
-const LIGHT_INDICES = new Set([0, 2, 5, 7, 10, 12, 13, 16, 17, 20, 23]);
+const LIGHT_INDICES = new Set([0, 2, 5, 7, 10, 13, 17, 20, 23]);
 
 export const COVER_PRESETS: Record<string, [string, 'missal' | 'full' | 'frame' | 'portrait' | 'sky' | 'sea', string]> = {
-  med2: ['#e1d1a5', 'missal', 'Gregorian Chant'],
-  ren2: ['#351f1a', 'full', 'Flow, my tears'],
-  bach: ['#263b33', 'frame', 'J. S. Bach'],
-  mozart: ['#842c25', 'portrait', 'Mozart'],
-  schubert: ['#6a6556', 'sky', 'Winterreise'],
-  mod1: ['#374e57', 'sea', 'Debussy'],
+  med2: ['#e8e7e2', 'missal', 'Gregorian Chant'],
+  ren2: ['#23252a', 'full', 'Flow, my tears'],
+  bach: ['#283934', 'frame', 'J. S. Bach'],
+  mozart: ['#6e2d2d', 'portrait', 'Mozart'],
+  schubert: ['#545960', 'sky', 'Winterreise'],
+  mod1: ['#304450', 'sea', 'Debussy'],
 };
 
 export function hash01(i: number, j = 0): number {
@@ -151,8 +151,8 @@ for (let eraIdx = 0; eraIdx < 6; eraIdx++) {
     const preset = COVER_PRESETS[raw.id];
     const color = preset?.[0] || SLEEVE_PALETTE[j];
     const isLight = preset ? raw.id === 'med2' : LIGHT_INDICES.has(j);
-    const ink = isLight ? '#2c1f14' : '#f1dcab';
-    const foilColor = isLight ? '#8a6224' : '#e6c274';
+    const ink = isLight ? '#1f2125' : '#f2f1ed';
+    const foilColor = isLight ? '#6f6d68' : '#d2cec6';
 
     const record: BookRecord = {
       ...raw,
@@ -168,13 +168,13 @@ for (let eraIdx = 0; eraIdx < 6; eraIdx++) {
 }
 
 const LESSON_PALETTE = [
-  '#6a352a',
-  '#2f403b',
-  '#82552f',
-  '#2d3a49',
-  '#522823',
-  '#324344',
-  '#674b34',
+  '#22252b',
+  '#2d3d38',
+  '#384552',
+  '#4d4f54',
+  '#5d2f31',
+  '#2c3e45',
+  '#35373c',
 ];
 
 export const lessons: LessonRecord[] = catalog.lessons.map((raw, idx) => {
@@ -183,8 +183,8 @@ export const lessons: LessonRecord[] = catalog.lessons.map((raw, idx) => {
     ...raw,
     no: idx,
     color: LESSON_PALETTE[numId % LESSON_PALETTE.length],
-    ink: '#f3ddad',
-    foilColor: '#e9c576',
+    ink: '#f1f0ec',
+    foilColor: '#cfcbc2',
     img: ART_POOL[raw.era]?.[idx % ART_POOL[raw.era].length] || 'pic0',
   };
 });
