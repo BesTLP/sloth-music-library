@@ -1,0 +1,42 @@
+{
+  "hdri": {
+    "assetId": "wooden_lounge",
+    "url": "pbr/studio_warm_512.hdr"
+  },
+  "walnut": {
+    "assetId": "dark_wood",
+    "diff": "pbr/walnut/diff.webp",
+    "nor": "pbr/walnut/nor_gl.webp",
+    "rough": "pbr/walnut/rough.webp",
+    "roughIsArm": false,
+    "ao": "pbr/walnut/ao.webp"
+  },
+  "walnutPanel": {
+    "assetId": "wood_table_worn",
+    "diff": "pbr/walnut_panel/diff.webp",
+    "nor": "pbr/walnut_panel/nor_gl.webp",
+    "rough": "pbr/walnut_panel/rough.webp",
+    "roughIsArm": false,
+    "ao": "pbr/walnut_panel/ao.webp"
+  },
+  "leather": {
+    "assetId": "brown_leather",
+    "nor": "pbr/leather/nor_gl.webp",
+    "rough": "pbr/leather/rough.webp",
+    "roughIsArm": false,
+    "ao": "pbr/leather/ao.webp"
+  },
+  "cloth": {
+    "assetId": "fabric_pattern_07",
+    "nor": "pbr/cloth/nor_gl.webp",
+    "rough": "pbr/cloth/rough.webp",
+    "roughIsArm": false,
+    "ao": "pbr/cloth/ao.webp"
+  },
+  "brass": {
+    "assetId": "metal_plate",
+    "nor": "pbr/brass/nor_gl.webp",
+    "rough": "pbr/brass/rough.webp",
+    "roughIsArm": false
+  }
+}

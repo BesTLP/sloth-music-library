@@ -1,0 +1,28 @@
+{
+  "name": "sloth-music-library",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "树懒音乐研习室 · Cycles 级写实 3D 古典音乐书房与 LeafThrough 柔性翻页体验",
+  "scripts": {
+    "extract": "node scripts/extract-media.mjs",
+    "fetch-pbr": "node scripts/fetch-pbr-assets.mjs",
+    "verify-assets": "node scripts/verify-migration.mjs",
+    "dev": "vite --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "dependencies": {
+    "leafthrough": "^0.1.8",
+    "n8ao": "^2.1.1",
+    "postprocessing": "^6.39.6",
+    "three": "0.187.0",
+    "three-gpu-pathtracer": "^0.0.31",
+    "three-mesh-bvh": "^0.10.1"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

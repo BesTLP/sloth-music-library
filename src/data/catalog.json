@@ -1,0 +1,6247 @@
+{
+  "books": [
+    {
+      "id": "med2",
+      "surname": "Veni Creator",
+      "subtitle": "Veni Creator",
+      "bg": "#48586b",
+      "fg": "#fce0a4",
+      "code": "I",
+      "svg": "media/scores/med2.svg",
+      "phrase": [
+        "开头两句 · 第八调式",
+        "First two phrases · Mode VIII"
+      ],
+      "citation": "https://media.churchmusicassociation.org/pdf/venicreator.pdf",
+      "composer": [
+        "佚名",
+        "Anonymous"
+      ],
+      "title": [
+        "造物圣神，请降临",
+        "Veni Creator Spiritus"
+      ],
+      "year": [
+        "11 世纪已有谱本",
+        "Attested in the 11th century"
+      ],
+      "desc": [
+        "先听 G 和 A 之间的徘徊。旋律从 G 跳到 C 后，第一句在 C 上停住。第二句沿着相似的路线向上，最后落在 D。谱中时值为示意。",
+        "Listen for the turn around G and A, then the leap from G to C. The first phrase rests on C. The second climbs further and rests on D. Rhythms are illustrative."
+      ],
+      "era": 0,
+      "date": 1050,
+      "cn": "降临颂",
+      "life": [
+        "约 11 世纪",
+        "11th c."
+      ],
+      "en": "Veni Creator Spiritus",
+      "ht": 0.79,
+      "wd": 0.82,
+      "paras": [
+        [
+          "先听 G 和 A 之间的徘徊。旋律从 G 跳到 C 后，第一句在 C 上停住。第二句沿着相似的路线向上，最后落在 D。谱中时值为示意。",
+          "Listen for the turn around G and A, then the leap from G to C. The first phrase rests on C. The second climbs further and rests on D. Rhythms are illustrative."
+        ]
+      ],
+      "spine": [
+        "降临颂",
+        "Veni Creator"
+      ]
+    },
+    {
+      "id": "hildegard",
+      "surname": "Hildegard",
+      "composer": [
+        "希尔德加德",
+        "Hildegard of Bingen"
+      ],
+      "life": [
+        "1098–1179",
+        "1098–1179"
+      ],
+      "title": [
+        "美德之剧",
+        "Ordo Virtutum"
+      ],
+      "era": 0,
+      "year": [
+        "约 1151 年",
+        "c. 1151"
+      ],
+      "caption": [
+        "希尔德加德记述异象，手抄本插画局部",
+        "Hildegard recording a vision, detail from an illuminated manuscript"
+      ],
+      "paragraphs": [
+        [
+          "在莱茵河畔的修道院里，希尔德加德为修女们写下单声部歌曲。有时一个音节要唱上很久，旋律在同一个元音上辗转起落。",
+          "In her convent on the Rhine, Hildegard wrote songs for her nuns to sing in a single melodic line. A single vowel can carry a long arc of rising and falling notes."
+        ],
+        [
+          "《美德之剧》里，灵魂与美德用歌声对答，魔鬼却只能说话。留意歌声第一次被打断的瞬间。单凭声音，能听出谁闯进来了吗？",
+          "In Ordo Virtutum, the Soul and the Virtues sing to each other. The Devil alone has a speaking part. When the singing is first interrupted, can you tell who has entered by sound alone?"
+        ]
+      ],
+      "source": "https://medieval.ucdavis.edu/OLLI/HILDEGARD/",
+      "credit": "https://commons.wikimedia.org/wiki/File:Hildegard_von_Bingen.jpg",
+      "date": 1151,
+      "cn": "希尔德加德",
+      "en": "Hildegard of Bingen",
+      "bg": "#996432",
+      "fg": "#f7dfa4",
+      "wd": 0.9,
+      "ht": 0.95,
+      "paras": [
+        [
+          "在莱茵河畔的修道院里，希尔德加德为修女们写下单声部歌曲。有时一个音节要唱上很久，旋律在同一个元音上辗转起落。",
+          "In her convent on the Rhine, Hildegard wrote songs for her nuns to sing in a single melodic line. A single vowel can carry a long arc of rising and falling notes."
+        ],
+        [
+          "《美德之剧》里，灵魂与美德用歌声对答，魔鬼却只能说话。留意歌声第一次被打断的瞬间。单凭声音，能听出谁闯进来了吗？",
+          "In Ordo Virtutum, the Soul and the Virtues sing to each other. The Devil alone has a speaking part. When the singing is first interrupted, can you tell who has entered by sound alone?"
+        ]
+      ],
+      "ref": [
+        "延伸阅读",
+        "Read more",
+        "https://medieval.ucdavis.edu/OLLI/HILDEGARD/"
+      ],
+      "spine": [
+        "美德之剧",
+        "Ordo Virtutum"
+      ]
+    },
+    {
+      "id": "med1",
+      "surname": "Dies Iræ",
+      "subtitle": "Dies iræ",
+      "bg": "#75342b",
+      "fg": "#f6d794",
+      "code": "II",
+      "svg": "media/scores/med1.svg",
+      "phrase": [
+        "开头两句 · 素歌旋律",
+        "First two phrases · Plainchant"
+      ],
+      "citation": "https://s9.imslp.org/files/imglnks/usimg/6/6f/IMSLP227321-WIMA.4c8a-Missa_pro_Defunctis2.pdf#page=9",
+      "composer": [
+        "佚名",
+        "Anonymous"
+      ],
+      "title": [
+        "震怒之日",
+        "Dies irae"
+      ],
+      "year": [
+        "13 世纪",
+        "13th century"
+      ],
+      "desc": [
+        "开头的 F、E、F、D 只用了三个音高。第二句先向上探到 G，再回落到与第一句相同的 D。谱中时值仅提示行腔和句末停顿。",
+        "Three pitches shape the opening F–E–F–D. The next phrase rises to G before settling on D again. Note values suggest the flow of the chant and the pauses at phrase ends."
+      ],
+      "era": 0,
+      "date": 1250,
+      "cn": "震怒之日",
+      "life": [
+        "13 世纪",
+        "13th c."
+      ],
+      "en": "Dies iræ",
+      "ht": 0.93,
+      "wd": 0.93,
+      "paras": [
+        [
+          "开头的 F、E、F、D 只用了三个音高。第二句先向上探到 G，再回落到与第一句相同的 D。谱中时值仅提示行腔和句末停顿。",
+          "Three pitches shape the opening F–E–F–D. The next phrase rises to G before settling on D again. Note values suggest the flow of the chant and the pauses at phrase ends."
+        ]
+      ],
+      "spine": [
+        "震怒之日",
+        "Dies irae"
+      ]
+    },
+    {
+      "id": "machaut",
+      "surname": "Machaut",
+      "composer": [
+        "马肖",
+        "Guillaume de Machaut"
+      ],
+      "life": [
+        "约 1300–1377",
+        "c. 1300–1377"
+      ],
+      "title": [
+        "我的终点即是我的起点",
+        "Ma fin est mon commencement"
+      ],
+      "era": 0,
+      "year": [
+        "约 1360 年",
+        "c. 1360"
+      ],
+      "caption": [
+        "十四世纪法国细密画中的马肖，局部",
+        "Machaut in a fourteenth-century French miniature, detail"
+      ],
+      "paragraphs": [
+        [
+          "马肖既是诗人，也是作曲家。他为自己的法语诗谱曲，常用回旋歌的叠句把听者带回开头。",
+          "Machaut set his own French verse to music. In his rondeaux, the refrain brings us back to the opening lines of the poem."
+        ],
+        [
+          "这首三声部回旋歌里，两个声部把同一支旋律从两端同时唱起。再看第三声部，沿着谱面读过中点，刚才的音符便倒序返回。",
+          "Two voices sing the same tune from opposite ends at once. Follow the third part past the midpoint of the score and its notes return in reverse order."
+        ]
+      ],
+      "source": "https://ora.ox.ac.uk/objects/uuid%3A791b07a7-efaa-452d-94b1-9483de4631d9/files/r5q47rp35s#page=7",
+      "credit": "https://commons.wikimedia.org/wiki/File:Machaut_1.jpg",
+      "date": 1360,
+      "cn": "马肖",
+      "en": "Guillaume de Machaut",
+      "bg": "#43362b",
+      "fg": "#f7dfa4",
+      "wd": 1.04,
+      "ht": 0.88,
+      "paras": [
+        [
+          "马肖既是诗人，也是作曲家。他为自己的法语诗谱曲，常用回旋歌的叠句把听者带回开头。",
+          "Machaut set his own French verse to music. In his rondeaux, the refrain brings us back to the opening lines of the poem."
+        ],
+        [
+          "这首三声部回旋歌里，两个声部把同一支旋律从两端同时唱起。再看第三声部，沿着谱面读过中点，刚才的音符便倒序返回。",
+          "Two voices sing the same tune from opposite ends at once. Follow the third part past the midpoint of the score and its notes return in reverse order."
+        ]
+      ],
+      "ref": [
+        "延伸阅读",
+        "Read more",
+        "https://ora.ox.ac.uk/objects/uuid%3A791b07a7-efaa-452d-94b1-9483de4631d9/files/r5q47rp35s#page=7"
+      ],
+      "spine": [
+        "我的终点",
+        "Ma fin est mon…"
+      ]
+    },
+    {
+      "id": "josquin",
+      "surname": "Josquin",
+      "composer": [
+        "若斯坎",
+        "Josquin des Prez"
+      ],
+      "life": [
+        "约 1450–1521",
+        "c. 1450–1521"
+      ],
+      "title": [
+        "圣母颂",
+        "Ave Maria … virgo serena"
+      ],
+      "era": 1,
+      "year": [
+        "约 1485 年",
+        "c. 1485"
+      ],
+      "caption": [
+        "十七世纪若斯坎木刻肖像摹本",
+        "Facsimile of a seventeenth-century woodcut of Josquin"
+      ],
+      "paragraphs": [
+        [
+          "若斯坎曾为罗马教廷和费拉拉宫廷写作。在他的经文歌里，一句短旋律常常刚唱到一半，另一个声部就接过开头几个音。",
+          "Josquin worked in the papal chapel in Rome and at the court of Ferrara. In his motets, a second voice often takes up the opening notes before the first has finished its phrase."
+        ],
+        [
+          "听《圣母颂》开头的四次呼唤，从最高声部一路传到最低声部。到末尾的祈祷，四个声部改用同样的节奏，字字一起落下。",
+          "Listen for the four calls that open Ave Maria, passing from the highest voice to the lowest. In the final prayer all four parts move together, syllable by syllable."
+        ]
+      ],
+      "source": "https://ung.edu/university-press/_uploads/files/Understanding_Music-Past_and_Present.pdf#page=65",
+      "credit": "https://commons.wikimedia.org/wiki/File:Josquin_woodcut.jpg",
+      "date": 1485,
+      "cn": "若斯坎",
+      "en": "Josquin des Prez",
+      "bg": "#285347",
+      "fg": "#f7dfa4",
+      "wd": 0.92,
+      "ht": 0.81,
+      "paras": [
+        [
+          "若斯坎曾为罗马教廷和费拉拉宫廷写作。在他的经文歌里，一句短旋律常常刚唱到一半，另一个声部就接过开头几个音。",
+          "Josquin worked in the papal chapel in Rome and at the court of Ferrara. In his motets, a second voice often takes up the opening notes before the first has finished its phrase."
+        ],
+        [
+          "听《圣母颂》开头的四次呼唤，从最高声部一路传到最低声部。到末尾的祈祷，四个声部改用同样的节奏，字字一起落下。",
+          "Listen for the four calls that open Ave Maria, passing from the highest voice to the lowest. In the final prayer all four parts move together, syllable by syllable."
+        ]
+      ],
+      "ref": [
+        "延伸阅读",
+        "Read more",
+        "https://ung.edu/university-press/_uploads/files/Understanding_Music-Past_and_Present.pdf#page=65"
+      ],
+      "spine": [
+        "圣母颂",
+        "Ave Maria"
+      ]
+    },
+    {
+      "id": "palestrina",
+      "surname": "Palestrina",
+      "composer": [
+        "帕莱斯特里纳",
+        "Giovanni Pierluigi da Palestrina"
+      ],
+      "life": [
+        "约 1525–1594",
+        "c. 1525–1594"
+      ],
+      "title": [
+        "教皇马尔切洛弥撒曲",
+        "Missa Papae Marcelli"
+      ],
+      "era": 1,
+      "year": [
+        "约 1562 年",
+        "c. 1562"
+      ],
+      "caption": [
+        "帕莱斯特里纳肖像画，局部",
+        "Painted portrait of Palestrina, detail"
+      ],
+      "paragraphs": [
+        [
+          "帕莱斯特里纳在罗马多座教堂担任乐长。他写合唱时，让各声部各自展开，又让歌者在一句经文的末尾一同停下。",
+          "Palestrina directed choirs at several churches in Rome. His vocal lines take independent paths, often coming to rest together at the end of a phrase of text."
+        ],
+        [
+          "先听《慈悲经》开头，数一数同一动机在几个声部中出现。再跳到《信经》，听合唱队如何分成小组，用整齐的节奏轮流唱出长句。",
+          "In the Kyrie, count how many voices take up the opening motif. Then turn to the Credo and listen for smaller groups of singers declaiming the longer text in rhythm together."
+        ]
+      ],
+      "source": "https://en.wikipedia.org/wiki/Missa_Papae_Marcelli#Analysis",
+      "credit": "https://commons.wikimedia.org/wiki/File:Giovanni_Pierluigi_da_Palestrina.jpg",
+      "date": 1562,
+      "cn": "帕莱斯特里纳",
+      "en": "Giovanni Pierluigi da Palestrina",
+      "bg": "#743438",
+      "fg": "#f7dfa4",
+      "wd": 1.1,
+      "ht": 0.96,
+      "paras": [
+        [
+          "帕莱斯特里纳在罗马多座教堂担任乐长。他写合唱时，让各声部各自展开，又让歌者在一句经文的末尾一同停下。",
+          "Palestrina directed choirs at several churches in Rome. His vocal lines take independent paths, often coming to rest together at the end of a phrase of text."
+        ],
+        [
+          "先听《慈悲经》开头，数一数同一动机在几个声部中出现。再跳到《信经》，听合唱队如何分成小组，用整齐的节奏轮流唱出长句。",
+          "In the Kyrie, count how many voices take up the opening motif. Then turn to the Credo and listen for smaller groups of singers declaiming the longer text in rhythm together."
+        ]
+      ],
+      "ref": [
+        "延伸阅读",
+        "Read more",
+        "https://en.wikipedia.org/wiki/Missa_Papae_Marcelli#Analysis"
+      ],
+      "spine": [
+        "马尔切洛弥撒",
+        "Missa Papae"
+      ]
+    },
+    {
+      "id": "ren1",
+      "surname": "Greensleeves",
+      "subtitle": "Greensleeves",
+      "bg": "#385545",
+      "fg": "#fae3aa",
+      "code": "Ballad",
+      "svg": "media/scores/ren1.svg",
+      "phrase": [
+        "弱起与前四小节 · 旋律摘录",
+        "Pickup and bars 1–4 · Melody"
+      ],
+      "citation": "https://www.savarese.org/downloads/sheetmusic/Greensleeves.pdf",
+      "composer": [
+        "英格兰传统曲调",
+        "Traditional English melody"
+      ],
+      "title": [
+        "绿袖子",
+        "Greensleeves"
+      ],
+      "year": [
+        "16 世纪",
+        "16th century"
+      ],
+      "desc": [
+        "开头的 A 把旋律带进第一个强拍。试着每小节只打两拍，听第一、二小节后半段的短音怎样把旋律引向下一拍。",
+        "The opening A leads into the first downbeat. Tap two beats per bar and listen for the quick notes in the second half of bars one and two."
+      ],
+      "era": 1,
+      "date": 1580,
+      "cn": "绿袖子",
+      "life": [
+        "16 世纪",
+        "16th c."
+      ],
+      "en": "Greensleeves",
+      "ht": 0.8,
+      "wd": 0.87,
+      "paras": [
+        [
+          "开头的 A 把旋律带进第一个强拍。试着每小节只打两拍，听第一、二小节后半段的短音怎样把旋律引向下一拍。",
+          "The opening A leads into the first downbeat. Tap two beats per bar and listen for the quick notes in the second half of bars one and two."
+        ]
+      ],
+      "spine": [
+        "绿袖子",
+        "Greensleeves"
+      ]
+    },
+    {
+      "id": "ren2",
+      "surname": "Dowland",
+      "subtitle": "Flow, my tears",
+      "bg": "#ce9e49",
+      "fg": "#4d3321",
+      "code": "No. 2",
+      "svg": "media/scores/ren2.svg",
+      "phrase": [
+        "第 1–4 小节 · 歌唱声部",
+        "Bars 1–4 · Vocal line"
+      ],
+      "citation": "https://s9.imslp.org/files/imglnks/usimg/0/03/IMSLP388371-PMLP277931-flowmytears.pdf",
+      "composer": [
+        "约翰·道兰",
+        "John Dowland"
+      ],
+      "title": [
+        "流吧，我的泪",
+        "Flow, my tears"
+      ],
+      "year": [
+        "1600",
+        "1600"
+      ],
+      "desc": [
+        "唱到“Flow”时，A 延续了三拍。接着两个短音把旋律带向 E。等到“fall”一词，声部却向上跳到 C，跨过小节线才继续下行。",
+        "The A on “Flow” lasts three beats. Two short notes lead down to E. On “fall” the singer leaps up to C and holds it across the bar line before descending again."
+      ],
+      "era": 1,
+      "date": 1599,
+      "cn": "道兰",
+      "life": [
+        "1563–1626",
+        "1563–1626"
+      ],
+      "en": "John Dowland",
+      "ht": 0.9,
+      "wd": 1.04,
+      "paras": [
+        [
+          "唱到“Flow”时，A 延续了三拍。接着两个短音把旋律带向 E。等到“fall”一词，声部却向上跳到 C，跨过小节线才继续下行。",
+          "The A on “Flow” lasts three beats. Two short notes lead down to E. On “fall” the singer leaps up to C and holds it across the bar line before descending again."
+        ]
+      ],
+      "spine": [
+        "流吧我的泪",
+        "Flow, my tears"
+      ]
+    },
+    {
+      "id": "bach",
+      "surname": "Bach",
+      "subtitle": "Präludium I",
+      "bg": "#282326",
+      "fg": "#ebcb87",
+      "code": "BWV 846",
+      "svg": "media/scores/bach.svg",
+      "phrase": [
+        "第 1 小节 · 起音示意",
+        "Bar 1 · Note attacks"
+      ],
+      "citation": "https://static.uni-graz.at/fileadmin/gewi-zentren/Sysmus/Keyboard_Trigram/Bach_Prelude_in_C_CN.pdf",
+      "composer": [
+        "巴赫",
+        "Johann Sebastian Bach"
+      ],
+      "title": [
+        "C 大调前奏曲",
+        "Prelude in C Major"
+      ],
+      "year": [
+        "1722",
+        "1722"
+      ],
+      "desc": [
+        "仔细听每小节的低音，前两小节停在 C，接着落到 B，又回到 C。",
+        "Listen for the bass. It stays on C for two bars, dips to B and returns to C."
+      ],
+      "era": 2,
+      "date": 1722,
+      "cn": "巴赫",
+      "life": [
+        "1685–1750",
+        "1685–1750"
+      ],
+      "en": "Johann Sebastian Bach",
+      "ht": 0.965,
+      "wd": 1.11,
+      "paras": [
+        [
+          "把前奏曲开头四小节的分解和弦收拢，每小节只弹一次。低音在 C 上停了两小节，向下走到 B，又回到 C。手指在键盘上跑了那么远，低音其实只移动了半音。",
+          "Play the first four bars of the Prelude as four block chords. The bass stays on C for two bars, slips down to B and returns to C. For all the distance your fingers have travelled, the bass has moved only a semitone."
+        ],
+        [
+          "到了四声部赋格，试着哼出开头的主题。另一个声部提前接唱时，继续把自己的旋律哼完。两条主题重叠的那几拍，就是紧接模仿。",
+          "In the four-part Fugue, hum the opening subject. When another voice comes in early, keep singing to the end of your phrase. The overlap between those two statements of the subject is called stretto."
+        ]
+      ],
+      "outline": [
+        [
+          "C 大调主和弦",
+          "C major"
+        ],
+        [
+          "Dm⁷ / C",
+          "Dm7 / C"
+        ],
+        [
+          "G⁷ / B",
+          "G7 / B"
+        ],
+        [
+          "C 大调主和弦",
+          "C major"
+        ]
+      ],
+      "ref": [
+        "荷兰巴赫协会演奏与解说",
+        "Netherlands Bach Society performance",
+        "https://www.bachvereniging.nl/en/bwv/bwv-846"
+      ],
+      "spine": [
+        "C大调前奏曲",
+        "Prelude in C"
+      ]
+    },
+    {
+      "id": "bar2",
+      "surname": "Händel",
+      "subtitle": "Sarabande",
+      "bg": "#975032",
+      "fg": "#ffdfad",
+      "code": "HWV 437",
+      "svg": "media/scores/bar2.svg",
+      "phrase": [
+        "右手和弦 · 第 1–5 小节",
+        "Chords · Bars 1–5"
+      ],
+      "citation": "https://www.mfiles.co.uk/scores/handel-suite-in-dm-sarabande.pdf#page=1",
+      "composer": [
+        "亨德尔",
+        "George Frideric Handel"
+      ],
+      "title": [
+        "d 小调萨拉班德",
+        "Sarabande in D Minor"
+      ],
+      "year": [
+        "1733",
+        "1733"
+      ],
+      "desc": [
+        "每小节数三拍。第一小节第二拍两手再度落下，右手的和弦没变，低音却沉了一个八度。",
+        "Count three beats per bar. On the second beat the right-hand chord is unchanged, while the bass drops an octave."
+      ],
+      "era": 2,
+      "date": 1733,
+      "cn": "亨德尔",
+      "life": [
+        "1685–1759",
+        "1685–1759"
+      ],
+      "en": "George Frideric Handel",
+      "ht": 0.855,
+      "wd": 0.95,
+      "paras": [
+        [
+          "每小节数三拍。第一小节第二拍两手再度落下，右手的和弦没变，低音却沉了一个八度。",
+          "Count three beats per bar. On the second beat the right-hand chord is unchanged, while the bass drops an octave."
+        ]
+      ],
+      "spine": [
+        "萨拉班德舞曲",
+        "Sarabande"
+      ]
+    },
+    {
+      "id": "mozart",
+      "surname": "Mozart",
+      "subtitle": "Sinfonie Nr. 40",
+      "bg": "#722727",
+      "fg": "#f7db92",
+      "code": "K. 550",
+      "svg": "media/scores/mozart.svg",
+      "phrase": [
+        "第 1–5 小节 · 第一小提琴",
+        "Bars 1–5 · First violin"
+      ],
+      "citation": "https://s9.imslp.org/files/imglnks/usimg/f/f2/IMSLP492601-PMLP1572-IMSLP00072-Mozart_-_Symphony_No_40_in_G_minor%2C_K550.pdf#page=1",
+      "composer": [
+        "莫扎特",
+        "Wolfgang Amadeus Mozart"
+      ],
+      "title": [
+        "g 小调第四十交响曲",
+        "Symphony No. 40 in G Minor"
+      ],
+      "year": [
+        "1788",
+        "1788"
+      ],
+      "desc": [
+        "小提琴从弱拍进入。把开头的三个音放慢，听降 E 落到 D，又在 D 上轻点一次。短短一句，接连说了三遍。",
+        "The violins enter on a weak beat. E-flat falls to D, then gently touches D once more. Listen for three repetitions."
+      ],
+      "era": 3,
+      "date": 1788,
+      "cn": "莫扎特",
+      "life": [
+        "1756–1791",
+        "1756–1791"
+      ],
+      "en": "Wolfgang Amadeus Mozart",
+      "ht": 0.94,
+      "wd": 1.1,
+      "paras": [
+        [
+          "中提琴先轻轻奏出一串八分音符，小提琴才从弱拍进入。把开头的三个音放慢，听降 E 落到 D，又在 D 上轻点一次。短短一句，接连说了三遍。",
+          "The violas start a quiet pulse of eighth notes before the violins enter on a weak beat. Slow the first three notes down. E-flat falls to D, then taps D once more. The little phrase is heard three times."
+        ],
+        [
+          "第 44 小节转入降 B 大调的副部，弦乐和木管轮流接话。旋律舒展开来，半音却还在往下走。开头那声叹息，换了一种语气。",
+          "At bar 44, the second theme arrives in B-flat major. Strings and winds take turns speaking. The melody opens out, yet the semitones still fall. Listen again for the sigh you heard at the beginning."
+        ]
+      ],
+      "outline": [
+        [
+          "主部 · g 小调",
+          "First theme · G minor"
+        ],
+        [
+          "连接部",
+          "Transition"
+        ],
+        [
+          "副部 · 降 B 大调",
+          "Second theme · B-flat major"
+        ]
+      ],
+      "ref": [
+        "印第安纳波利斯交响乐团导赏",
+        "Indianapolis Symphony Orchestra notes",
+        "https://www.indianapolissymphony.org/backstage/program-notes/mozart-symphony-no-40/"
+      ],
+      "spine": [
+        "第四十交响曲",
+        "Symphony № 40"
+      ]
+    },
+    {
+      "id": "beethoven",
+      "surname": "Beethoven",
+      "subtitle": "Pathétique",
+      "bg": "#29434a",
+      "fg": "#ffe6b0",
+      "code": "Op. 13",
+      "svg": "media/scores/beethoven.svg",
+      "phrase": [
+        "第 11–15 小节 · 右手旋律",
+        "Bars 11–15 · Upper voice"
+      ],
+      "citation": "https://s9.imslp.org/files/imglnks/usimg/8/80/IMSLP509083-PMLP1410-Beethoven.op13.sonata.no8.pathetique.wiener.pdf#page=2",
+      "composer": [
+        "贝多芬",
+        "Ludwig van Beethoven"
+      ],
+      "title": [
+        "悲怆奏鸣曲",
+        "Sonata Pathétique"
+      ],
+      "year": [
+        "1799",
+        "1799"
+      ],
+      "desc": [
+        "左手八度震音托着右手的上行旋律。注意它开始得多轻，贝多芬到第 15 小节才写下渐强。",
+        "Octaves tremble beneath the climbing right hand. The crescendo marking does not arrive until bar 15."
+      ],
+      "era": 3,
+      "date": 1799,
+      "cn": "贝多芬",
+      "life": [
+        "1770–1827",
+        "1770–1827"
+      ],
+      "en": "Ludwig van Beethoven",
+      "ht": 0.98,
+      "wd": 1.16,
+      "paras": [
+        [
+          "开头的强和弦一响，音量立刻收下去，附点节奏从余响里浮出来。第 11 小节，左手的八度震音托着右手一路上行。看一眼力度记号，贝多芬把渐强留到了第 15 小节。",
+          "The first chord rings out, then immediately subsides. A dotted rhythm emerges from the resonance. At bar 11, left-hand octaves tremble beneath a rising right hand. Check the dynamics. Beethoven waits until bar 15 to mark the crescendo."
+        ],
+        [
+          "听副部开始时，右手怎样越过左手，在高低音区之间来回应答。试着只弹高音，再只弹低音。把两个片段合起来，想想该在哪里换气。",
+          "When the second theme arrives, follow the right hand crossing the left to answer itself in different registers. Play only the high notes, then only the low ones. Where would you breathe when the two are put back together?"
+        ]
+      ],
+      "outline": [
+        [
+          "慢板引子",
+          "Grave introduction"
+        ],
+        [
+          "主部 · c 小调",
+          "First theme · C minor"
+        ],
+        [
+          "副部 · 降 e 小调",
+          "Second theme · E-flat minor"
+        ]
+      ],
+      "ref": [
+        "PTNA 钢琴曲事典",
+        "PTNA Piano Encyclopedia",
+        "https://enc.piano.or.jp/en/musics/26094"
+      ],
+      "spine": [
+        "悲怆奏鸣曲",
+        "Pathétique"
+      ]
+    },
+    {
+      "id": "schubert",
+      "date": 1827,
+      "cn": "舒伯特",
+      "surname": "Schubert",
+      "en": "Franz Schubert",
+      "year": [
+        "1827",
+        "1827"
+      ],
+      "life": [
+        "1797–1828",
+        "1797–1828"
+      ],
+      "title": [
+        "《冬之旅》之《晚安》",
+        "Gute Nacht, from Winterreise"
+      ],
+      "bg": "#5e3928",
+      "fg": "#f9da91",
+      "era": 4,
+      "wd": 0.89,
+      "ht": 0.815,
+      "composer": [
+        "舒伯特",
+        "Franz Schubert"
+      ],
+      "paras": [
+        [
+          "《冬之旅》首曲《晚安》从 d 小调出发。最后一节，旅人怕惊醒爱人，悄悄掩上门。熟悉的旋律转入 D 大调，脚步仍在继续。",
+          "Gute Nacht, the first song of Winterreise, begins in D minor. In the final verse, the traveller quietly closes the door so that his beloved can sleep. The familiar tune shifts into D major. The footsteps continue."
+        ],
+        [
+          "把魔王第一次招呼孩子的歌声与《晚安》最后一节连起来听。两处大调分别让你感到诱惑，还是眷恋？钢琴的节奏给了你什么线索？",
+          "Play the Erlking’s first invitation, then the last verse of Gute Nacht. Where do you hear temptation? Where do you hear tenderness? What does the rhythm of the piano tell you in each song?"
+        ]
+      ],
+      "ref": [
+        "Hyperion《冬之旅》唱片解说",
+        "Hyperion notes on Winterreise",
+        "https://www.hyperion-records.co.uk/dc.asp?dc=D_CDJ33006"
+      ],
+      "code": "D 911",
+      "spine": [
+        "冬之旅",
+        "Winterreise"
+      ]
+    },
+    {
+      "id": "chopin",
+      "surname": "Chopin",
+      "subtitle": "Ballade No. 1",
+      "bg": "#cab28b",
+      "fg": "#472515",
+      "code": "Op. 23",
+      "svg": "media/scores/chopin.svg",
+      "phrase": [
+        "第 68–71 小节 · 高声部",
+        "Bars 68–71 · Upper voice"
+      ],
+      "citation": "https://www.mutopiaproject.org/ftp/ChopinFF/O23/chopin-op23-ballade-1/chopin-op23-ballade-1-a4.pdf#page=3",
+      "composer": [
+        "肖邦",
+        "Frédéric Chopin"
+      ],
+      "title": [
+        "g 小调第一叙事曲",
+        "Ballade No. 1 in G Minor"
+      ],
+      "year": [
+        "1836",
+        "1836"
+      ],
+      "desc": [
+        "第二主题从弱起的 F 延伸到下一小节。跟着左手数六拍，听旋律怎样越过强拍，又在高音区舒展开。",
+        "An upbeat F carries over the bar line. Count six beats with the left hand and listen to the melody crossing the strong beat."
+      ],
+      "era": 4,
+      "date": 1836,
+      "cn": "肖邦",
+      "life": [
+        "1810–1849",
+        "1810–1849"
+      ],
+      "en": "Frédéric Chopin",
+      "ht": 0.86,
+      "wd": 0.9,
+      "paras": [
+        [
+          "把第 68、106、166 小节并排看。第二主题初次在降 E 大调轻声唱出，到 A 大调时，和弦把旋律推向高处。等它回到降 E 大调，调性和起初一样，声音却开阔得多。",
+          "Compare bars 68, 106 and 166. The second theme first sings quietly in E-flat major. In A major, chords lift it higher. By the time the tune returns to its first key, it fills a much wider space."
+        ],
+        [
+          "再现时，第二主题抢在了第一主题前面。直到第 194 小节，第一主题才短暂露面，随后便被卷进急板尾声。",
+          "In the reprise, the second theme returns before the first. The opening theme finally surfaces at bar 194, only to be swept into the rapid coda."
+        ]
+      ],
+      "outline": [
+        [
+          "第 68 小节 · 降 E 大调",
+          "Bar 68 · E-flat major"
+        ],
+        [
+          "第 106 小节 · A 大调",
+          "Bar 106 · A major"
+        ],
+        [
+          "第 166 小节 · 降 E 大调",
+          "Bar 166 · E-flat major"
+        ]
+      ],
+      "ref": [
+        "PTNA 钢琴曲事典",
+        "PTNA Piano Encyclopedia",
+        "https://enc.piano.or.jp/en/musics/462"
+      ],
+      "spine": [
+        "第一叙事曲",
+        "Ballade № 1"
+      ]
+    },
+    {
+      "id": "brahms",
+      "surname": "Brahms",
+      "subtitle": "Symphonie Nr. 4",
+      "bg": "#4b3032",
+      "fg": "#e7bf7c",
+      "code": "Op. 98",
+      "svg": "media/scores/brahms.svg",
+      "phrase": [
+        "第 1–8 小节 · 长笛声部",
+        "Bars 1–8 · Flutes"
+      ],
+      "citation": "https://www.orchplaymusic.com/system/scores/Brahms_Symph4_iv%281-33%29_ORCH-preview.pdf#page=1",
+      "composer": [
+        "勃拉姆斯",
+        "Johannes Brahms"
+      ],
+      "title": [
+        "e 小调第四交响曲",
+        "Symphony No. 4 in E Minor"
+      ],
+      "year": [
+        "1885",
+        "1885"
+      ],
+      "desc": [
+        "每小节唱一个音，正好八小节。留意第七个音突然降了八度，旋律随后回到最初的 E。",
+        "Sing one note per bar. Listen for the seventh note dropping an octave before the tune returns to its opening E."
+      ],
+      "era": 4,
+      "date": 1885,
+      "cn": "勃拉姆斯",
+      "life": [
+        "1833–1897",
+        "1833–1897"
+      ],
+      "en": "Johannes Brahms",
+      "ht": 0.941,
+      "wd": 1.08,
+      "paras": [
+        [
+          "终乐章开头，跟着管乐和弦的最高声部唱，每小节唱一个音，八小节正好一句。到第四变奏，把注意力从小提琴移到低音提琴，同样的八个音已经沉到了乐队底部。",
+          "Sing the highest notes of the wind chords that open the finale. One note per bar gives you an eight-bar phrase. In the fourth variation, shift your attention from the violins to the double basses. The same eight notes have moved to the bottom of the orchestra."
+        ],
+        [
+          "第十二变奏里，长笛独自唱起一段长句。跟着长笛默数八小节，听听旋律在哪里换气，哪里越过了主题原来的分句。",
+          "A long flute solo unfolds in the twelfth variation. Count eight bars silently and listen for the places where the flute breathes. Where does its line carry over the boundaries of the original phrase?"
+        ]
+      ],
+      "outline": [
+        [
+          "八小节主题",
+          "Eight-bar theme"
+        ],
+        [
+          "三十个变奏",
+          "Thirty variations"
+        ],
+        [
+          "尾声",
+          "Coda"
+        ]
+      ],
+      "ref": [
+        "芝加哥交响乐团节目册",
+        "Chicago Symphony Orchestra programme",
+        "https://mondavi-center-assets.s3.amazonaws.com/uploads/2026/01/Chicago-Symphony_Digital.pdf#page=4"
+      ],
+      "spine": [
+        "第四交响曲",
+        "Symphony № 4"
+      ]
+    },
+    {
+      "id": "mod2",
+      "surname": "Joplin",
+      "subtitle": "The Entertainer",
+      "bg": "#97612c",
+      "fg": "#fff0c0",
+      "code": "1902",
+      "svg": "media/scores/mod2.svg",
+      "phrase": [
+        "第 4–8 小节选段 · 右手旋律简化",
+        "Excerpt from bars 4–8 · Right hand, reduced"
+      ],
+      "citation": "https://s9.imslp.org/files/imglnks/usimg/8/80/IMSLP02607-Joplin_-_The_Entertainer.pdf#page=2",
+      "composer": [
+        "斯科特·乔普林",
+        "Scott Joplin"
+      ],
+      "title": [
+        "演艺人",
+        "The Entertainer"
+      ],
+      "year": [
+        "1902",
+        "1902"
+      ],
+      "desc": [
+        "D、升 D、E 依次上行，随后 E 和高处的 C 交替出现。保持脚下的两拍不变，听第三次出现的 C 如何越过小节线，停在下一小节。",
+        "D, D-sharp and E lead to an exchange between E and the C above. Keep tapping two beats per bar as the third C carries over the bar line."
+      ],
+      "era": 5,
+      "date": 1902,
+      "cn": "乔普林",
+      "life": [
+        "约 1868–1917",
+        "c. 1868–1917"
+      ],
+      "en": "Scott Joplin",
+      "ht": 0.78,
+      "wd": 0.85,
+      "paras": [
+        [
+          "D、升 D、E 依次上行，随后 E 和高处的 C 交替出现。保持脚下的两拍不变，听第三次出现的 C 如何越过小节线，停在下一小节。",
+          "D, D-sharp and E lead to an exchange between E and the C above. Keep tapping two beats per bar as the third C carries over the bar line."
+        ]
+      ],
+      "spine": [
+        "演艺人",
+        "The Entertainer"
+      ]
+    },
+    {
+      "id": "mod1",
+      "surname": "Debussy",
+      "subtitle": "Préludes I",
+      "bg": "#25423f",
+      "fg": "#e8c797",
+      "code": "L. 117",
+      "svg": "media/scores/mod1.svg",
+      "phrase": [
+        "第 1–4 小节选段 · 右手旋律",
+        "Bars 1–4 · Right hand, excerpt"
+      ],
+      "citation": "https://www.thepianonotes.com/wp-content/uploads/2021/02/La-Fille-aux-Cheveux-de-Lin-Sheet-Music-Debussy-thepianonotes.com_.pdf",
+      "composer": [
+        "克洛德·德彪西",
+        "Claude Debussy"
+      ],
+      "title": [
+        "亚麻色头发的少女",
+        "La fille aux cheveux de lin"
+      ],
+      "year": [
+        "1910",
+        "1910"
+      ],
+      "desc": [
+        "降 D、降 B、降 G、降 E，旋律连续下行三个三度，又循原路返回。第二遍开始时，最高音缩短了，后半句也随之改变。",
+        "The melody descends in thirds from D-flat through B-flat and G-flat to E-flat, then retraces its steps. On its return, the high note is shorter and the phrase takes a new turn."
+      ],
+      "era": 5,
+      "date": 1910,
+      "cn": "德彪西",
+      "life": [
+        "1862–1918",
+        "1862–1918"
+      ],
+      "en": "Claude Debussy",
+      "ht": 0.902,
+      "wd": 1,
+      "paras": [
+        [
+          "降 D、降 B、降 G、降 E，旋律连续下行三个三度，又循原路返回。第二遍开始时，最高音缩短了，后半句也随之改变。",
+          "The melody descends in thirds from D-flat through B-flat and G-flat to E-flat, then retraces its steps. On its return, the high note is shorter and the phrase takes a new turn."
+        ]
+      ],
+      "spine": [
+        "亚麻色少女",
+        "La fille aux cheveux"
+      ]
+    },
+    {
+      "id": "utqueant",
+      "era": 0,
+      "date": 1025,
+      "year": [
+        "11 世纪上半叶",
+        "Early 11th century"
+      ],
+      "cn": "佚名",
+      "surname": "Anonymous",
+      "composer": [
+        "佚名，阿雷佐的圭多传谱",
+        "Anonymous, transmitted by Guido of Arezzo"
+      ],
+      "title": [
+        "圣约翰赞美诗",
+        "Ut queant laxis"
+      ],
+      "code": "",
+      "spine": [
+        "圣约翰赞歌",
+        "Ut queant laxis"
+      ],
+      "paras": [
+        [
+          "圭多用这支赞美诗教人辨认音高。前六个短句的起音依次升高一级，合起来正好从 C 唱到 A。",
+          "Guido taught singers to recognise pitches with this hymn. The first six phrases begin one step higher each time, taking the voice from C up to A."
+        ],
+        [
+          "每句只唱开头一个音节，连起来就是古老的六个唱名。再逐句唱完，听听每次起音前，上一句停在哪里。",
+          "Sing only the first syllable of each phrase to hear the six old solmisation syllables. Then sing each phrase in full. Where does it end in relation to the next starting note?"
+        ]
+      ],
+      "ref": [
+        "剑桥大学出版社谱例",
+        "Cambridge score example",
+        "https://assets.cambridge.org/97805218/84150/excerpt/9780521884150_excerpt.pdf#page=2"
+      ]
+    },
+    {
+      "id": "sapientie",
+      "era": 0,
+      "date": 1150,
+      "year": [
+        "12 世纪",
+        "12th century"
+      ],
+      "cn": "希尔德加德",
+      "surname": "Hildegard",
+      "composer": [
+        "宾根的希尔德加德",
+        "Hildegard of Bingen"
+      ],
+      "title": [
+        "啊，智慧的力量",
+        "O virtus Sapientie"
+      ],
+      "code": "",
+      "spine": [
+        "智慧的力量",
+        "O virtus"
+      ],
+      "paras": [
+        [
+          "这首对经从一个绵长的元音开始。歌者用一串音唱出感叹词，等到真正呼唤智慧时，吐字的速度已经快了许多。",
+          "This antiphon opens on a single vowel. A whole chain of notes unfolds on the exclamation. By the time the singer names Wisdom, the words are moving much faster."
+        ],
+        [
+          "留心歌词说到三只翅膀的地方。试着在心里保留刚才的长音，再听新一句怎样改变音高重心，引出三种飞行方向。",
+          "Listen for the words about three wings. Keep the previous resting note in your ear. How does the shift in pitch emphasis introduce the three directions of flight?"
+        ]
+      ],
+      "ref": [
+        "希尔德加德研究学会曲谱与分析",
+        "International Society of Hildegard von Bingen Studies",
+        "https://www.hildegard-society.org/2014/07/o-virtus-sapientie-antiphon.html"
+      ]
+    },
+    {
+      "id": "lauzeta",
+      "era": 0,
+      "date": 1160,
+      "year": [
+        "12 世纪中叶",
+        "Mid-12th century"
+      ],
+      "cn": "贝尔纳",
+      "surname": "Bernart",
+      "composer": [
+        "文塔多恩的贝尔纳",
+        "Bernart de Ventadorn"
+      ],
+      "title": [
+        "当我看见云雀飞翔",
+        "Can vei la lauzeta mover"
+      ],
+      "code": "",
+      "spine": [
+        "云雀飞翔",
+        "The Lark"
+      ],
+      "paras": [
+        [
+          "这首奥克语情歌从一只云雀写起。各诗节共用一条曲调，第一节里飞鸟的喜悦，后来成了诗人诉说失意时的歌声。",
+          "An Occitan love song begins with a lark. Each stanza uses the same tune. The music that carries the bird’s delight in the first stanza later gives voice to the poet’s unhappiness."
+        ],
+        [
+          "记住第一节末尾的一小段旋律，等下一节走到同一位置。歌者把重音移到了哪个字上？换气的地方也跟着变了吗？",
+          "Remember the end of the first stanza and wait for the same melody in the next. Which word receives the accent now? Does the singer breathe in a different place?"
+        ]
+      ],
+      "ref": [
+        "北得州大学演出手册",
+        "University of North Texas programme",
+        "https://music.unt.edu/files/default/files/digital-programs/2025.02.27_jennifer-lane_348.pdf#page=3"
+      ]
+    },
+    {
+      "id": "viderunt",
+      "era": 0,
+      "date": 1170,
+      "year": [
+        "12 世纪后半叶",
+        "Late 12th century"
+      ],
+      "cn": "莱奥南",
+      "surname": "Léonin",
+      "composer": [
+        "莱奥南（传）",
+        "Attributed to Léonin"
+      ],
+      "title": [
+        "众人皆见，双声部奥尔加农",
+        "Viderunt omnes, organum duplum"
+      ],
+      "code": "",
+      "spine": [
+        "众人皆见",
+        "Viderunt omnes"
+      ],
+      "paras": [
+        [
+          "这首双声部奥尔加农取材于圣诞节弥撒的升阶经。低声部把原来的圣咏逐音拉长，上方的旋律在长音间自由转折。",
+          "This two-part organum draws on the gradual for Christmas Mass. The lower singer stretches out the chant note by note, leaving the upper voice room to turn and wander."
+        ],
+        [
+          "把注意力一直放在下方的歌者身上。等他终于换到第二个音时，试着回想高声部已经分成了几个长短不一的乐句。",
+          "Stay with the lower singer. By the time the second note finally arrives, how many phrases of different lengths have you heard in the upper part?"
+        ]
+      ],
+      "ref": [
+        "麻省理工学院聆听课",
+        "MIT listening seminar",
+        "https://ocw.mit.edu/courses/21m-011-introduction-to-western-music-fall-2024/pages/week-2-recitation-2a-listening-reading-goetjen/"
+      ]
+    },
+    {
+      "id": "achantar",
+      "era": 0,
+      "date": 1180,
+      "year": [
+        "12 世纪晚期",
+        "Late 12th century"
+      ],
+      "cn": "迪亚伯爵夫人",
+      "surname": "Comtessa de Dia",
+      "composer": [
+        "迪亚伯爵夫人",
+        "Comtessa de Dia"
+      ],
+      "title": [
+        "我不得不唱这首歌",
+        "A chantar m’er de so qu’eu no volria"
+      ],
+      "code": "",
+      "spine": [
+        "不得不唱",
+        "A chantar"
+      ],
+      "paras": [
+        [
+          "这首情歌把七行诗分成三组。头两行的旋律在第三、四行原样返回，最后三行才展开更长的一段音乐。",
+          "Each seven-line stanza falls into three groups. The tune of the first two lines returns for lines three and four. The last three lines have a longer melody of their own."
+        ],
+        [
+          "先按两行一组的习惯听下去。到了第五行，原本期待的开头没有再来。歌者怎样把这段多出来的一行唱到句尾？",
+          "Listen in two-line units at first. At line five the expected opening fails to return. How does the singer make room for the extra line before the cadence?"
+        ]
+      ],
+      "ref": [
+        "麻省理工学院诗歌与音乐课",
+        "MIT poetry and music seminar",
+        "https://ocw.mit.edu/courses/21m-011-introduction-to-western-music-fall-2024/pages/week-1-recitation-1b-listening-reading-goetjen/"
+      ]
+    },
+    {
+      "id": "sederunt",
+      "era": 0,
+      "date": 1200,
+      "year": [
+        "约 1200 年",
+        "c. 1200"
+      ],
+      "cn": "佩罗坦",
+      "surname": "Pérotin",
+      "composer": [
+        "佩罗坦（传）",
+        "Attributed to Pérotin"
+      ],
+      "title": [
+        "王侯们坐下议论",
+        "Sederunt principes"
+      ],
+      "code": "",
+      "spine": [
+        "王侯们坐下",
+        "Sederunt"
+      ],
+      "paras": [
+        [
+          "起首的一个音节足以容纳一大段四声部音乐。最低声部守着圣咏的长音，上方三个声部各自重复有规律的长短组合。",
+          "A single opening syllable contains an extended passage in four parts. The lowest voice sustains a chant note as the three above it repeat patterns of long and short notes."
+        ],
+        [
+          "先跟着最高声部打拍子，再听另外两条旋律。找一找它们一起停顿的地方，低声部此时还在唱原先那个音吗？",
+          "Tap along with the highest voice, then listen to the other two moving parts. When they all pause together, is the lowest voice still holding its original pitch?"
+        ]
+      ],
+      "ref": [
+        "《王侯们坐下议论》总谱",
+        "Sederunt score",
+        "https://s9.imslp.org/files/imglnks/usimg/0/00/IMSLP55555-PMLP113838-Perotinus_Sederunt_principes_PML.pdf#page=2"
+      ]
+    },
+    {
+      "id": "palastina",
+      "era": 0,
+      "date": 1228,
+      "year": [
+        "约 1228 年",
+        "c. 1228"
+      ],
+      "cn": "瓦尔特",
+      "surname": "Walther",
+      "composer": [
+        "瓦尔特·冯·德·福格尔魏德",
+        "Walther von der Vogelweide"
+      ],
+      "title": [
+        "巴勒斯坦之歌",
+        "Palästinalied"
+      ],
+      "code": "",
+      "spine": [
+        "巴勒斯坦之歌",
+        "Palästinalied"
+      ],
+      "paras": [
+        [
+          "这首德语歌曲采用巴尔曲式。诗节开头由两个旋律相同的段落组成，接着换一段新曲调，把尚未唱完的诗句收拢起来。",
+          "This German song is in bar form. Each stanza begins with two passages sung to the same tune. A new melody gathers the remaining lines into a closing section."
+        ],
+        [
+          "把开头的两个乐句哼熟，等第二段唱完时继续哼下去。你在哪一个音上发现，自己的声音已经和歌者分开了？",
+          "Learn the opening pair of phrases. After their return, keep humming them against the next section. On which note does your voice part company with the singer?"
+        ]
+      ],
+      "ref": [
+        "德语歌词与曲谱",
+        "German text and score",
+        "https://stcpress.org/bel-accueil/palastinalied/palastinalied.pdf#page=1"
+      ]
+    },
+    {
+      "id": "sumer",
+      "era": 0,
+      "date": 1250,
+      "year": [
+        "13 世纪中叶",
+        "Mid-13th century"
+      ],
+      "cn": "佚名",
+      "surname": "Anonymous",
+      "composer": [
+        "英格兰佚名作曲家",
+        "Anonymous English composer"
+      ],
+      "title": [
+        "夏日来临",
+        "Sumer is icumen in"
+      ],
+      "code": "",
+      "spine": [
+        "夏日来临",
+        "Summer Round"
+      ],
+      "paras": [
+        [
+          "上方四个人依次唱起同一首轮唱曲，下方两人反复唱着固定的短句。六条声部同时响起时，布谷鸟的叫声此起彼伏。",
+          "Four singers enter in turn with the same round. Below them, two voices repeat short fixed phrases. With all six parts sounding, cuckoo calls seem to come from every direction."
+        ],
+        [
+          "从低处找出反复出现的两个音节，先跟唱几遍。再把注意力移向上方，哪位歌者这时刚好唱到自己的第一句？",
+          "Pick out the two recurring syllables low in the texture and sing along for a few repetitions. Shift your ear upwards. Which singer is just beginning the tune?"
+        ]
+      ],
+      "ref": [
+        "多伦多大学分声部试听",
+        "University of Toronto listening examples",
+        "https://spatial-humanities.library.utoronto.ca/exhibits/show/sumerisicumenin/sumersong"
+      ]
+    },
+    {
+      "id": "strela",
+      "era": 0,
+      "date": 1275,
+      "year": [
+        "13 世纪后半叶",
+        "Late 13th century"
+      ],
+      "cn": "阿方索十世",
+      "surname": "Alfonso X",
+      "composer": [
+        "阿方索十世宫廷编集",
+        "Court of Alfonso X"
+      ],
+      "title": [
+        "圣母玛利亚，白昼之星",
+        "Santa Maria, strela do dia"
+      ],
+      "code": "CSM 100",
+      "spine": [
+        "白昼之星",
+        "Strela do dia"
+      ],
+      "paras": [
+        [
+          "《圣母颂歌集》第一百首开门见山地唱出叠句，称玛利亚为白昼之星。每节诗歌唱到末尾，曲调又把人引回这句祈求。",
+          "The hundredth Cantiga begins with its refrain, addressing Mary as the star of day. Each verse leads the ear back to the same appeal."
+        ],
+        [
+          "先跟唱叠句的后半段，再听第一节歌词的末尾。还没等开头那几个字回来，旋律在什么时候就已经变得耳熟了？",
+          "Sing the second half of the refrain. Listen again to the end of the first verse. How soon does the music become familiar, even before the opening words return?"
+        ]
+      ],
+      "ref": [
+        "牛津大学圣母颂歌数据库",
+        "Oxford Cantigas database",
+        "https://csm.mml.ox.ac.uk/index.php?p=poemdata_view&rec=100"
+      ]
+    },
+    {
+      "id": "robins",
+      "era": 0,
+      "date": 1284,
+      "year": [
+        "约 1284 年",
+        "c. 1284"
+      ],
+      "cn": "亚当",
+      "surname": "Adam de la Halle",
+      "composer": [
+        "亚当·德·拉阿勒",
+        "Adam de la Halle"
+      ],
+      "title": [
+        "《罗班与玛丽翁》选曲〈罗班爱我〉",
+        "Robins m’aime, from Le Jeu de Robin et Marion"
+      ],
+      "code": "",
+      "spine": [
+        "罗班爱我",
+        "Robins m’aime"
+      ],
+      "paras": [
+        [
+          "田园剧刚开场，牧羊女玛丽翁就唱起爱人的名字。短短的叠句里，罗班这个名字几次出现在相邻诗行的开头。",
+          "The shepherdess Marion sings her beloved’s name as the pastoral play begins. His name opens several successive lines of the short refrain."
+        ],
+        [
+          "每听到一次罗班，就在纸上标出当时旋律的高低。这个名字反复出现时，语气有哪一次像在答复上一个乐句？",
+          "Each time Marion sings Robin’s name, mark the pitch on paper. Which of these repeated calls sounds most like an answer to the preceding phrase?"
+        ]
+      ],
+      "ref": [
+        "南加州大学作品导读",
+        "USC listening guide",
+        "https://scalar.usc.edu/works/musical-styles-by-era/adam-de-la-halle-c-1245-1288.30"
+      ]
+    },
+    {
+      "id": "machkyrie",
+      "era": 0,
+      "date": 1360,
+      "year": [
+        "约 1360 年",
+        "c. 1360"
+      ],
+      "cn": "马肖",
+      "surname": "Machaut",
+      "composer": [
+        "纪尧姆·德·马肖",
+        "Guillaume de Machaut"
+      ],
+      "title": [
+        "《圣母弥撒》垂怜经",
+        "Kyrie, Messe de Nostre Dame"
+      ],
+      "code": "",
+      "spine": [
+        "弥撒垂怜经",
+        "Kyrie"
+      ],
+      "paras": [
+        [
+          "马肖把原有的圣咏安放在固定歌调声部。开头一段的音高不断更换，仔细听，长音与休止的先后次序却会重复。",
+          "Machaut sets an existing chant in the tenor. The pitches keep changing in the opening section, but the pattern of long notes and rests returns."
+        ],
+        [
+          "沿着总谱里标作 Tenor 的一行读下去，手指只敲起音。等第一组节奏回来时，上方的两个声部还在一起换气吗？",
+          "Read the line marked Tenor, tapping only the attacks. When the first rhythmic group returns, do the two upper voices still breathe together?"
+        ]
+      ],
+      "ref": [
+        "《垂怜经》聆听练习",
+        "Kyrie listening exercise",
+        "https://elisendafabregas.com/wp-content/uploads/2015/09/ACM-TEXTBOOK-excerpt.pdf#page=8"
+      ]
+    },
+    {
+      "id": "primavera",
+      "era": 0,
+      "date": 1375,
+      "year": [
+        "14 世纪后半叶",
+        "Late 14th century"
+      ],
+      "cn": "兰迪尼",
+      "surname": "Landini",
+      "composer": [
+        "弗朗切斯科·兰迪尼",
+        "Francesco Landini"
+      ],
+      "title": [
+        "春天来了",
+        "Ecco la primavera"
+      ],
+      "code": "",
+      "spine": [
+        "春天来了",
+        "Primavera"
+      ],
+      "paras": [
+        [
+          "兰迪尼这首双声部巴拉塔唱的是万物回春。两人常在相同的时刻咬字，旋律却各有起伏，时而靠近，时而分开。",
+          "Landini’s two-part ballata celebrates the return of spring. The singers often pronounce syllables together, yet their melodies draw close and move apart again."
+        ],
+        [
+          "跟着其中一人把开头的叠句唱完。再听一次，专挑两人不在同一时刻换音的地方，哪条旋律先走向下一句？",
+          "Follow one singer through the refrain. Listen again for places where they change notes at different times. Which line moves into the next phrase first?"
+        ]
+      ],
+      "ref": [
+        "《春天来了》双声部乐谱",
+        "Ecco la primavera score",
+        "https://s9.imslp.org/files/imglnks/usimg/c/c6/IMSLP130939-WIMA.6e24-Landini_Primavera.pdf#page=1"
+      ]
+    },
+    {
+      "id": "quampulchra",
+      "era": 1,
+      "date": 1430,
+      "year": [
+        "15 世纪上半叶",
+        "Early 15th century"
+      ],
+      "cn": "邓斯泰布尔",
+      "surname": "Dunstaple",
+      "composer": [
+        "约翰·邓斯泰布尔",
+        "John Dunstaple"
+      ],
+      "title": [
+        "你何其美丽",
+        "Quam pulchra es"
+      ],
+      "code": "",
+      "spine": [
+        "你何其美丽",
+        "Quam pulchra"
+      ],
+      "paras": [
+        [
+          "《雅歌》里的情诗在这里由三个声部唱出。相邻的声部频繁地唱出三度与六度，几个人的元音常常融成一片。",
+          "Three voices sing verses from the Song of Songs. Thirds and sixths are frequent between parts, and the singers’ vowels often blend into a single sound."
+        ],
+        [
+          "选一个三人同时换字的地方，跟着中间的声部往下听。上下两条旋律逐渐靠近时，它是留在原地，还是也跟着移动？",
+          "Find a syllable that all three singers begin together. Follow the middle voice. When the outer parts approach each other, does it hold its note or move with them?"
+        ]
+      ],
+      "ref": [
+        "文艺复兴音乐聆听指南",
+        "A-R Music Anthology guide",
+        "https://www.armusicanthology.com/media/PDFs/04-Guides-Renaissance1.pdf#page=6"
+      ]
+    },
+    {
+      "id": "deplus",
+      "era": 1,
+      "date": 1435,
+      "year": [
+        "15 世纪上半叶",
+        "Early 15th century"
+      ],
+      "cn": "班舒瓦",
+      "surname": "Binchois",
+      "composer": [
+        "吉尔·班舒瓦",
+        "Gilles Binchois"
+      ],
+      "title": [
+        "愈来愈深",
+        "De plus en plus"
+      ],
+      "code": "",
+      "spine": [
+        "愈来愈深",
+        "De plus en plus"
+      ],
+      "paras": [
+        [
+          "班舒瓦为这首三声部法语情歌选用回旋歌形式。诗句有时只回到叠句的前半段，直到全曲结束才把叠句唱完整。",
+          "Binchois chose the rondeau for this three-part French love song. Partway through, only the opening of the refrain returns. The full refrain closes the song."
+        ],
+        [
+          "认准开头四个音节，每听到一次就记一笔。旋律先于歌词回来的地方，唱到什么字时你已经认出了它？",
+          "Mark each recurrence of the first four syllables. When the melody returns with different words, which syllable are you hearing by the time you recognise it?"
+        ]
+      ],
+      "ref": [
+        "圣塞西莉亚出版社歌谱与译文",
+        "St Cecilia Press score and translation",
+        "https://stcpress.org/pieces/de_plus_en_plus"
+      ]
+    },
+    {
+      "id": "rosarum",
+      "era": 1,
+      "date": 1436,
+      "year": [
+        "1436 年",
+        "1436"
+      ],
+      "cn": "杜费",
+      "surname": "Du Fay",
+      "composer": [
+        "纪尧姆·杜费",
+        "Guillaume Du Fay"
+      ],
+      "title": [
+        "近日玫瑰花开",
+        "Nuper rosarum flores"
+      ],
+      "code": "",
+      "spine": [
+        "近日玫瑰花开",
+        "Nuper rosarum"
+      ],
+      "paras": [
+        [
+          "杜费为佛罗伦萨大教堂献堂礼创作了这首经文歌。四段音乐的长短按六比四比二比三安排，第三段收束得格外快。",
+          "Du Fay wrote this motet for the dedication of Florence Cathedral. Its four sections have lengths in the ratio six to four to two to three. The third passes particularly quickly."
+        ],
+        [
+          "开头先听见两条高声部，过了一会儿下方才响起绵长的低音。每次从两人唱到四人唱，等候的时间一样长吗？",
+          "Two upper voices begin. After a while, long notes sound beneath them. Does it take the same length of time for two parts to become four in each section?"
+        ]
+      ],
+      "ref": [
+        "伦敦大学学院室内乐社刊",
+        "UCL Chamber Music Club notes",
+        "https://www.ucl.ac.uk/chamber-music/sites/chamber_music/files/ucl_cmc_newsletter_no5.pdf#page=29"
+      ]
+    },
+    {
+      "id": "prolationum",
+      "era": 1,
+      "date": 1470,
+      "year": [
+        "15 世纪后半叶",
+        "Late 15th century"
+      ],
+      "cn": "奥克冈",
+      "surname": "Ockeghem",
+      "composer": [
+        "约翰内斯·奥克冈",
+        "Johannes Ockeghem"
+      ],
+      "title": [
+        "《时值比例弥撒》垂怜经",
+        "Kyrie, Missa prolationum"
+      ],
+      "code": "",
+      "spine": [
+        "时值比例弥撒",
+        "Prolationum"
+      ],
+      "paras": [
+        [
+          "四个声部分成两对，各自组成一组卡农。每对歌者读着相同的音符，遵循的时值规则却有差异，旋律因而渐渐错开。",
+          "The four parts form two pairs of canons. Each pair reads the same notes under different rules for their duration. The melodies gradually move out of alignment."
+        ],
+        [
+          "把两条高声部放在一起看，圈出最初几处同时换音的地方。第一次有一人停留、另一人继续往前唱，发生在哪个字上？",
+          "Compare the two upper parts. Circle their first simultaneous changes of pitch. On which syllable does one singer first linger while the other moves on?"
+        ]
+      ],
+      "ref": [
+        "北得州大学复调分析",
+        "University of North Texas analysis",
+        "https://music.unt.edu/mhte/sites/default/files/qual_sample_0.pdf#page=2"
+      ]
+    },
+    {
+      "id": "grillo",
+      "era": 1,
+      "date": 1505,
+      "year": [
+        "1505 年刊行",
+        "Published 1505"
+      ],
+      "cn": "若斯坎",
+      "surname": "Josquin",
+      "composer": [
+        "若斯坎（传）",
+        "Attributed to Josquin des Prez"
+      ],
+      "title": [
+        "蟋蟀是个好歌手",
+        "El grillo"
+      ],
+      "code": "",
+      "spine": [
+        "蟋蟀的歌声",
+        "El grillo"
+      ],
+      "paras": [
+        [
+          "这首四声部小曲夸蟋蟀善于歌唱，一口气就能拖出长音。唱到这里，原本连珠般吐字的歌者果然把元音拉长了。",
+          "This four-part song praises a cricket for singing a long note in one breath. At that very moment the singers stretch a vowel after a flurry of syllables."
+        ],
+        [
+          "等歌词劝蟋蟀喝一口再唱，注意高低声部的轮流应答。试着分两组拍出那些短音，哪几下需要大家同时出手？",
+          "When the cricket is urged to drink and sing, listen for the exchange between high and low voices. Clap the short notes in two groups. Where do both groups clap together?"
+        ]
+      ],
+      "ref": [
+        "《蟋蟀》四声部总谱",
+        "El grillo score",
+        "https://dl.musopen.org/sheetmusic/dc58dc1b-9327-4035-baea-cef783886853.pdf?filename=Complete+Score.pdf#page=1"
+      ]
+    },
+    {
+      "id": "oiseaux",
+      "era": 1,
+      "date": 1528,
+      "year": [
+        "1528 年刊行",
+        "Published 1528"
+      ],
+      "cn": "雅内坎",
+      "surname": "Janequin",
+      "composer": [
+        "克莱芒·雅内坎",
+        "Clément Janequin"
+      ],
+      "title": [
+        "鸟之歌",
+        "Le Chant des oiseaux"
+      ],
+      "code": "",
+      "spine": [
+        "林间鸟之歌",
+        "Le chant"
+      ],
+      "paras": [
+        [
+          "唤人起床的叠句过后，四个声部开始模仿鸟鸣。一个个有词义的法语单词，逐渐让位给快速重复的拟声音节。",
+          "After a refrain calling on sleepers to wake, four voices imitate birds. French words gradually give way to quick repetitions of syllables chosen for their sound."
+        ],
+        [
+          "从布谷鸟最容易辨认的两个音节入手，听它们怎样穿过其余鸟声。等开头的叠句回来时，几位歌者怎样重新合到一起？",
+          "Start with the cuckoo’s two distinctive syllables. Follow them through the other calls. As the opening refrain returns, how do the singers come together again?"
+        ]
+      ],
+      "ref": [
+        "国际合唱曲谱目录",
+        "Musica International catalogue",
+        "https://www.musicanet.org/bdd/fr/partition/151132-le-chant-des-oiseaux-clement-janequin"
+      ]
+    },
+    {
+      "id": "cigno",
+      "era": 1,
+      "date": 1539,
+      "year": [
+        "1539 年刊行",
+        "Published 1539"
+      ],
+      "cn": "阿卡代尔特",
+      "surname": "Arcadelt",
+      "composer": [
+        "雅克·阿卡代尔特",
+        "Jacques Arcadelt"
+      ],
+      "title": [
+        "洁白温柔的天鹅",
+        "Il bianco e dolce cigno"
+      ],
+      "code": "",
+      "spine": [
+        "洁白的天鹅",
+        "Il bianco cigno"
+      ],
+      "paras": [
+        [
+          "这首四声部牧歌起初让歌者一同吐字，诗句清晰可辨。到末行反复唱出千百次死亡时，几条旋律才接连追逐起来。",
+          "The four singers begin this madrigal with their words closely aligned. In the final line, the thought of a thousand deaths sets the voices chasing one another."
+        ],
+        [
+          "默读最后一行诗，算一算自己读完要多久。再听每位歌者先后进入，原来只够说一口气的话，在音乐里延伸了多长？",
+          "Time yourself reading the last line. Now listen to the singers entering one after another. How long does music stretch a thought you could say in a single breath?"
+        ]
+      ],
+      "ref": [
+        "麻省理工学院牧歌导读",
+        "MIT madrigal guide",
+        "https://ocw.mit.edu/courses/21m-011-introduction-to-western-music-fall-2024/pages/week-4-recitation-4b-listening-readinggoetjen/"
+      ]
+    },
+    {
+      "id": "spem",
+      "era": 1,
+      "date": 1570,
+      "year": [
+        "约 1570 年",
+        "c. 1570"
+      ],
+      "cn": "塔利斯",
+      "surname": "Tallis",
+      "composer": [
+        "托马斯·塔利斯",
+        "Thomas Tallis"
+      ],
+      "title": [
+        "我惟寄望于你",
+        "Spem in alium"
+      ],
+      "code": "",
+      "spine": [
+        "我惟寄望于你",
+        "Spem in alium"
+      ],
+      "paras": [
+        [
+          "四十条独立的旋律分给八组合唱队，每组五个声部。开头像有人从远处开口，声音沿着一组合唱队传到下一组。",
+          "Forty independent parts are divided among eight five-part choirs. A distant voice seems to begin the piece. The sound passes from one choir to the next."
+        ],
+        [
+          "用耳机找一版分组清楚的录音，随手画下声音传来的方向。第一次所有声部一起唱响之后，下一次从哪一边开始？",
+          "Choose a recording that separates the choirs clearly. On headphones, sketch where the sound comes from. After all the voices first sing together, which side takes the lead?"
+        ]
+      ],
+      "ref": [
+        "唱片聆听笔记",
+        "Hyperion listening notes",
+        "https://www.hyperion-records.co.uk/service-getFullReview.asp?id=12657_W14990_GBAJY1615602"
+      ]
+    },
+    {
+      "id": "mysterium",
+      "era": 1,
+      "date": 1572,
+      "year": [
+        "1572 年刊行",
+        "Published 1572"
+      ],
+      "cn": "维多利亚",
+      "surname": "Victoria",
+      "composer": [
+        "托马斯·路易斯·德·维多利亚",
+        "Tomás Luis de Victoria"
+      ],
+      "title": [
+        "伟大的奥迹",
+        "O magnum mysterium"
+      ],
+      "code": "",
+      "spine": [
+        "伟大的奥迹",
+        "O magnum"
+      ],
+      "paras": [
+        [
+          "这首四声部经文歌开头的几声感叹彼此错开。一个人还在延长元音，另一人已开始唱同样的词，和声就在交接中改变。",
+          "The opening exclamations of this four-part motet overlap. One singer sustains a vowel while another begins the same words. Their handover changes the harmony."
+        ],
+        [
+          "唱到末尾的阿肋路亚，试着改用三拍一组来数。跟着最高声部的起伏，听这段轻快的三拍律动在什么地方又放宽了。",
+          "At the final Alleluia, try counting in threes. Follow the rise and fall of the highest part. Where does the quick triple pulse broaden again?"
+        ]
+      ],
+      "ref": [
+        "马拉加大学校订谱",
+        "University of Málaga edition",
+        "https://victoria.uma.es/pdf/O_Magnum_Mysterium.pdf#page=1"
+      ]
+    },
+    {
+      "id": "matona",
+      "era": 1,
+      "date": 1581,
+      "year": [
+        "1581 年刊行",
+        "Published 1581"
+      ],
+      "cn": "拉索",
+      "surname": "Lassus",
+      "composer": [
+        "奥兰多·迪·拉索",
+        "Orlando di Lasso"
+      ],
+      "title": [
+        "亲爱的姑娘",
+        "Matona mia cara"
+      ],
+      "code": "",
+      "spine": [
+        "亲爱的姑娘",
+        "Matona mia cara"
+      ],
+      "paras": [
+        [
+          "一位说着蹩脚意大利语的德国士兵在窗下献歌。拉索让四个声部一本正经地同时咬字，故意夸大的口音格外清楚。",
+          "A German soldier offers a serenade in shaky Italian. Lassus has four voices pronounce the words together in earnest, making the exaggerated accent especially clear."
+        ],
+        [
+          "留意每段末尾模仿拨弦声的叠句。把短促的音节和长音分别轻拍出来，听它怎样突然打断士兵刚才还很认真的表白。",
+          "Listen for a refrain like plucked strings at the end of each verse. Tap out its short and long syllables. How does it interrupt the soldier’s earnest declaration?"
+        ]
+      ],
+      "ref": [
+        "《亲爱的姑娘》合唱谱",
+        "Matona score",
+        "https://s9.imslp.org/files/imglnks/usimg/9/90/IMSLP498741-PMLP128994-Lass-Matona-up_%28etc%29.pdf#page=1"
+      ]
+    },
+    {
+      "id": "maying",
+      "era": 1,
+      "date": 1595,
+      "year": [
+        "1595 年刊行",
+        "Published 1595"
+      ],
+      "cn": "莫利",
+      "surname": "Morley",
+      "composer": [
+        "托马斯·莫利",
+        "Thomas Morley"
+      ],
+      "title": [
+        "如今正是五月",
+        "Now Is the Month of Maying"
+      ],
+      "code": "",
+      "spine": [
+        "如今正是五月",
+        "Maying"
+      ],
+      "paras": [
+        [
+          "莫利把迎接五月的诗句写成一首五声部歌舞曲。歌词唱完一组，歌者转而唱起没有词义的音节，脚下的舞步仍在继续。",
+          "Morley sets a May celebration as a five-part ballett. Each group of lines gives way to wordless syllables while the dance carries on underneath."
+        ],
+        [
+          "跟着第一段的歌词轻轻踏步，到了反复的 fa la 也别停。哪一个声部率先把原先整齐的节奏拆成了更短的音？",
+          "Walk quietly in time with the first verse. Keep stepping through the repeated fa las. Which voice first breaks the even rhythm into shorter notes?"
+        ]
+      ],
+      "ref": [
+        "滑铁卢大学合唱谱",
+        "University of Waterloo score",
+        "https://sca.uwaterloo.ca/sca/Hendricks/Morley/maying.pdf#page=1"
+      ]
+    },
+    {
+      "id": "pianeforte",
+      "era": 1,
+      "date": 1597,
+      "year": [
+        "1597 年刊行",
+        "Published 1597"
+      ],
+      "cn": "加布里埃利",
+      "surname": "Gabrieli",
+      "composer": [
+        "乔瓦尼·加布里埃利",
+        "Giovanni Gabrieli"
+      ],
+      "title": [
+        "弱与强奏鸣曲",
+        "Sonata pian e forte"
+      ],
+      "code": "C. 176",
+      "spine": [
+        "弱与强奏鸣曲",
+        "Pian e forte"
+      ],
+      "paras": [
+        [
+          "八件乐器分成两组，先各自轻声陈述，再一起奏响。加布里埃利在分谱上写明强弱，让音量变化同演奏人数相呼应。",
+          "Eight instruments form two groups. Each plays softly before they join forces. Gabrieli’s dynamic markings match changes in volume to the number of players."
+        ],
+        [
+          "第一组停下来时，记住最高音的音色，等第二组接话。两组合奏以后，刚才辨认出来的那件乐器还能单独听见吗？",
+          "As the first group pauses, remember the colour of its highest note. Hear the second group answer. Can you still pick out that instrument once both groups play together?"
+        ]
+      ],
+      "ref": [
+        "北佐治亚大学聆听指南",
+        "University of North Georgia listening guide",
+        "https://www.ung.edu/university-press/_uploads/files/Understanding_Music-Past_and_Present.pdf#page=92"
+      ]
+    },
+    {
+      "id": "vivaldi-spring",
+      "era": 2,
+      "date": 1725,
+      "year": [
+        "1725 年出版",
+        "published 1725"
+      ],
+      "cn": "维瓦尔第",
+      "surname": "Vivaldi",
+      "composer": [
+        "维瓦尔第",
+        "Antonio Vivaldi"
+      ],
+      "title": [
+        "E 大调小提琴协奏曲《春》",
+        "Spring, Violin Concerto in E major"
+      ],
+      "code": "RV 269",
+      "spine": [
+        "四季之春",
+        "Spring"
+      ],
+      "paras": [
+        [
+          "第一乐章里，乐队合奏的叠句反复响起。三把小提琴在两次合奏之间轮流颤音、应答，像几只鸟从不同方向啼叫。",
+          "The orchestral refrain keeps returning in the first movement. Between two statements, three violins trade trills and answering calls like birds singing from different trees."
+        ],
+        [
+          "慢乐章有三层声音。独奏小提琴唱起长句，乐队小提琴轻轻摩挲树叶，中提琴反复奏出的短音却是牧犬的叫声。",
+          "Hear three layers in the slow movement. A long solo violin line floats above rustling leaves in the orchestral violins. Repeated short notes in the violas are the shepherd’s barking dog."
+        ]
+      ],
+      "ref": [
+        "洛杉矶爱乐乐团解说",
+        "Los Angeles Philharmonic",
+        "https://www.laphil.com/works/spring-and-summer-from-the-four-seasons-op-8-nos-1-and-2"
+      ]
+    },
+    {
+      "id": "monteverdi-orfeo",
+      "era": 2,
+      "date": 1607,
+      "year": [
+        "1607 年首演",
+        "premiered 1607"
+      ],
+      "cn": "蒙特威尔第",
+      "surname": "Monteverdi",
+      "composer": [
+        "蒙特威尔第",
+        "Claudio Monteverdi"
+      ],
+      "title": [
+        "歌剧《奥菲欧》",
+        "L’Orfeo"
+      ],
+      "code": "SV 318",
+      "spine": [
+        "歌剧奥菲欧",
+        "L’Orfeo"
+      ],
+      "paras": [
+        [
+          "开幕前，小号的托卡塔按乐谱要求奏三遍。随后弦乐奏出一段回归曲，扮演“音乐”的歌者走到台前，唱起序幕。",
+          "Before the curtain rises, the score calls for the trumpet toccata to sound three times. A string ritornello follows, and Music herself steps forward to sing the prologue."
+        ],
+        [
+          "听第三幕奥菲欧向摆渡人求情的咏叹调。每唱完一句，器乐就接过话头。试着辨认小提琴和竖琴各自如何回答。",
+          "In Act III Orfeo pleads with the ferryman. Instruments reply in the gaps between his phrases. Listen for the different ways the violins and the harp answer his voice."
+        ]
+      ],
+      "ref": [
+        "作品资料",
+        "Work overview",
+        "https://en.wikipedia.org/wiki/L%27Orfeo"
+      ]
+    },
+    {
+      "id": "purcell-dido",
+      "era": 2,
+      "date": 1689,
+      "year": [
+        "约 1689 年",
+        "c. 1689"
+      ],
+      "cn": "普赛尔",
+      "surname": "Purcell",
+      "composer": [
+        "普赛尔",
+        "Henry Purcell"
+      ],
+      "title": [
+        "歌剧《狄多与埃涅阿斯》",
+        "Dido and Aeneas"
+      ],
+      "code": "Z 626",
+      "spine": [
+        "狄多的哀歌",
+        "Dido’s Lament"
+      ],
+      "paras": [
+        [
+          "狄多临终的哀歌从一条下行低音开始。低音沿半音缓缓滑落，每五小节重新起步，独唱的乐句却时常跨过这条界线。",
+          "Dido’s last aria grows from a chromatic descent in the bass. The bass starts again every five bars, but the voice often sings right across that boundary."
+        ],
+        [
+          "先把低音的起点一一标在谱上，再听狄多反复请求对方记得自己。她唱到高处时，低音已经走到这一轮的哪里？",
+          "Mark each return of the ground bass in the score. Then listen to Dido’s repeated plea to be remembered. Where in its cycle is the bass as her voice rises?"
+        ]
+      ],
+      "ref": [
+        "麻省理工学院公开课",
+        "MIT OpenCourseWare",
+        "https://ocw.mit.edu/courses/21m-011-introduction-to-western-music-fall-2024/pages/week-5-dido-and-aeneas-synopsis-and-notes/"
+      ]
+    },
+    {
+      "id": "corelli-christmas",
+      "era": 2,
+      "date": 1714,
+      "year": [
+        "1714 年出版",
+        "published 1714"
+      ],
+      "cn": "科雷利",
+      "surname": "Corelli",
+      "composer": [
+        "科雷利",
+        "Arcangelo Corelli"
+      ],
+      "title": [
+        "g 小调《圣诞大协奏曲》",
+        "Christmas Concerto in G minor"
+      ],
+      "code": "Op. 6 No. 8",
+      "spine": [
+        "圣诞大协奏曲",
+        "Christmas"
+      ],
+      "paras": [
+        [
+          "两把小提琴和一把大提琴组成独奏小组，与人数更多的弦乐队交替。快板中，同一个音型一会儿近在耳边，一会儿铺满全场。",
+          "Two violins and a cello form a small concertino set against the larger string ensemble. In the Allegro the same figure sounds intimate one moment and fills the room the next."
+        ],
+        [
+          "末尾可加奏一段 G 大调田园曲。听低声部长久停留的音，再把上方摇曳的旋律分成每组三个小拍，像在模仿风笛。",
+          "An optional Pastorale in G major closes the work. Listen for the sustained bass and group the swaying tune above it in threes. The sound recalls a shepherd’s bagpipes."
+        ]
+      ],
+      "ref": [
+        "洛杉矶爱乐乐团解说",
+        "Los Angeles Philharmonic",
+        "https://www.laphil.com/works/concerto-grosso-in-g-minor-op-6-no-8-christmas-concerto"
+      ]
+    },
+    {
+      "id": "couperin-barricades",
+      "era": 2,
+      "date": 1717,
+      "year": [
+        "1717 年出版",
+        "published 1717"
+      ],
+      "cn": "库普兰",
+      "surname": "Couperin",
+      "composer": [
+        "库普兰",
+        "François Couperin"
+      ],
+      "title": [
+        "羽管键琴曲《神秘的路障》",
+        "Les Barricades mystérieuses"
+      ],
+      "code": "",
+      "spine": [
+        "神秘的路障",
+        "The Barricades"
+      ],
+      "paras": [
+        [
+          "库普兰把一个和弦的各音分给不同声部，先后错开弹响。前一个音还未松开，后一个音已经进入，织体听起来连绵不断。",
+          "Couperin spreads the notes of a chord across several voices and staggers their attacks. One note is still held as the next arrives, making a continuous fabric of sound."
+        ],
+        [
+          "试着每逢叠句回来就跟唱低音。第二遍只看高声部的连线，分辨旋律在哪些地方跨过强拍，推迟了和声的解决。",
+          "Hum the bass whenever the refrain returns. On a second hearing, follow the ties in the upper parts. Where does a note held across a strong beat delay the resolution?"
+        ]
+      ],
+      "ref": [
+        "作品资料",
+        "Work overview",
+        "https://en.wikipedia.org/wiki/Les_Barricades_Myst%C3%A9rieuses"
+      ]
+    },
+    {
+      "id": "handel-water",
+      "era": 2,
+      "date": 1717,
+      "year": [
+        "1717 年演出",
+        "performed 1717"
+      ],
+      "cn": "亨德尔",
+      "surname": "Handel",
+      "composer": [
+        "亨德尔",
+        "George Frideric Handel"
+      ],
+      "title": [
+        "管弦乐组曲《水上音乐》",
+        "Water Music"
+      ],
+      "code": "HWV 348–350",
+      "spine": [
+        "水上音乐",
+        "Water Music"
+      ],
+      "paras": [
+        [
+          "亨德尔的乐队曾随王室船队在泰晤士河上演奏。今天常把这些舞曲分为三组，圆号、小号和长笛分别带出不同的音色。",
+          "Handel’s musicians played on the Thames alongside the royal barge. Today these dances are often grouped into three suites, each coloured by horns, trumpets or flutes."
+        ],
+        [
+          "选听 D 大调组曲中的《号管舞曲》。先随低音数出三拍，再听小号和圆号怎样把相近的乐句从一组传到另一组。",
+          "Try the Alla Hornpipe in the D major suite. Count three beats with the bass, then listen to the trumpets and horns pass related phrases from one group to the other."
+        ]
+      ],
+      "ref": [
+        "洛杉矶爱乐乐团解说",
+        "Los Angeles Philharmonic",
+        "https://www.laphil.com/works/water-music-suite-no-3-in-g"
+      ]
+    },
+    {
+      "id": "bach-bwv1048",
+      "era": 2,
+      "date": 1721,
+      "year": [
+        "1721 年题献",
+        "dedicated 1721"
+      ],
+      "cn": "巴赫",
+      "surname": "Bach",
+      "composer": [
+        "巴赫",
+        "Johann Sebastian Bach"
+      ],
+      "title": [
+        "第三勃兰登堡协奏曲",
+        "Brandenburg Concerto No. 3 in G major"
+      ],
+      "code": "BWV 1048",
+      "spine": [
+        "第三勃兰登堡",
+        "Brandenburg 3"
+      ],
+      "paras": [
+        [
+          "巴赫把小提琴、中提琴和大提琴各分成三个声部。第一乐章开头，九条弦乐线索常常合在一起，很快又分成小组相互追逐。",
+          "Bach writes three parts each for violins, violas and cellos. At the start of the first movement, the nine lines often move as one before breaking into smaller groups in pursuit of each other."
+        ],
+        [
+          "两段快板之间，巴赫只写下两个慢板和弦。找两版录音，听演奏者在这两个和弦之间留了多少时间，又添了哪些装饰。",
+          "Between the two fast movements Bach writes just two Adagio chords. Compare two recordings. How much time do the players leave between them, and what embellishments do they add?"
+        ]
+      ],
+      "ref": [
+        "林肯中心室内乐协会解说",
+        "Chamber Music Society of Lincoln Center",
+        "https://www.chambermusicsociety.org/about-the-music/compositions/bach-brandenburg-concerto-3"
+      ]
+    },
+    {
+      "id": "bach-bwv1050",
+      "era": 2,
+      "date": 1721,
+      "year": [
+        "1721 年题献",
+        "dedicated 1721"
+      ],
+      "cn": "巴赫",
+      "surname": "Bach",
+      "composer": [
+        "巴赫",
+        "Johann Sebastian Bach"
+      ],
+      "title": [
+        "第五勃兰登堡协奏曲",
+        "Brandenburg Concerto No. 5 in D major"
+      ],
+      "code": "BWV 1050",
+      "spine": [
+        "第五勃兰登堡",
+        "Brandenburg 5"
+      ],
+      "paras": [
+        [
+          "长笛、小提琴和羽管键琴组成独奏小组。羽管键琴左手常和低音一起走，右手却能离开伴奏，接过另外两件乐器的旋律。",
+          "Flute, violin and harpsichord make up the solo group. The keyboard player’s left hand often follows the bass while the right breaks away to take up a tune from the other soloists."
+        ],
+        [
+          "第一乐章将近结束时，乐队渐次让出空间，只剩羽管键琴独奏。跟着它越转越快的音型，找出全体弦乐重新进入的一拍。",
+          "Towards the close of the first movement, the other players fall away. Follow the increasingly rapid figures of the unaccompanied harpsichord and catch the beat on which the strings rejoin."
+        ]
+      ],
+      "ref": [
+        "作品资料",
+        "Work overview",
+        "https://en.wikipedia.org/wiki/Brandenburg_Concertos#Concerto_No._5_in_D_major,_BWV_1050"
+      ]
+    },
+    {
+      "id": "bach-matthew",
+      "era": 2,
+      "date": 1727,
+      "year": [
+        "约 1727 年",
+        "c. 1727"
+      ],
+      "cn": "巴赫",
+      "surname": "Bach",
+      "composer": [
+        "巴赫",
+        "Johann Sebastian Bach"
+      ],
+      "title": [
+        "《马太受难曲》开篇合唱",
+        "St Matthew Passion, Opening Chorus"
+      ],
+      "code": "BWV 244",
+      "spine": [
+        "马太受难曲",
+        "Matthew Passion"
+      ],
+      "paras": [
+        [
+          "管弦乐先铺开持续起伏的脚步声，两队合唱随后一问一答。短短的问句穿插在长线条之间，听来像两群人隔着人潮呼喊。",
+          "A swaying orchestral tread sets the opening in motion. Two choirs call to each other, short questions cutting across longer lines like voices reaching out over a crowd."
+        ],
+        [
+          "等高音声部唱起圣咏，再把注意力移回下方两队合唱。圣咏的一个长音里，下面的声部已经交换了几次问答？",
+          "Wait for the chorale to soar above the two choirs, then return your attention to the voices below. How many replies fit under one sustained note of the chorale?"
+        ]
+      ],
+      "ref": [
+        "荷兰巴赫协会解说",
+        "Netherlands Bach Society",
+        "https://www.bachvereniging.nl/en/bwv/bwv-244"
+      ]
+    },
+    {
+      "id": "rameau-indes",
+      "era": 2,
+      "date": 1736,
+      "year": [
+        "1736 年增补",
+        "added 1736"
+      ],
+      "cn": "拉莫",
+      "surname": "Rameau",
+      "composer": [
+        "拉莫",
+        "Jean-Philippe Rameau"
+      ],
+      "title": [
+        "《殷勤的印第安人》中的和平之舞",
+        "Les Indes galantes, Danse du grand calumet de la paix"
+      ],
+      "code": "RCT 44",
+      "spine": [
+        "和平之舞",
+        "Dance of Peace"
+      ],
+      "paras": [
+        [
+          "拉莫把早先写给羽管键琴的曲调搬上歌剧芭蕾的舞台。《和平之舞》采用回旋曲式，一段熟悉的叠句把两个插部隔开。",
+          "Rameau brought an earlier harpsichord piece to the stage of his opéra-ballet. The Dance of Peace is a rondeau in which a familiar refrain separates two contrasting episodes."
+        ],
+        [
+          "先记住开头几下有力的重音，再听两个插部怎样把乐句拉开。每次叠句回来，你最先听出来的是音高，还是节奏？",
+          "Memorise the strongly marked accents at the start, then hear how the two episodes stretch out their phrases. When the refrain returns, do you recognise its pitches or its rhythm first?"
+        ]
+      ],
+      "ref": [
+        "作品资料",
+        "Work overview",
+        "https://en.wikipedia.org/wiki/Les_Indes_galantes"
+      ]
+    },
+    {
+      "id": "bach-goldberg",
+      "era": 2,
+      "date": 1741,
+      "year": [
+        "1741 年出版",
+        "published 1741"
+      ],
+      "cn": "巴赫",
+      "surname": "Bach",
+      "composer": [
+        "巴赫",
+        "Johann Sebastian Bach"
+      ],
+      "title": [
+        "哥德堡变奏曲",
+        "Goldberg Variations"
+      ],
+      "code": "BWV 988",
+      "spine": [
+        "哥德堡变奏曲",
+        "Goldberg"
+      ],
+      "paras": [
+        [
+          "开篇的咏叹调装饰繁密，三十段变奏却主要沿用它的低音与和声框架。先弹左手低音，再去听第一变奏的跳跃节奏。",
+          "The opening aria is richly ornamented, yet the thirty variations draw mainly on its bass and harmonic plan. Play the bass alone, then listen to the springing rhythms of the first variation."
+        ],
+        [
+          "从第三变奏到第二十七变奏，每隔三段就出现一首卡农。依次听第三、第六和第九变奏，听后进入的声部离开头音有多远。",
+          "Every third variation from No. 3 to No. 27 is a canon. Compare Nos. 3, 6 and 9. How far from the first note does the answering voice begin?"
+        ]
+      ],
+      "ref": [
+        "作品资料",
+        "Work overview",
+        "https://en.wikipedia.org/wiki/Goldberg_Variations"
+      ]
+    },
+    {
+      "id": "handel-messiah",
+      "era": 2,
+      "date": 1741,
+      "year": [
+        "1741 年作曲",
+        "composed 1741"
+      ],
+      "cn": "亨德尔",
+      "surname": "Handel",
+      "composer": [
+        "亨德尔",
+        "George Frideric Handel"
+      ],
+      "title": [
+        "清唱剧《弥赛亚》中的《哈利路亚》",
+        "Messiah, Hallelujah Chorus"
+      ],
+      "code": "HWV 56",
+      "spine": [
+        "哈利路亚",
+        "Hallelujah"
+      ],
+      "paras": [
+        [
+          "这段合唱在《弥赛亚》第二部收尾。开头各声部用相同的节奏唱出短句，稍后彼此错开进入，短促的呼声穿插在长句之间。",
+          "This chorus closes Part II of Messiah. At first the voices sing short phrases in the same rhythm. Later their entries are staggered, with quick acclamations weaving through longer lines."
+        ],
+        [
+          "听到女高音拖住一个高音时，试着转向仍在活动的低声部。接下来女高音一次次换到更高的音，乐队也逐渐把声势推高。",
+          "When the sopranos hold a high note, listen to the lower voices moving underneath. Each time the sustained line climbs higher, the orchestra helps the sound build further."
+        ]
+      ],
+      "ref": [
+        "作品资料",
+        "Work overview",
+        "https://en.wikipedia.org/wiki/Messiah_(Handel)"
+      ]
+    },
+    {
+      "id": "handel-fireworks",
+      "era": 2,
+      "date": 1749,
+      "year": [
+        "1749 年首演",
+        "premiered 1749"
+      ],
+      "cn": "亨德尔",
+      "surname": "Handel",
+      "composer": [
+        "亨德尔",
+        "George Frideric Handel"
+      ],
+      "title": [
+        "皇家焰火音乐",
+        "Music for the Royal Fireworks"
+      ],
+      "code": "HWV 351",
+      "spine": [
+        "皇家焰火音乐",
+        "Royal Fireworks"
+      ],
+      "paras": [
+        [
+          "这部组曲为伦敦的户外庆典而作。开场的法式序曲先以长短相间的附点节奏缓缓前行，随后各声部加快步子，轮番进入。",
+          "Handel wrote this suite for an outdoor celebration in London. The French overture opens with stately dotted rhythms before the pace quickens and the parts enter in succession."
+        ],
+        [
+          "把《和平》与紧接着的《欢庆》连起来听。前一曲的西西里舞曲节奏轻轻摇晃，后一曲铜管一响，强拍便显得格外分明。",
+          "Listen to La Paix and La Réjouissance without a break. The lilting siciliana rhythm of the first gives way to a boldly accented downbeat as the brass rings out in the next."
+        ]
+      ],
+      "ref": [
+        "作品资料",
+        "Work overview",
+        "https://en.wikipedia.org/wiki/Music_for_the_Royal_Fireworks"
+      ]
+    },
+    {
+      "id": "bach-fugue",
+      "era": 2,
+      "date": 1751,
+      "year": [
+        "1751 年出版",
+        "published 1751"
+      ],
+      "cn": "巴赫",
+      "surname": "Bach",
+      "composer": [
+        "巴赫",
+        "Johann Sebastian Bach"
+      ],
+      "title": [
+        "赋格的艺术",
+        "The Art of Fugue"
+      ],
+      "code": "BWV 1080",
+      "spine": [
+        "赋格的艺术",
+        "Art of Fugue"
+      ],
+      "paras": [
+        [
+          "第一首赋格从一条朴素的 d 小调主题展开。一个声部唱完开头几小节，另一个声部就从不同的音高接过相同的轮廓。",
+          "The first fugue unfolds from a plain D minor subject. After the opening bars, a second voice takes up the same contour at a different pitch."
+        ],
+        [
+          "对照第一首和第三首的开头，给每个上行音程画一个向上的箭头。到了第三首，主题原来向上跳的地方，方向怎样翻转？",
+          "Compare the openings of the first and third fugues. Mark each rising interval with an upward arrow. In the third fugue, what happens where the original subject leapt upwards?"
+        ]
+      ],
+      "ref": [
+        "作品资料",
+        "Work overview",
+        "https://en.wikipedia.org/wiki/The_Art_of_Fugue"
+      ]
+    },
+    {
+      "id": "haydn-farewell",
+      "era": 3,
+      "date": 1772,
+      "year": [
+        "1772 年作曲",
+        "composed 1772"
+      ],
+      "cn": "海顿",
+      "surname": "Haydn",
+      "composer": [
+        "海顿",
+        "Joseph Haydn"
+      ],
+      "title": [
+        "升 f 小调第四十五交响曲《告别》",
+        "Symphony No. 45 in F-sharp minor, Farewell"
+      ],
+      "code": "Hob. I:45",
+      "spine": [
+        "告别交响曲",
+        "Farewell"
+      ],
+      "paras": [
+        [
+          "终乐章一开头，急板的弦乐几乎不给人喘息的机会。正当乐队向终点冲去时，音乐忽然停顿，转入一段意外的慢板。",
+          "At the start of the finale the rushing strings of the Presto barely leave room for breath. Just as the orchestra seems to be racing to the finish, it stops and an unexpected Adagio begins."
+        ],
+        [
+          "慢板里，乐手奏完自己的声部便依次退场。闭上眼睛听，试着认出低音最后一次响起的地方，直到台上只剩两把小提琴。",
+          "During the Adagio the players leave as their parts end. Close your eyes and catch the last sound of the bass line. Eventually only two violins remain."
+        ]
+      ],
+      "ref": [
+        "洛杉矶爱乐乐团解说",
+        "Los Angeles Philharmonic",
+        "https://www.laphil.com/works/symphony-no-45-farewell"
+      ]
+    },
+    {
+      "id": "gluck-orfeo",
+      "era": 3,
+      "date": 1762,
+      "year": [
+        "1762 年首演",
+        "premiered 1762"
+      ],
+      "cn": "格鲁克",
+      "surname": "Gluck",
+      "composer": [
+        "格鲁克",
+        "Christoph Willibald Gluck"
+      ],
+      "title": [
+        "《奥菲欧与尤丽狄茜》中的哀歌",
+        "Orfeo ed Euridice, Che farò senza Euridice?"
+      ],
+      "code": "Wq. 30",
+      "spine": [
+        "奥菲欧的哀歌",
+        "Orfeo’s Lament"
+      ],
+      "paras": [
+        [
+          "奥菲欧回头一望，尤丽狄茜再次死去。格鲁克为这场哀悼写下一支 C 大调咏叹调，以平缓的旋律承载反复追问的语气。",
+          "Orfeo looks back and Euridice dies a second time. Gluck sets the lament in C major, letting a measured melody carry the insistent questions of the grieving singer."
+        ],
+        [
+          "先记住第一句的收尾，再听歌者在两次叠句之间怎样呼喊爱人的名字。同一段旋律回来时，呼吸和重音有什么变化？",
+          "Remember the end of the first phrase, then listen to Orfeo call his beloved’s name between refrains. How do the breathing and accents change when the tune returns?"
+        ]
+      ],
+      "ref": [
+        "作品资料",
+        "Work overview",
+        "https://en.wikipedia.org/wiki/Orfeo_ed_Euridice"
+      ]
+    },
+    {
+      "id": "haydn-joke",
+      "era": 3,
+      "date": 1781,
+      "year": [
+        "1781 年作曲",
+        "composed 1781"
+      ],
+      "cn": "海顿",
+      "surname": "Haydn",
+      "composer": [
+        "海顿",
+        "Joseph Haydn"
+      ],
+      "title": [
+        "降 E 大调弦乐四重奏《玩笑》",
+        "String Quartet in E-flat major, The Joke"
+      ],
+      "code": "Op. 33 No. 2",
+      "spine": [
+        "玩笑四重奏",
+        "The Joke"
+      ],
+      "paras": [
+        [
+          "终乐章是一首轻快的回旋曲。第一小提琴带出的短句几次完整返回，乐句的长度渐渐变得熟悉，听者也能预感下一拍。",
+          "A lively rondo closes the quartet. The first violin’s short tune returns in full several times, making its length familiar enough to anticipate the next beat."
+        ],
+        [
+          "临近终点，海顿在主题的片段之间插入整小节的休止。最长的一次停顿过后，四位乐手又轻轻补上终乐章开头的两小节。",
+          "Near the end Haydn inserts whole bars of silence between fragments of the tune. After the longest pause, the players quietly add the very first two bars of the finale."
+        ]
+      ],
+      "ref": [
+        "作品分析",
+        "Pearson score analysis",
+        "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Music/2013/Teaching%20and%20learning%20materials/Unit-3-16-Haydn-string-quartet-in-E-flat-Op-33-No-2-The-Joke-movement-IV.pdf#page=5"
+      ]
+    },
+    {
+      "id": "mozart-k331",
+      "era": 3,
+      "date": 1783,
+      "year": [
+        "约 1783 年",
+        "c. 1783"
+      ],
+      "cn": "莫扎特",
+      "surname": "Mozart",
+      "composer": [
+        "莫扎特",
+        "Wolfgang Amadeus Mozart"
+      ],
+      "title": [
+        "A 大调第十一钢琴奏鸣曲",
+        "Piano Sonata No. 11 in A major"
+      ],
+      "code": "K. 331",
+      "spine": [
+        "土耳其进行曲",
+        "Alla turca"
+      ],
+      "paras": [
+        [
+          "这部奏鸣曲以主题和六段变奏开篇。先跟随六八拍轻声数出每小节的两个大拍，再听莫扎特怎样把朴素的旋律拆成密集的小音符。",
+          "The sonata opens with a theme and six variations. Feel the two main beats of each bar in 6/8, then hear Mozart divide the simple tune into streams of shorter notes."
+        ],
+        [
+          "末乐章常被单独演奏。小调开头的短小回转音型与大调段落的八度齐奏遥相呼应，左手的装饰音模仿了打击乐的脆响。",
+          "The finale often stands alone. The little turns of the minor-key opening alternate with a bold octave tune in the major. Grace notes in the left hand suggest the snap of percussion."
+        ]
+      ],
+      "ref": [
+        "史密森学会解说",
+        "Smithsonian",
+        "https://asia-archive.si.edu/podcast/inspired-by-the-ottomans-pedja-muzijevic-piano/"
+      ]
+    },
+    {
+      "id": "mozart-k458",
+      "era": 3,
+      "date": 1784,
+      "year": [
+        "1784 年作曲",
+        "composed 1784"
+      ],
+      "cn": "莫扎特",
+      "surname": "Mozart",
+      "composer": [
+        "莫扎特",
+        "Wolfgang Amadeus Mozart"
+      ],
+      "title": [
+        "降 B 大调弦乐四重奏《狩猎》",
+        "String Quartet in B-flat major, The Hunt"
+      ],
+      "code": "K. 458",
+      "spine": [
+        "狩猎四重奏",
+        "The Hunt"
+      ],
+      "paras": [
+        [
+          "第一乐章里，两把小提琴沿着降 B 大调和弦起伏，六八拍的弹性让人想起狩猎号角。乐谱上其实没有圆号声部。",
+          "The violins trace a B-flat major chord in a springy 6/8 rhythm. Their sound recalls hunting calls, though there is no horn in the score."
+        ],
+        [
+          "先跟唱最上方的旋律，再听下方小提琴的音程怎样跟着变化。等号角音型重现，留意中提琴和大提琴在何处接过它。",
+          "Sing the upper line first, then listen to the shifting intervals between the two violins. When the call returns, notice where viola and cello take up its rhythm."
+        ]
+      ],
+      "ref": [
+        "基尔肯尼艺术节解说",
+        "Kilkenny Arts Festival",
+        "https://www.kilkennyarts.ie/content/files/KAF24-Carducci-Programme-2.pdf#page=3"
+      ]
+    },
+    {
+      "id": "mozart-k466",
+      "era": 3,
+      "date": 1785,
+      "year": [
+        "1785 年首演",
+        "premiered 1785"
+      ],
+      "cn": "莫扎特",
+      "surname": "Mozart",
+      "composer": [
+        "莫扎特",
+        "Wolfgang Amadeus Mozart"
+      ],
+      "title": [
+        "d 小调第二十钢琴协奏曲",
+        "Piano Concerto No. 20 in D minor"
+      ],
+      "code": "K. 466",
+      "spine": [
+        "小调钢琴协奏曲",
+        "Concerto 20"
+      ],
+      "paras": [
+        [
+          "小提琴在弱拍上反复切分，低音弦乐从下方迅速上冲。第一乐章还没出现钢琴，两个方向相反的动作就已让节拍紧张起来。",
+          "The violins pulse off the beat while the lower strings rush upwards beneath them. The two gestures unsettle the metre long before the piano enters in the first movement."
+        ],
+        [
+          "留意钢琴第一次独自开口的旋律，试着在刚听过的乐队段落里寻找它。莫扎特特意把这句新主题留给了独奏者。",
+          "Listen closely to the piano’s first phrase. Can you find it in the orchestral opening you just heard? Mozart has saved this new theme for the soloist."
+        ]
+      ],
+      "ref": [
+        "洛杉矶爱乐乐团解说",
+        "Los Angeles Philharmonic",
+        "https://www.laphil.com/works/piano-concerto-no-20"
+      ]
+    },
+    {
+      "id": "mozart-k492",
+      "era": 3,
+      "date": 1786,
+      "year": [
+        "1786 年首演",
+        "premiered 1786"
+      ],
+      "cn": "莫扎特",
+      "surname": "Mozart",
+      "composer": [
+        "莫扎特",
+        "Wolfgang Amadeus Mozart"
+      ],
+      "title": [
+        "《费加罗的婚礼》序曲",
+        "The Marriage of Figaro, Overture"
+      ],
+      "code": "K. 492",
+      "spine": [
+        "费加罗的婚礼",
+        "Figaro"
+      ],
+      "paras": [
+        [
+          "急板一开始，弦乐与大管压低音量，飞快地绕着相邻的音打转。紧接着，乐队全奏把眼前这段窃窃私语放大成一阵喧闹。",
+          "At the start of the Presto, strings and bassoons turn rapidly around neighbouring notes in a whisper. The full orchestra answers with a sudden burst of noise."
+        ],
+        [
+          "试着在开头的音流中找一个可以换气的位置。再听这段音乐回来时，木管怎样补上弦乐留下的空隙，让急促的脚步继续向前。",
+          "Find a place to breathe in that opening rush of notes. On its return, listen for the winds filling gaps left by the strings so the sense of hurry never lets up."
+        ]
+      ],
+      "ref": [
+        "作品资料",
+        "Work overview",
+        "https://en.wikipedia.org/wiki/The_Marriage_of_Figaro"
+      ]
+    },
+    {
+      "id": "mozart-k525",
+      "era": 3,
+      "date": 1787,
+      "year": [
+        "1787 年作曲",
+        "composed 1787"
+      ],
+      "cn": "莫扎特",
+      "surname": "Mozart",
+      "composer": [
+        "莫扎特",
+        "Wolfgang Amadeus Mozart"
+      ],
+      "title": [
+        "G 大调弦乐小夜曲",
+        "Eine kleine Nachtmusik"
+      ],
+      "code": "K. 525",
+      "spine": [
+        "弦乐小夜曲",
+        "Night Music"
+      ],
+      "paras": [
+        [
+          "开头全体弦乐齐奏，沿 G 大调和弦向上跳进，再用短促的下行乐句作答。听过这两句，试着唱出后面较为连贯的旋律。",
+          "The strings play together in the opening, leaping up a G major chord and answering with a clipped descending phrase. Notice how much more smoothly the next tune moves."
+        ],
+        [
+          "第二乐章《浪漫曲》把一支安静的叠句放在不同插部之间。留意中段转入小调后，伴奏的音符突然密集了多少。",
+          "In the Romanze a quiet refrain separates contrasting episodes. Notice how much busier the accompaniment becomes when the middle section moves into the minor."
+        ]
+      ],
+      "ref": [
+        "作品资料",
+        "Work overview",
+        "https://en.wikipedia.org/wiki/Eine_kleine_Nachtmusik"
+      ]
+    },
+    {
+      "id": "haydn-surprise",
+      "era": 3,
+      "date": 1791,
+      "year": [
+        "1791 年作曲",
+        "composed 1791"
+      ],
+      "cn": "海顿",
+      "surname": "Haydn",
+      "composer": [
+        "海顿",
+        "Joseph Haydn"
+      ],
+      "title": [
+        "G 大调第九十四交响曲《惊愕》",
+        "Symphony No. 94 in G major, Surprise"
+      ],
+      "code": "Hob. I:94",
+      "spine": [
+        "惊愕交响曲",
+        "Surprise"
+      ],
+      "paras": [
+        [
+          "第二乐章的主题由两个八小节乐句组成，各自反复。第一句重复时，低音弦乐换成拨奏，声音越收越轻，直到乐队突然齐奏强音。",
+          "The slow movement’s theme has two eight-bar phrases, each repeated. On the first repeat, the lower strings switch to pizzicato and the sound dwindles until the whole orchestra strikes a loud chord."
+        ],
+        [
+          "听过那一声强奏，继续跟着主题往下走。进入变奏后，先认出原来旋律的节奏，再找一找它在哪一段变成了小调。",
+          "Keep following the tune after the loud chord. As the variations unfold, recognise the rhythm of the theme and try to find the point where it turns to the minor."
+        ]
+      ],
+      "ref": [
+        "作品资料",
+        "Work overview",
+        "https://en.wikipedia.org/wiki/Symphony_No._94_(Haydn)"
+      ]
+    },
+    {
+      "id": "haydn-emperor",
+      "era": 3,
+      "date": 1797,
+      "year": [
+        "约 1797 年",
+        "c. 1797"
+      ],
+      "cn": "海顿",
+      "surname": "Haydn",
+      "composer": [
+        "海顿",
+        "Joseph Haydn"
+      ],
+      "title": [
+        "C 大调弦乐四重奏《皇帝》",
+        "String Quartet in C major, Emperor"
+      ],
+      "code": "Op. 76 No. 3",
+      "spine": [
+        "皇帝四重奏",
+        "Emperor Quartet"
+      ],
+      "paras": [
+        [
+          "第二乐章的主题来自海顿为奥地利皇帝写的颂歌。四次变奏中，颂歌的旋律大体保持原貌，变化主要发生在其余声部。",
+          "The second movement borrows Haydn’s hymn for the Austrian emperor. Through four variations the tune stays largely intact while the parts surrounding it change."
+        ],
+        [
+          "先把颂歌前半句唱熟。等它从第一小提琴移到中低音区，试着只追踪这条旋律，听高处的声部怎样在它上方自由行走。",
+          "Learn the first phrase by heart. As it leaves the first violin for the lower register, follow the hymn alone and hear how freely the upper voices move above it."
+        ]
+      ],
+      "ref": [
+        "作品资料",
+        "Work overview",
+        "https://en.wikipedia.org/wiki/String_Quartets,_Op._76_(Haydn)"
+      ]
+    },
+    {
+      "id": "beethoven-moonlight",
+      "era": 3,
+      "date": 1801,
+      "year": [
+        "1801 年作曲",
+        "composed 1801"
+      ],
+      "cn": "贝多芬",
+      "surname": "Beethoven",
+      "composer": [
+        "贝多芬",
+        "Ludwig van Beethoven"
+      ],
+      "title": [
+        "升 c 小调第十四钢琴奏鸣曲《月光》",
+        "Piano Sonata No. 14 in C-sharp minor, Moonlight"
+      ],
+      "code": "Op. 27 No. 2",
+      "spine": [
+        "月光奏鸣曲",
+        "Moonlight"
+      ],
+      "paras": [
+        [
+          "第一乐章的低音八度托住连绵的三连音。几小节后，高声部在同一个音上反复低吟，附点节奏把旋律从伴奏中分离出来。",
+          "Bass octaves support an unbroken flow of triplets in the first movement. A few bars later a repeated note sounds above them, its dotted rhythm setting the melody apart."
+        ],
+        [
+          "先随三连音轻拍桌面，再改为跟唱最上方的旋律。终乐章开始时，听分解和弦如何由缓慢的背景跃到最前面。",
+          "Tap the triplets, then switch to singing the top line. At the start of the finale, listen to broken chords move from a quiet background role into the foreground."
+        ]
+      ],
+      "ref": [
+        "作品资料",
+        "Work overview",
+        "https://en.wikipedia.org/wiki/Piano_Sonata_No._14_(Beethoven)"
+      ]
+    },
+    {
+      "id": "beethoven-eroica",
+      "era": 3,
+      "date": 1804,
+      "year": [
+        "1804 年完成",
+        "completed 1804"
+      ],
+      "cn": "贝多芬",
+      "surname": "Beethoven",
+      "composer": [
+        "贝多芬",
+        "Ludwig van Beethoven"
+      ],
+      "title": [
+        "降 E 大调第三交响曲《英雄》",
+        "Symphony No. 3 in E-flat major, Eroica"
+      ],
+      "code": "Op. 55",
+      "spine": [
+        "英雄交响曲",
+        "Eroica"
+      ],
+      "paras": [
+        [
+          "两记短促的强和弦之后，大提琴沿着降 E 大三和弦奏出主题。乐句还未收住，一个升 C 音忽然偏离了刚刚建立的调性。",
+          "After two emphatic chords the cellos trace an E-flat major triad. Before the phrase settles, a C-sharp leads it away from the key the opening has just established."
+        ],
+        [
+          "跟着第一乐章的三拍子打拍。遇到整支乐队连续强奏时也别停手，听重音在哪几拍上与手里的第一拍错开。",
+          "Keep beating three to a bar in the first movement, even through the repeated chords of the full orchestra. Which of their accents fall away from your downbeat?"
+        ]
+      ],
+      "ref": [
+        "洛杉矶爱乐乐团解说",
+        "Los Angeles Philharmonic",
+        "https://www.laphil.com/works/symphony-no-3-in-e-flat-major-op-55-eroica"
+      ]
+    },
+    {
+      "id": "beethoven-fifth",
+      "era": 3,
+      "date": 1808,
+      "year": [
+        "1808 年首演",
+        "premiered 1808"
+      ],
+      "cn": "贝多芬",
+      "surname": "Beethoven",
+      "composer": [
+        "贝多芬",
+        "Ludwig van Beethoven"
+      ],
+      "title": [
+        "c 小调第五交响曲",
+        "Symphony No. 5 in C minor"
+      ],
+      "code": "Op. 67",
+      "spine": [
+        "第五交响曲",
+        "Symphony 5"
+      ],
+      "paras": [
+        [
+          "开头三短一长的动机从休止之后起步。把前三个音的音高暂时去掉，只敲出节奏，就能听出它怎样潜入第一乐章的伴奏。",
+          "The three short notes and one long note begin after a rest. Tap the pattern without pitches. Its presence in the accompaniment of the first movement becomes easier to hear."
+        ],
+        [
+          "从第三乐章的尾声一直听入第四乐章。定音鼓的轻声脉动逐渐被全奏淹没，长号、短笛和低音大管也在 C 大调中加入。",
+          "Listen straight through the transition into the finale. The quiet pulse of the timpani gives way to the whole orchestra, now joined in C major by trombones, piccolo and contrabassoon."
+        ]
+      ],
+      "ref": [
+        "伊斯曼音乐学院解说",
+        "Eastman School of Music",
+        "https://www.esm.rochester.edu/beethoven/symphony-no-5/"
+      ]
+    },
+    {
+      "id": "beethoven-emperor",
+      "era": 3,
+      "date": 1809,
+      "year": [
+        "1809 年完成",
+        "completed 1809"
+      ],
+      "cn": "贝多芬",
+      "surname": "Beethoven",
+      "composer": [
+        "贝多芬",
+        "Ludwig van Beethoven"
+      ],
+      "title": [
+        "降 E 大调第五钢琴协奏曲《皇帝》",
+        "Piano Concerto No. 5 in E-flat major, Emperor"
+      ],
+      "code": "Op. 73",
+      "spine": [
+        "皇帝协奏曲",
+        "Emperor Concerto"
+      ],
+      "paras": [
+        [
+          "乐队一开始只用三个和弦搭起框架。每奏出一个和弦，钢琴便以琶音、音阶和颤音穿过键盘，提前带出华彩段的气势。",
+          "Three orchestral chords frame the opening. After each one the piano sweeps across the keyboard in arpeggios, scales and trills, bringing the brilliance of a cadenza to the very start."
+        ],
+        [
+          "慢乐章快结束时，钢琴轻轻试奏一个新音型。别在这里暂停，听它如何加快速度、加重力度，变成末乐章的回旋主题。",
+          "Near the end of the slow movement the piano quietly tries out a new idea. Listen without a break as that figure gathers speed and weight to become the rondo theme of the finale."
+        ]
+      ],
+      "ref": [
+        "代顿艺术联盟作品解说",
+        "Dayton Performing Arts Alliance",
+        "https://daytonperformingarts.org/program-note-beethovens-piano-concerto-no-5-in-e-flat-major-emperor/"
+      ]
+    },
+    {
+      "id": "traumerei",
+      "era": 4,
+      "date": 1838,
+      "year": [
+        "1838 年",
+        "1838"
+      ],
+      "cn": "舒曼",
+      "surname": "Schumann",
+      "composer": [
+        "舒曼",
+        "Robert Schumann"
+      ],
+      "title": [
+        "《童年情景》之《梦幻曲》",
+        "Träumerei from Kinderszenen"
+      ],
+      "code": "Op. 15 No. 7",
+      "spine": [
+        "舒曼梦幻曲",
+        "Träumerei"
+      ],
+      "paras": [
+        [
+          "《梦幻曲》排在《童年情景》十三首小品的正中。旋律从弱拍的 C 跳向 F，随后沿和弦上行，在高处停留。",
+          "Träumerei sits at the centre of the thirteen pieces in Kinderszenen. An upbeat C leaps to F, then the tune climbs through the chord and lingers at the top."
+        ],
+        [
+          "把开头八小节弹两次。第二遍只弹最高声部和低音，听低音如何转向 C，再添回中间几条彼此应答的旋律。",
+          "Play the first eight bars twice. On the second pass, keep only the outer voices. Hear how the bass moves towards C, then add the answering lines in between."
+        ]
+      ],
+      "ref": [
+        "耶鲁大学音乐图书馆",
+        "Yale Music Library",
+        "https://musiclib-exhibits.library.yale.edu/exhibits/schumann/kinderszenen.html"
+      ]
+    },
+    {
+      "id": "maiden",
+      "era": 4,
+      "date": 1824,
+      "year": [
+        "1824 年",
+        "1824"
+      ],
+      "cn": "舒伯特",
+      "surname": "Schubert",
+      "composer": [
+        "舒伯特",
+        "Franz Schubert"
+      ],
+      "title": [
+        "d 小调弦乐四重奏《死神与少女》",
+        "String Quartet in D Minor, Death and the Maiden"
+      ],
+      "code": "D 810",
+      "spine": [
+        "死神与少女",
+        "Death and Maiden"
+      ],
+      "paras": [
+        [
+          "第二乐章从舒伯特的同名歌曲里借来了钢琴伴奏。四件弦乐器一同奏出长短短的节奏，由此展开五次变奏。",
+          "The second movement borrows the piano accompaniment from Schubert’s song of the same name. The four players articulate a long–short–short rhythm that underpins five variations."
+        ],
+        [
+          "先跟着和弦默数每句的长度。第一小提琴奏出密集的装饰音时，把耳朵转向下方，找找原来的步伐。",
+          "Count the length of each phrase with the chords. When the first violin spins out its ornamentation, listen lower down for the original tread."
+        ]
+      ],
+      "ref": [
+        "林肯中心室内乐协会",
+        "Chamber Music Society of Lincoln Center",
+        "https://chambermusicsociety.org/about-the-music/compositions/schubert-string-quartet-14"
+      ]
+    },
+    {
+      "id": "midsummer",
+      "era": 4,
+      "date": 1826,
+      "year": [
+        "1826 年",
+        "1826"
+      ],
+      "cn": "门德尔松",
+      "surname": "Mendelssohn",
+      "composer": [
+        "门德尔松",
+        "Felix Mendelssohn"
+      ],
+      "title": [
+        "《仲夏夜之梦》序曲",
+        "A Midsummer Night’s Dream Overture"
+      ],
+      "code": "Op. 21",
+      "spine": [
+        "仲夏夜之梦",
+        "Midsummer"
+      ],
+      "paras": [
+        [
+          "木管乐器奏出四个缓慢的和弦，弦乐随即在极轻的力度里飞跑。小提琴用短促的分弓，把音符分成一串串细小的脚步。",
+          "Four measured woodwind chords give way to a rush of very quiet strings. Short, separate bow strokes turn the violin notes into flurries of tiny footsteps."
+        ],
+        [
+          "在序曲快要结束时再听那四个和弦。开头它们让人屏息等待，同样的几次换气放在结尾，为什么听起来像告别？",
+          "Catch those four chords again near the end. At first they leave us waiting. What makes the same measured breaths sound like a farewell this time?"
+        ]
+      ],
+      "ref": [
+        "新泽西交响乐团导赏",
+        "New Jersey Symphony notes",
+        "https://www.njsymphony.org/program_notes/detail/program-notes-june-6-9"
+      ]
+    },
+    {
+      "id": "fantastique",
+      "era": 4,
+      "date": 1830,
+      "year": [
+        "1830 年",
+        "1830"
+      ],
+      "cn": "柏辽兹",
+      "surname": "Berlioz",
+      "composer": [
+        "柏辽兹",
+        "Hector Berlioz"
+      ],
+      "title": [
+        "幻想交响曲",
+        "Symphonie fantastique"
+      ],
+      "code": "Op. 14",
+      "spine": [
+        "幻想交响曲",
+        "Fantastique"
+      ],
+      "paras": [
+        [
+          "第一乐章里有一条长长的旋律，代表主人公心中的恋人。柏辽兹称它为固定乐思，后来还把它写进了圆舞曲。",
+          "A long melody in the first movement stands for the beloved. Berlioz called it the idée fixe. In the next movement he even fits it into a waltz."
+        ],
+        [
+          "第四乐章临近结尾，行进的队伍停了，单簧管独自吹起那条旋律。对照第一乐章，数一数它唱了几拍就被截断。",
+          "Near the end of the fourth movement the march stops and a lone clarinet recalls the tune. Compare it with the first movement. How far does the player get before the interruption?"
+        ]
+      ],
+      "ref": [
+        "柯林斯堡交响乐团导赏",
+        "Fort Collins Symphony notes",
+        "https://fcsymphony.org/berlioz-symphonie-fantastique/"
+      ]
+    },
+    {
+      "id": "raindrop",
+      "era": 4,
+      "date": 1839,
+      "year": [
+        "1839 年",
+        "1839"
+      ],
+      "cn": "肖邦",
+      "surname": "Chopin",
+      "composer": [
+        "肖邦",
+        "Frédéric Chopin"
+      ],
+      "title": [
+        "降 D 大调前奏曲《雨滴》",
+        "Prelude in D-flat Major, Raindrop"
+      ],
+      "code": "Op. 28 No. 15",
+      "spine": [
+        "雨滴前奏曲",
+        "Raindrop"
+      ],
+      "paras": [
+        [
+          "右手旋律舒展地起伏，左手反复弹着降 A。转入升 c 小调后，谱上写成升 G 的那个音，恰好还在同一枚琴键上。",
+          "The right hand unfolds a broad tune while the left repeats A-flat. In C-sharp minor that pitch is spelt G-sharp, yet it falls on exactly the same piano key."
+        ],
+        [
+          "中段把旋律移到低音区，反复音留在上方。挑出这一个音跟着轻敲，留意它怎样从伴奏的一部分变成最醒目的声音。",
+          "The melody moves down into the bass in the middle section, leaving the repeated note above it. Tap along with that one pitch and hear it emerge from the accompaniment."
+        ]
+      ],
+      "ref": [
+        "拉纳曲目导赏",
+        "Gerald Larner’s programme notes",
+        "https://geraldlarner.com/work/chopin-twenty-four-preludes-op-28-1837-39"
+      ]
+    },
+    {
+      "id": "lisztsonata",
+      "era": 4,
+      "date": 1853,
+      "year": [
+        "1853 年",
+        "1853"
+      ],
+      "cn": "李斯特",
+      "surname": "Liszt",
+      "composer": [
+        "李斯特",
+        "Franz Liszt"
+      ],
+      "title": [
+        "b 小调钢琴奏鸣曲",
+        "Piano Sonata in B Minor"
+      ],
+      "code": "S. 178",
+      "spine": [
+        "李斯特奏鸣曲",
+        "B Minor Sonata"
+      ],
+      "paras": [
+        [
+          "低音区的下行音阶过后，钢琴先后抛出大跳和短促的同音反复。李斯特用这几样材料，串起一整部单乐章奏鸣曲。",
+          "After a descending scale deep in the bass come wide leaps and clipped repeated notes. Liszt builds an entire single-movement sonata from this small stock of ideas."
+        ],
+        [
+          "找到后半部的赋格段，听第一个声部怎样把开头的大跳和反复音接成一句。第二个声部在什么音区进入？",
+          "Find the fugue in the second half. The first voice joins the opening leaps and repeated notes into one subject. In which register does the next voice enter?"
+        ]
+      ],
+      "ref": [
+        "耶鲁大学音乐图书馆",
+        "Yale Music Library",
+        "https://musiclib-exhibits.library.yale.edu/exhibits/liszt/bminor_sonata.html"
+      ]
+    },
+    {
+      "id": "clararomances",
+      "era": 4,
+      "date": 1853,
+      "year": [
+        "1853 年",
+        "1853"
+      ],
+      "cn": "克拉拉",
+      "surname": "C. Schumann",
+      "composer": [
+        "克拉拉·舒曼",
+        "Clara Schumann"
+      ],
+      "title": [
+        "小提琴与钢琴三首浪漫曲",
+        "Three Romances for Violin and Piano"
+      ],
+      "code": "Op. 22",
+      "spine": [
+        "三首浪漫曲",
+        "Three Romances"
+      ],
+      "paras": [
+        [
+          "第三首标着“热情而快速地”。钢琴的分解和弦一直流动，小提琴却用绵长的弓法，把好几拍连成一口气。",
+          "The third romance is marked Leidenschaftlich schnell, or passionately fast. The piano keeps its broken chords moving while the violin draws several beats into one long breath."
+        ],
+        [
+          "先看小提琴谱上的长音，再去听钢琴每次更换和弦的位置。同一个长音持续时，它与低音的距离改变了几次？",
+          "Mark the long notes in the violin part. Now listen for the piano’s changes of harmony. How often does the interval above the bass change under a single sustained note?"
+        ]
+      ],
+      "ref": [
+        "小提琴与钢琴原谱",
+        "Violin and piano score",
+        "https://imslp.org/wiki/3_Romances%2C_Op.22_%28Schumann%2C_Clara%29"
+      ]
+    },
+    {
+      "id": "hungarianfive",
+      "era": 4,
+      "date": 1869,
+      "year": [
+        "1869 年出版",
+        "Published in 1869"
+      ],
+      "cn": "勃拉姆斯",
+      "surname": "Brahms",
+      "composer": [
+        "勃拉姆斯",
+        "Johannes Brahms"
+      ],
+      "title": [
+        "第五号匈牙利舞曲",
+        "Hungarian Dance No. 5"
+      ],
+      "code": "WoO 1 No. 5",
+      "spine": [
+        "匈牙利舞曲",
+        "Hungarian Dance"
+      ],
+      "paras": [
+        [
+          "这首舞曲最初以钢琴四手联弹的形式出版。低音区的重拍和紧随其后的和弦交替出现，给上方带附点的旋律托底。",
+          "The dance first appeared as a piano duet. A bass note on the beat alternates with an answering chord, giving the dotted melody above it a buoyant footing."
+        ],
+        [
+          "中段同一个短句有时拉宽，有时突然加速。两人合奏时，试着在速度转换前一起吸气，听下一记重音能否同时落下。",
+          "In the middle section a short phrase stretches out and then takes off. As a duet, try breathing together before the tempo changes and listen for a perfectly shared accent."
+        ]
+      ],
+      "ref": [
+        "塞巴戈湖音乐节导赏",
+        "Sebago Lake festival notes",
+        "https://sllmf.org/archive/notes_for_206.html"
+      ]
+    },
+    {
+      "id": "dansemacabre",
+      "era": 4,
+      "date": 1874,
+      "year": [
+        "1874 年",
+        "1874"
+      ],
+      "cn": "圣桑",
+      "surname": "Saint-Saëns",
+      "composer": [
+        "圣桑",
+        "Camille Saint-Saëns"
+      ],
+      "title": [
+        "交响诗《骷髅之舞》",
+        "Danse macabre"
+      ],
+      "code": "Op. 40",
+      "spine": [
+        "骷髅之舞",
+        "Danse macabre"
+      ],
+      "paras": [
+        [
+          "竖琴敲响午夜的十二声钟。独奏小提琴把最高的弦降低半音，拉响 A 和降 E 两根空弦，舞会就在这个三全音上开场。",
+          "Twelve harp strokes sound midnight. The solo violin has tuned its top string a semitone low. Its open A and E-flat form the tritone that sets the dancing in motion."
+        ],
+        [
+          "顺着三拍子的舞步找出木琴。它每敲一下，声音就立刻消散。等双簧管模仿鸡鸣时，原先密集的舞步去了哪里？",
+          "Count the dance in three and pick out the xylophone, whose notes vanish almost as soon as they sound. What becomes of the crowded dance when the oboe imitates a rooster?"
+        ]
+      ],
+      "ref": [
+        "交响诗总谱",
+        "Orchestral score",
+        "https://imslp.org/wiki/Danse_macabre%2C_Op.40_%28Saint-Sa%C3%ABns%2C_Camille%29"
+      ]
+    },
+    {
+      "id": "pictures",
+      "era": 4,
+      "date": 1874,
+      "year": [
+        "1874 年",
+        "1874"
+      ],
+      "cn": "穆索尔斯基",
+      "surname": "Mussorgsky",
+      "composer": [
+        "穆索尔斯基",
+        "Modest Mussorgsky"
+      ],
+      "title": [
+        "钢琴组曲《图画展览会》",
+        "Pictures at an Exhibition"
+      ],
+      "code": "",
+      "spine": [
+        "图画展览会",
+        "Pictures"
+      ],
+      "paras": [
+        [
+          "《漫步》开头在五拍和六拍之间转换。钢琴先用单音唱出旋律，再用厚重的和弦回答，仿佛独唱引出了合唱。",
+          "The first Promenade moves between groups of five and six beats. A single line on the piano draws a reply in full chords, as though a solo singer had summoned a choir."
+        ],
+        [
+          "把几次《漫步》连在一起听，特别留意《古堡》前的那一次。认出熟悉的轮廓后，比较音区、力度和每一步的分量。",
+          "Listen to the Promenades in succession, especially the one before The Old Castle. Once you recognise the outline, compare the register, dynamics and weight of each step."
+        ]
+      ],
+      "ref": [
+        "日本钢琴协会曲目解说",
+        "PTNA Piano Encyclopedia",
+        "https://enc.piano.or.jp/en/musics/243"
+      ]
+    },
+    {
+      "id": "peergynt",
+      "era": 4,
+      "date": 1888,
+      "year": [
+        "1888 年",
+        "1888"
+      ],
+      "cn": "格里格",
+      "surname": "Grieg",
+      "composer": [
+        "格里格",
+        "Edvard Grieg"
+      ],
+      "title": [
+        "《培尔·金特》第一组曲",
+        "Peer Gynt Suite No. 1"
+      ],
+      "code": "Op. 46",
+      "spine": [
+        "培尔金特",
+        "Peer Gynt"
+      ],
+      "paras": [
+        [
+          "组曲开篇的《晨景》采用八六拍。长笛先吹出一条轻盈的旋律，双簧管随后接唱，换了音色，呼吸却连在一起。",
+          "Morning Mood opens the suite in 6/8. A light flute tune passes to the oboe. The colour changes, but the two instruments seem to share a breath."
+        ],
+        [
+          "每小节只数两大拍，跟着木管乐句走。等弦乐铺开，听同一条旋律如何在升高的音区和渐强的力度里逐渐明亮。",
+          "Count two broad beats to the bar as the woodwinds phrase the tune. When the strings open out, listen to the melody brighten as it climbs and grows louder."
+        ]
+      ],
+      "ref": [
+        "第一组曲总谱",
+        "Suite No. 1 score",
+        "https://imslp.org/wiki/Peer_Gynt_Suite_No.1%2C_Op.46_%28Grieg%2C_Edvard%29"
+      ]
+    },
+    {
+      "id": "newworld",
+      "era": 4,
+      "date": 1893,
+      "year": [
+        "1893 年",
+        "1893"
+      ],
+      "cn": "德沃夏克",
+      "surname": "Dvořák",
+      "composer": [
+        "德沃夏克",
+        "Antonín Dvořák"
+      ],
+      "title": [
+        "e 小调第九交响曲《自新大陆》",
+        "Symphony No. 9, From the New World"
+      ],
+      "code": "Op. 95",
+      "spine": [
+        "自新大陆",
+        "New World"
+      ],
+      "paras": [
+        [
+          "第二乐章先由管乐吹出一列庄重的和弦。声音收拢后，英国管在弦乐的轻声衬托下唱出主题，乐句之间留有短暂的停顿。",
+          "The Largo opens with a solemn succession of wind chords. As they recede, a cor anglais sings the theme over quiet strings, leaving a little space between its phrases."
+        ],
+        [
+          "把第二乐章的开头与终曲后半部对照起来。熟悉的和弦再次出现时，听它们怎样同第一乐章的动机相互呼应。",
+          "Compare the opening of the Largo with the latter half of the finale. When the familiar chords return, listen for their exchange with a motif from the first movement."
+        ]
+      ],
+      "ref": [
+        "德沃夏克作品档案",
+        "Antonín Dvořák catalogue",
+        "https://www.antonin-dvorak.cz/en/work/symphony-no-9/"
+      ]
+    },
+    {
+      "id": "pathetiquesix",
+      "era": 4,
+      "date": 1893,
+      "year": [
+        "1893 年",
+        "1893"
+      ],
+      "cn": "柴科夫斯基",
+      "surname": "Tchaikovsky",
+      "composer": [
+        "柴科夫斯基",
+        "Pyotr Ilyich Tchaikovsky"
+      ],
+      "title": [
+        "b 小调第六交响曲《悲怆》",
+        "Symphony No. 6, Pathétique"
+      ],
+      "code": "Op. 74",
+      "spine": [
+        "悲怆交响曲",
+        "Pathétique"
+      ],
+      "paras": [
+        [
+          "第三乐章以一场声势浩大的进行曲收尾，紧接着却是缓慢的终曲。开头那条叹息般的旋律，由两组小提琴交替拼成。",
+          "A triumphant march closes the third movement, only to give way to a slow finale. Two sections of violins take turns supplying notes of its sighing opening melody."
+        ],
+        [
+          "在总谱上单独唱第一小提琴的声部，再把两组的最高音连起来唱。耳朵听到的连续下行，落在谱面的哪几行之间？",
+          "Sing the first violin part alone. Now sing the upper notes of both sections together as one line. Trace where that continuous descent crosses from one staff to the other."
+        ]
+      ],
+      "ref": [
+        "第六交响曲导赏",
+        "Symphony No. 6 notes",
+        "https://jsundram.github.io/program-notes/Tchaikovsky_Symphony.html"
+      ]
+    },
+    {
+      "id": "bolero",
+      "era": 5,
+      "date": 1928,
+      "year": [
+        "1928 年",
+        "1928"
+      ],
+      "cn": "拉威尔",
+      "surname": "Ravel",
+      "composer": [
+        "拉威尔",
+        "Maurice Ravel"
+      ],
+      "title": [
+        "波莱罗舞曲",
+        "Boléro"
+      ],
+      "code": "M. 81",
+      "spine": [
+        "波莱罗舞曲",
+        "Boléro"
+      ],
+      "paras": [
+        [
+          "小军鼓守着两小节的节奏型，长笛轻声唱起第一条旋律。单簧管接过去时，伴奏仍旧很薄，音色的差别格外清楚。",
+          "A snare drum keeps up a two-bar pattern as the flute introduces the first tune. The accompaniment is still sparse when the clarinet takes over, so the change in colour is easy to hear."
+        ],
+        [
+          "试着不看总谱，记下每次旋律换手的乐器。听到哪一遍，你开始分不清是一件乐器在吹，还是几种音色叠在了一起？",
+          "Without a score, note each instrument that takes up the tune. At what point does it become difficult to tell a single player from a blend of several colours?"
+        ]
+      ],
+      "ref": [
+        "洛杉矶爱乐导赏",
+        "Los Angeles Philharmonic notes",
+        "https://www.laphil.com/works/bolero"
+      ]
+    },
+    {
+      "id": "rachsecond",
+      "era": 5,
+      "date": 1901,
+      "year": [
+        "1901 年",
+        "1901"
+      ],
+      "cn": "拉赫玛尼诺夫",
+      "surname": "Rachmaninoff",
+      "composer": [
+        "拉赫玛尼诺夫",
+        "Sergei Rachmaninoff"
+      ],
+      "title": [
+        "c 小调第二钢琴协奏曲",
+        "Piano Concerto No. 2 in C Minor"
+      ],
+      "code": "Op. 18",
+      "spine": [
+        "第二钢琴协奏曲",
+        "Piano Concerto 2"
+      ],
+      "paras": [
+        [
+          "钢琴独自奏出一连串渐强的和弦，低音像钟声一样反复落下。第一主题到来时，独奏者转而用快速的分解和弦为乐队伴奏。",
+          "The piano opens alone with chords of mounting intensity, each answered by a bell-like bass note. When the first subject arrives, the soloist accompanies the orchestra in rapid broken chords."
+        ],
+        [
+          "先跟弦乐唱出宽广的第一句，再听钢琴在它下面往返的路线。把两条线放在一起，找找它们先后到达最高点的位置。",
+          "Sing the broad opening phrase with the strings, then follow the piano as it sweeps beneath them. Listen to both lines together. Which one reaches its crest first?"
+        ]
+      ],
+      "ref": [
+        "印第安纳波利斯交响乐团导赏",
+        "Indianapolis Symphony notes",
+        "https://www.indianapolissymphony.org/backstage/program-notes/rachmaninoff-concerto-no-2-in-c-minor/"
+      ]
+    },
+    {
+      "id": "mahlerfive",
+      "era": 5,
+      "date": 1902,
+      "year": [
+        "1902 年",
+        "1902"
+      ],
+      "cn": "马勒",
+      "surname": "Mahler",
+      "composer": [
+        "马勒",
+        "Gustav Mahler"
+      ],
+      "title": [
+        "第五交响曲",
+        "Symphony No. 5"
+      ],
+      "code": "",
+      "spine": [
+        "第五交响曲",
+        "Symphony No. 5"
+      ],
+      "paras": [
+        [
+          "小号独自吹出葬礼进行曲的号角。到了第四乐章《小柔板》，庞大的管弦乐队只留下弦乐和竖琴，声音忽然靠得很近。",
+          "A lone trumpet calls the funeral march into being. In the fourth movement, the Adagietto, that vast orchestra dwindles to strings and harp, and the sound feels suddenly intimate."
+        ],
+        [
+          "听《小柔板》开头的长音。小提琴有时还停在原处，竖琴与低音已经换了和声。旋律随后是向上走，还是向下解决？",
+          "Listen to the long notes at the start of the Adagietto. Sometimes the violins hold still as the harp and bass change the harmony. Does the tune then rise or resolve downwards?"
+        ]
+      ],
+      "ref": [
+        "柏林爱乐导赏",
+        "Berlin Philharmonic notes",
+        "https://www.berliner-philharmoniker.de/en/programme-notes/gustav-mahler-symphony-no-5/"
+      ]
+    },
+    {
+      "id": "lamer",
+      "era": 5,
+      "date": 1905,
+      "year": [
+        "1905 年",
+        "1905"
+      ],
+      "cn": "德彪西",
+      "surname": "Debussy",
+      "composer": [
+        "德彪西",
+        "Claude Debussy"
+      ],
+      "title": [
+        "交响素描《大海》",
+        "La mer"
+      ],
+      "code": "L. 109",
+      "spine": [
+        "大海交响素描",
+        "La mer"
+      ],
+      "paras": [
+        [
+          "三幅交响素描的中间一幅叫《波浪的游戏》。颤音、同音反复和急速的音阶轮番浮现，短小的音型在各声部之间穿梭。",
+          "The middle of these three symphonic sketches is called Play of the Waves. Trills, repeated notes and rapid scales take turns surfacing as small figures dart from part to part."
+        ],
+        [
+          "挑一串向上冲的音符，只听它从哪件乐器开始，又交到谁手里。再听一遍，把注意力放在这串快音下面延伸的长音上。",
+          "Choose one upward rush of notes. Which instrument starts it and who takes it over? On a second hearing, follow the sustained sounds that stretch beneath that flurry."
+        ]
+      ],
+      "ref": [
+        "柏林爱乐导赏",
+        "Berlin Philharmonic notes",
+        "https://www.berliner-philharmoniker.de/en/programme-notes/claude-debussy-la-mer/"
+      ]
+    },
+    {
+      "id": "ritespring",
+      "era": 5,
+      "date": 1913,
+      "year": [
+        "1913 年",
+        "1913"
+      ],
+      "cn": "斯特拉文斯基",
+      "surname": "Stravinsky",
+      "composer": [
+        "斯特拉文斯基",
+        "Igor Stravinsky"
+      ],
+      "title": [
+        "芭蕾舞剧《春之祭》",
+        "The Rite of Spring"
+      ],
+      "code": "",
+      "spine": [
+        "舞剧春之祭",
+        "Rite of Spring"
+      ],
+      "paras": [
+        [
+          "巴松管在罕见的高音区吹出一首立陶宛民歌。几件木管陆续加入，各自坚持不同的短句，独奏的轮廓渐渐隐入合奏。",
+          "A bassoon plays a Lithuanian folk tune unusually high in its range. Other woodwinds enter with short phrases of their own until the opening solo recedes into the ensemble."
+        ],
+        [
+          "到《春之预兆》，用手轻拍弦乐连续不断的和弦，每逢重音就换手。底下的脉搏这么稳定，为什么总猜不中下一记重音？",
+          "In the Augurs of Spring, tap the repeated string chords, changing hands at every accent. With such a steady underlying pulse, why is the next accent so hard to predict?"
+        ]
+      ],
+      "ref": [
+        "柏林爱乐导赏",
+        "Berlin Philharmonic notes",
+        "https://www.berliner-philharmoniker.de/en/programme-notes/igor-stravinsky-le-sacre-du-printemps-ballet/"
+      ]
+    },
+    {
+      "id": "classicalsymph",
+      "era": 5,
+      "date": 1917,
+      "year": [
+        "1917 年",
+        "1917"
+      ],
+      "cn": "普罗科菲耶夫",
+      "surname": "Prokofiev",
+      "composer": [
+        "普罗科菲耶夫",
+        "Sergei Prokofiev"
+      ],
+      "title": [
+        "D 大调第一交响曲《古典》",
+        "Symphony No. 1, Classical"
+      ],
+      "code": "Op. 25",
+      "spine": [
+        "古典交响曲",
+        "Classical"
+      ],
+      "paras": [
+        [
+          "第一乐章的开场和弦干净利落，弦乐飞快地往上窜。短句听来方整，和声却常常一步拐到意料之外的调上。",
+          "A crisp chord launches the first movement and the strings shoot upwards. The phrases sit in neat pairs, but a single harmonic sidestep can land them in an unexpected key."
+        ],
+        [
+          "第三乐章换成加沃特舞曲。跟着低音走几步，听上方旋律怎样忽然跳开，又在句尾落回稳稳的拍子上。",
+          "The third movement is a gavotte. Follow the steps in the bass and listen to the tune above it leap away, then settle firmly on the beat at the end of a phrase."
+        ]
+      ],
+      "ref": [
+        "布西与霍克斯作品解说",
+        "Boosey & Hawkes notes",
+        "https://www.boosey.com/pages/Opera/catalogue/cat_detail?musicid=4801"
+      ]
+    },
+    {
+      "id": "rhapsodyblue",
+      "era": 5,
+      "date": 1924,
+      "year": [
+        "1924 年",
+        "1924"
+      ],
+      "cn": "格什温",
+      "surname": "Gershwin",
+      "composer": [
+        "格什温",
+        "George Gershwin"
+      ],
+      "title": [
+        "蓝色狂想曲",
+        "Rhapsody in Blue"
+      ],
+      "code": "",
+      "spine": [
+        "蓝色狂想曲",
+        "Rhapsody in Blue"
+      ],
+      "paras": [
+        [
+          "单簧管从低音区的一串颤音起步，接着向上滑进第一句主题。音阶的颗粒一点点融在一起，像人声拖着长腔。",
+          "A clarinet trill low in the instrument’s range slides up into the first tune. The individual steps of the scale melt into a sweep that sounds almost like a singer drawing out a syllable."
+        ],
+        [
+          "等钢琴接过熟悉的乐句，比较它怎样处理原来的滑音。琴键之间没有连续的音高，演奏者靠什么让旋律有说话的口气？",
+          "When the piano takes up a familiar phrase, compare its approach to the clarinet slide. A piano has fixed pitches. How does the player still make the line sound like speech?"
+        ]
+      ],
+      "ref": [
+        "博兹曼交响乐团导赏",
+        "Bozeman Symphony notes",
+        "https://www.bozemansymphony.org/program-notes/rhapsody-in-blue-west-side-story"
+      ]
+    },
+    {
+      "id": "priceone",
+      "era": 5,
+      "date": 1932,
+      "year": [
+        "1932 年",
+        "1932"
+      ],
+      "cn": "普赖斯",
+      "surname": "Price",
+      "composer": [
+        "弗洛伦斯·普赖斯",
+        "Florence Price"
+      ],
+      "title": [
+        "e 小调第一交响曲",
+        "Symphony No. 1 in E Minor"
+      ],
+      "code": "",
+      "spine": [
+        "第一交响曲",
+        "Symphony No. 1"
+      ],
+      "paras": [
+        [
+          "第三乐章是一支朱巴舞曲。普赖斯把非裔美国舞蹈的切分节奏放进交响曲，旋律的重音常常从两拍之间抢先冒出来。",
+          "The third movement is a Juba dance. Price brings the syncopations of an African American dance tradition into the symphony, letting melodic accents spring up between beats."
+        ],
+        [
+          "一只手保持均匀的拍子，另一只手敲旋律里最突出的几个音。两手偶尔碰在一起时，听乐队里哪件乐器正在领舞。",
+          "Keep a steady beat with one hand and tap the most prominent notes of the tune with the other. When your hands coincide, which instrument is leading the dance?"
+        ]
+      ],
+      "ref": [
+        "美国交响乐团导赏",
+        "American Symphony Orchestra notes",
+        "https://americansymphony.org/concert-notes/symphony-no-1-in-e-minor/"
+      ]
+    },
+    {
+      "id": "bartokstrings",
+      "era": 5,
+      "date": 1936,
+      "year": [
+        "1936 年",
+        "1936"
+      ],
+      "cn": "巴托克",
+      "surname": "Bartók",
+      "composer": [
+        "巴托克",
+        "Béla Bartók"
+      ],
+      "title": [
+        "弦乐、打击乐与钢片琴音乐",
+        "Music for Strings, Percussion and Celesta"
+      ],
+      "code": "Sz. 106",
+      "spine": [
+        "弦乐与打击乐",
+        "Strings & Drums"
+      ],
+      "paras": [
+        [
+          "两组弦乐分坐在舞台两侧，打击乐器居中。第一乐章从中提琴的赋格主题开始，声部每次进入都把音域再撑开一些。",
+          "Two string orchestras sit on either side of the percussion. The first movement opens with a fugue subject in the violas. Each new entry stretches the span of the music a little further."
+        ],
+        [
+          "第三乐章一开始，木琴在同一个音上越敲越快，又慢下来。只听两次敲击之间的空隙，试着画出一条疏密变化的线。",
+          "At the start of the third movement the xylophone repeats a single pitch, speeding up and slowing down. Listen to the gaps between strokes and draw their changing distance."
+        ]
+      ],
+      "ref": [
+        "洛杉矶爱乐导赏",
+        "Los Angeles Philharmonic notes",
+        "https://www.laphil.com/works/music-for-strings-percussion-and-celesta"
+      ]
+    },
+    {
+      "id": "shostafive",
+      "era": 5,
+      "date": 1937,
+      "year": [
+        "1937 年",
+        "1937"
+      ],
+      "cn": "肖斯塔科维奇",
+      "surname": "Shostakovich",
+      "composer": [
+        "肖斯塔科维奇",
+        "Dmitri Shostakovich"
+      ],
+      "title": [
+        "d 小调第五交响曲",
+        "Symphony No. 5 in D Minor"
+      ],
+      "code": "Op. 47",
+      "spine": [
+        "第五交响曲",
+        "Symphony No. 5"
+      ],
+      "paras": [
+        [
+          "第三乐章《广板》让铜管全程休息，却把小提琴分成三组。旋律在相近的音区里彼此错开，弦乐的和声因而格外细密。",
+          "The brass sit out the entire Largo, while the violins divide into three sections. Their lines overlap in neighbouring registers, giving the string harmony an unusually fine weave."
+        ],
+        [
+          "听木管独奏从弦乐里浮出来的瞬间。把注意力留给独奏后面的长音，留意和声何时改变，再听独奏者在哪里换气。",
+          "Catch the moment a solo woodwind emerges from the strings. Stay with the long notes behind it. When does the harmony turn, and where does the soloist breathe?"
+        ]
+      ],
+      "ref": [
+        "明尼苏达管弦乐团导赏",
+        "Minnesota Orchestra notes",
+        "https://res.cloudinary.com/minnesota-orchestral/image/upload/v1695020998/Uploads/PDF/Program-Notes/2023-24/010_Sept-Oct_2023_Valcuha_Conducts_Shostakovich_Symphony_No_5.pdf#page=5"
+      ]
+    },
+    {
+      "id": "endoftime",
+      "era": 5,
+      "date": 1941,
+      "year": [
+        "1941 年首演",
+        "Premièred in 1941"
+      ],
+      "cn": "梅西安",
+      "surname": "Messiaen",
+      "composer": [
+        "梅西安",
+        "Olivier Messiaen"
+      ],
+      "title": [
+        "时间终结四重奏",
+        "Quartet for the End of Time"
+      ],
+      "code": "",
+      "spine": [
+        "时间终结四重奏",
+        "End of Time"
+      ],
+      "paras": [
+        [
+          "全曲八个乐章，单簧管、小提琴、大提琴和钢琴时聚时散。第三乐章《鸟的深渊》只留单簧管独自面对漫长的寂静。",
+          "Across eight movements, clarinet, violin, cello and piano gather and disperse. In the third, Abyss of the Birds, a lone clarinet faces long stretches of silence."
+        ],
+        [
+          "把一声渐强的长音与紧接着的鸟鸣式短句并排听。前者只改变音量就能制造紧张，后者又怎样让时间突然走快了？",
+          "Set a long swelling note beside one of the birdlike flourishes. A change in volume alone builds tension in the sustained sound. What makes time seem to speed up in the flourish?"
+        ]
+      ],
+      "ref": [
+        "林肯中心室内乐协会",
+        "Chamber Music Society of Lincoln Center",
+        "https://www.chambermusicsociety.org/about-the-music/compositions/messiaen-quartet-for-the-end-of-time"
+      ]
+    },
+    {
+      "id": "youngguide",
+      "era": 5,
+      "date": 1946,
+      "year": [
+        "1946 年",
+        "1946"
+      ],
+      "cn": "布里顿",
+      "surname": "Britten",
+      "composer": [
+        "布里顿",
+        "Benjamin Britten"
+      ],
+      "title": [
+        "青少年管弦乐队指南",
+        "The Young Person’s Guide to the Orchestra"
+      ],
+      "code": "Op. 34",
+      "spine": [
+        "管弦乐队指南",
+        "Orchestra Guide"
+      ],
+      "paras": [
+        [
+          "布里顿借来普赛尔戏剧配乐中的一支舞曲。全乐队奏过主题，各组乐器轮流接手，随后每件乐器都有了自己的变奏。",
+          "Britten borrows a dance from Purcell’s theatre music. Once the full orchestra has stated it, the sections take turns, followed by variations for individual instruments."
+        ],
+        [
+          "在末尾的赋格里追踪短笛带出的新主题。铜管重新吹起普赛尔的旋律时，试着同时听清两条速度感截然不同的线。",
+          "Follow the piccolo’s new theme through the closing fugue. When the brass bring back Purcell’s tune, try to hear both lines at once, each with its own sense of pace."
+        ]
+      ],
+      "ref": [
+        "布西与霍克斯作品解说",
+        "Boosey & Hawkes notes",
+        "https://www.boosey.com/pages/cr/catalogue/cat_detail?=&langid=1&musicid=6319"
+      ]
+    },
+    {
+      "id": "atmospheres",
+      "era": 5,
+      "date": 1961,
+      "year": [
+        "1961 年",
+        "1961"
+      ],
+      "cn": "利盖蒂",
+      "surname": "Ligeti",
+      "composer": [
+        "利盖蒂",
+        "György Ligeti"
+      ],
+      "title": [
+        "管弦乐曲《大气层》",
+        "Atmosphères"
+      ],
+      "code": "",
+      "spine": [
+        "管弦乐大气层",
+        "Atmosphères"
+      ],
+      "paras": [
+        [
+          "有一段弦乐卡农，小提琴往下行，中提琴和大提琴却向上走。几十条旋律挤在一起，耳朵很难把它们一条条分开。",
+          "In one string canon the violins descend as the violas and cellos climb. With dozens of lines moving so close together, it becomes almost impossible to separate them by ear."
+        ],
+        [
+          "试着只追踪这片声音的上缘，再单独听一次下缘。两端彼此靠近时，音域收窄了，声音的密度和明暗又怎样变化？",
+          "Follow just the upper edge of the sound, then its lower edge. As they move together and the range contracts, what happens to the density and brightness of the sound?"
+        ]
+      ],
+      "ref": [
+        "美国交响乐团导赏",
+        "American Symphony Orchestra notes",
+        "https://americansymphony.org/concert-notes/atmosphres-1961/"
+      ]
+    },
+    {
+      "id": "differenttrains",
+      "era": 5,
+      "date": 1988,
+      "year": [
+        "1988 年",
+        "1988"
+      ],
+      "cn": "赖希",
+      "surname": "Reich",
+      "composer": [
+        "史蒂夫·赖希",
+        "Steve Reich"
+      ],
+      "title": [
+        "不同的火车",
+        "Different Trains"
+      ],
+      "code": "",
+      "spine": [
+        "不同的火车",
+        "Different Trains"
+      ],
+      "paras": [
+        [
+          "弦乐四重奏和预录音轨一起演奏。赖希把口述录音中人物说话的音高和节奏记下来，让弦乐器贴着原声奏出旋律。",
+          "A string quartet plays alongside a recorded track. Reich transcribes the pitches and rhythms of recorded speech, then has the strings play the resulting melodies with the voices."
+        ],
+        [
+          "选一句反复出现的话，先听人声在哪个字上扬，再听弦乐怎样接过这个音调。人声停下以后，你还能听出原来的词吗？",
+          "Choose a phrase that recurs. Notice the syllable on which the voice rises and hear the strings pick up that inflection. Can you still hear the words once the voice falls silent?"
+        ]
+      ],
+      "ref": [
+        "作曲家自述",
+        "Composer’s notes",
+        "https://stevereich.com/composition/different-trains/"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "01",
+      "era": 0,
+      "title": [
+        "格里高利圣咏的旋律与诗节",
+        "Melody and Verse in Gregorian Chant"
+      ],
+      "short": [
+        "格里高利圣咏",
+        "Gregorian chant"
+      ],
+      "slides": [
+        [
+          [
+            "许多人，一条旋律",
+            "Many voices, one melody"
+          ],
+          [
+            "一群人同唱一支圣咏，听起来依然只有一条旋律。听《造物圣神，请降临》第一节，试着分辨一个音节上能唱出几个音。",
+            "When a whole group sings a chant in unison, you can still follow a single tune. Listen to the first verse of Veni Creator Spiritus. How many notes can fit on one syllable?"
+          ]
+        ],
+        [
+          [
+            "落在哪里",
+            "Where the voice rests"
+          ],
+          [
+            "开头的旋律在 G 和 A 之间徘徊，忽然从 G 跳到 C。第一句停在 C，第二句循着相近的路线往上走，又比上回多走了一步。",
+            "The tune turns around G and A, then leaps from G to C. The first phrase rests on C. The second takes a similar path but climbs one step further."
+          ]
+        ],
+        [
+          [
+            "给第二节换词",
+            "A new verse"
+          ],
+          [
+            "读一遍第二节开头，再试着把它填进第一节的曲调。在哪些地方，你需要把一个元音唱得稍长一些，才能等到下一个音节？",
+            "Speak the beginning of the second verse. Now fit its words to the first verse’s tune. Where do you need to sustain a vowel over several notes before moving on?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "圣咏谱与拉丁文歌词",
+          "Chant and Latin text",
+          "https://media.churchmusicassociation.org/pdf/venicreator.pdf"
+        ]
+      ],
+      "phase": 0,
+      "old": "01"
+    },
+    {
+      "id": "02",
+      "era": 0,
+      "phase": 0,
+      "title": [
+        "没有谱线的年代，怎样记下圣咏",
+        "Writing Chant Before the Staff"
+      ],
+      "short": [
+        "纽姆记谱",
+        "Neumes"
+      ],
+      "slides": [
+        [
+          [
+            "抄谱人的笔迹",
+            "The scribe’s pen"
+          ],
+          [
+            "十世纪的一些圣咏抄本里，拉丁文上方散落着细小的点和弯钩。这些记号叫作纽姆，能帮熟悉曲调的歌者回忆旋律。",
+            "In some tenth-century chant books, dots and curved strokes sit above the Latin words. Singers who knew the tune used these signs, called neumes, to recall it."
+          ]
+        ],
+        [
+          [
+            "能看出多少",
+            "How much can you tell?"
+          ],
+          [
+            "挑一页没有谱线的圣咏，看同一个音节上方连写的记号。你也许看得出旋律先升后降，却很难确定它究竟升了几度。",
+            "Find a chant written without staff lines. Look at the marks joined above one syllable. You may see a rise followed by a fall. How far the voice rises is harder to tell."
+          ]
+        ],
+        [
+          [
+            "把曲调交给同伴",
+            "Pass the tune on"
+          ],
+          [
+            "选一句熟悉的歌，在歌词上方用短线标出音高变化。请同伴只看这些线试唱。哪些地方需要你开口示范？",
+            "Choose a familiar song. Draw short strokes above its words to trace the pitch. Ask a partner to sing from your marks. Where do they need you to demonstrate?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "美国国会图书馆圣咏抄本",
+          "Library of Congress chant manuscripts",
+          "https://www.loc.gov/collections/tenth-to-sixteenth-century-liturgical-chants/about-this-collection/"
+        ]
+      ],
+      "old": "19"
+    },
+    {
+      "id": "03",
+      "era": 0,
+      "title": [
+        "巴黎圣母院的四声部奥尔加农",
+        "Four-Part Organum at Notre Dame"
+      ],
+      "short": [
+        "巴黎圣母院复调",
+        "Notre Dame"
+      ],
+      "slides": [
+        [
+          [
+            "把圣咏的一个音拉长",
+            "Stretching a chant note"
+          ],
+          [
+            "约在公元 1200 年，佩罗坦把《众人皆见》开头的圣咏交给最低声部。每个音都拉得很长，另外三个声部便有了各自展开的时间。",
+            "Around 1200, Pérotin placed the opening chant of Viderunt omnes in the lowest part. Each note lasts long enough for three independent lines to unfold above it."
+          ]
+        ],
+        [
+          [
+            "第一个音节有多长",
+            "How long is one syllable?"
+          ],
+          [
+            "合唱刚开始就能听到上方几条旋律反复转折。留意歌者的口形，直到低声部换音，他们才从开头的 Vi 唱到下一个音节 de。",
+            "The upper lines turn back on themselves several times. Watch the singers’ mouths. They stay on the first syllable, Vi, until the low part changes pitch and they move to de."
+          ]
+        ],
+        [
+          [
+            "沿着低声部画线",
+            "Draw the lowest part"
+          ],
+          [
+            "听第一句，用笔在纸上画横线，低声部每换一个音就换一行。再听一次，在最长的线上标出高声部几次明显的停顿。",
+            "Draw a line as you listen. Start a new line each time the lowest part changes pitch. On a second hearing, mark the pauses in the upper voices along your longest line."
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "麻省理工学院聆听课",
+          "MIT listening seminar",
+          "https://ocw.mit.edu/courses/21m-011-introduction-to-western-music-fall-2024/pages/week-2-recitation-2a-listening-reading-goetjen/"
+        ]
+      ],
+      "phase": 1,
+      "old": "02"
+    },
+    {
+      "id": "04",
+      "era": 0,
+      "phase": 1,
+      "title": [
+        "希尔德加德《美德剧》中的歌与白",
+        "Song and Speech in Hildegard’s Ordo Virtutum"
+      ],
+      "short": [
+        "美德剧的歌声",
+        "Ordo Virtutum"
+      ],
+      "slides": [
+        [
+          [
+            "谁在台上唱歌",
+            "Who sings on stage?"
+          ],
+          [
+            "十二世纪，宾根的希尔德加德写下《美德剧》。剧中的灵魂遇到一群以美德命名的角色，她们轮番开口劝说。",
+            "In the twelfth century, Hildegard of Bingen wrote Ordo Virtutum. The Soul meets a group of characters named for the Virtues. Each in turn offers counsel."
+          ]
+        ],
+        [
+          [
+            "魔鬼的声音",
+            "The Devil’s voice"
+          ],
+          [
+            "当魔鬼插话，连绵的歌声突然转成了喊白。听听美德们再次唱起来时，谁先开口，谁在独唱之后加入？",
+            "When the Devil interrupts, the flowing song gives way to a shouted speech. As the Virtues sing again, listen for the first voice and for the others joining it."
+          ]
+        ],
+        [
+          [
+            "试着换一种说法",
+            "Try another delivery"
+          ],
+          [
+            "挑出剧中一句劝告，先说出来，再拖长重读音节唱一遍。同一句话，哪些字变得更有分量？听者的感受有何不同？",
+            "Choose a line of advice. Speak it, then sing it, stretching the stressed syllables. Which words carry more weight? Ask a listener how the two versions differ."
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "北爱荷华大学演出节目册",
+          "University of Northern Iowa programme",
+          "https://music.uni.edu/sites/default/files/inline-uploads/concert-programs/ordo_program.pdf#page=2"
+        ]
+      ],
+      "old": "20"
+    },
+    {
+      "id": "05",
+      "era": 0,
+      "phase": 2,
+      "title": [
+        "马肖《圣母弥撒》中的等节奏",
+        "Isorhythm in Machaut’s Messe de Nostre Dame"
+      ],
+      "short": [
+        "马肖的弥撒",
+        "Machaut"
+      ],
+      "slides": [
+        [
+          [
+            "四条声部里的旧曲",
+            "An older tune in four parts"
+          ],
+          [
+            "十四世纪的马肖为《圣母弥撒》写下四声部音乐。在《垂怜经》里，原有的圣咏旋律交给了固定歌调声部。",
+            "Machaut wrote his Messe de Nostre Dame in four parts in the fourteenth century. In its Kyrie, the tenor carries an existing chant melody."
+          ]
+        ],
+        [
+          [
+            "节奏先回来了",
+            "A rhythm returns"
+          ],
+          [
+            "听《垂怜经》开头，跟住下方缓慢行进的长音。换了音高以后，先前那组长短关系又响了一次，这就是等节奏写法。",
+            "Follow the slow notes under the opening of the Kyrie. A sequence of note lengths comes back, now with different pitches. This repeating rhythm is a feature of isorhythm."
+          ]
+        ],
+        [
+          [
+            "把音高放到一边",
+            "Leave out the pitches"
+          ],
+          [
+            "找到谱上的 Tenor 一行，敲出最初几个音的时值。接着往下读，从哪一个音起，可以重复刚才敲过的节奏？",
+            "Find the line marked Tenor and tap the durations of its first few notes. Read on. At which note could you start tapping the same sequence again?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "马肖弥撒聆听练习",
+          "Machaut listening exercise",
+          "https://elisendafabregas.com/wp-content/uploads/2015/09/ACM-TEXTBOOK-excerpt.pdf#page=8"
+        ]
+      ],
+      "old": "21"
+    },
+    {
+      "id": "06",
+      "era": 0,
+      "phase": 2,
+      "title": [
+        "兰迪尼《春天来了》的双声部歌唱",
+        "Two Voices in Landini’s Ecco la primavera"
+      ],
+      "short": [
+        "兰迪尼的春天",
+        "Landini"
+      ],
+      "slides": [
+        [
+          [
+            "一支意大利春歌",
+            "An Italian spring song"
+          ],
+          [
+            "十四世纪的意大利诗人和作曲家常用巴拉塔这种带叠句的体裁。兰迪尼的《春天来了》只用了两个声部。",
+            "Fourteenth-century Italian poets and composers often used the ballata, a form with a refrain. Landini wrote Ecco la primavera for just two voices."
+          ]
+        ],
+        [
+          [
+            "两个声部的脚步",
+            "Two voices in motion"
+          ],
+          [
+            "开头两个声部一起唱出春天到来的消息。遇到一个声部拖长了音，留意另一个声部趁这段时间唱了几个音。",
+            "Both parts announce the arrival of spring together. When one voice holds a note, count how many notes the other fits into the same span."
+          ]
+        ],
+        [
+          [
+            "熟悉的曲调换了词",
+            "New words to an old tune"
+          ],
+          [
+            "把乐谱开头并排印着的两行歌词分别唱一遍。哪一个词正好落在乐句最长的音上？换词以后，这一处的语气变了吗？",
+            "Sing the opening tune twice, once to each line of text printed beneath it. Which word falls on the longest note each time? How does that change the inflection?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "《春天来了》双声部乐谱",
+          "Ecco la primavera score",
+          "https://s9.imslp.org/files/imglnks/usimg/c/c6/IMSLP130939-WIMA.6e24-Landini_Primavera.pdf#page=1"
+        ]
+      ],
+      "old": "22"
+    },
+    {
+      "id": "07",
+      "era": 1,
+      "phase": 0,
+      "title": [
+        "杜费为佛罗伦萨大教堂写的经文歌",
+        "Du Fay’s Motet for Florence Cathedral"
+      ],
+      "short": [
+        "杜费的经文歌",
+        "Du Fay"
+      ],
+      "slides": [
+        [
+          [
+            "献堂礼上的音乐",
+            "Music for a dedication"
+          ],
+          [
+            "1436 年，佛罗伦萨圣母百花大教堂举行献堂礼。杜费为此写下四声部经文歌《近日玫瑰花开》。",
+            "Florence Cathedral was dedicated in 1436. For the occasion, Guillaume Du Fay wrote Nuper rosarum flores, a motet for four voices."
+          ]
+        ],
+        [
+          [
+            "两人唱到四人唱",
+            "From two parts to four"
+          ],
+          [
+            "开头先由两个高声部交织歌唱。等到下方两条声部加入，注意听长音如何把原先轻巧的二重唱衬得厚重起来。",
+            "Two upper parts weave around each other at first. Listen for the two lower parts joining them. Their long notes give the light duet a new weight."
+          ]
+        ],
+        [
+          [
+            "四段音乐有多长",
+            "Time the sections"
+          ],
+          [
+            "全曲四段的时长比例为六比四比二比三。听录音，记下每段起点，最短的一段和最长的一段相差多少秒？",
+            "The four sections have a proportional length of six to four to two to three. Time their beginnings in a recording. How many seconds separate the longest and shortest durations?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "伦敦大学学院室内乐社刊",
+          "UCL Chamber Music Club notes",
+          "https://www.ucl.ac.uk/chamber-music/sites/chamber_music/files/ucl_cmc_newsletter_no5.pdf#page=29"
+        ]
+      ],
+      "old": "23"
+    },
+    {
+      "id": "08",
+      "era": 1,
+      "phase": 0,
+      "title": [
+        "班舒瓦的三声部法语回旋歌",
+        "Binchois and the Three-Part Rondeau"
+      ],
+      "short": [
+        "班舒瓦回旋歌",
+        "Binchois"
+      ],
+      "slides": [
+        [
+          [
+            "情诗里的叠句",
+            "A refrain in a love poem"
+          ],
+          [
+            "十五世纪的勃艮第宫廷流行法语尚松。班舒瓦在《愈来愈深》中采用回旋歌形式，开头的诗句在歌中几次重现。",
+            "French chansons flourished at the fifteenth-century Burgundian court. Binchois chose the rondeau for De plus en plus. Its opening words return several times."
+          ]
+        ],
+        [
+          [
+            "最上方的曲调",
+            "The upper line"
+          ],
+          [
+            "读谱时先看最上方的声部。把它唱到第一次明显停顿，再听下面两条声部。哪一条还在移动，哪一条已经停稳？",
+            "Read the upper part first. Sing up to its first clear pause, then turn to the lower parts. Which one is still moving and which has settled?"
+          ]
+        ],
+        [
+          [
+            "只有半句回来了",
+            "A partial return"
+          ],
+          [
+            "在歌词里圈出每一处 De plus en plus，接着读下去。哪一次只重复了部分叠句？末尾又补回了哪些词？",
+            "Circle each appearance of De plus en plus and read on. Where does only part of the refrain return? Which words are restored at the end?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "圣塞西莉亚出版社歌谱与译文",
+          "St Cecilia Press score and translation",
+          "https://stcpress.org/pieces/de_plus_en_plus"
+        ]
+      ],
+      "old": "24"
+    },
+    {
+      "id": "09",
+      "era": 1,
+      "title": [
+        "若斯坎的经文歌与模仿写作",
+        "Imitation in Josquin’s Motets"
+      ],
+      "short": [
+        "若斯坎的经文歌",
+        "Josquin"
+      ],
+      "slides": [
+        [
+          [
+            "从一句问候开始",
+            "A greeting"
+          ],
+          [
+            "文艺复兴时期的经文歌里，几个声部常常错开时间唱同一段歌词。记住第一个声部的起音，就有机会在稍低的音区认出它的回声。",
+            "In a Renaissance motet, voices often begin the same words at different times. Remember how the first voice sets off. You may recognise its echo in a lower register."
+          ]
+        ],
+        [
+          [
+            "四声部依次进入",
+            "Four entrances"
+          ],
+          [
+            "若斯坎的《万福玛利亚》开头，最高声部先唱，另外三个声部由高到低接过这句问候。越往下听，最先进入的那条旋律就越难追踪。",
+            "At the start of Josquin’s Ave Maria … virgo serena, the highest voice sings first. The other three take up the greeting in descending order. Try to keep the first line in your ear as they enter."
+          ]
+        ],
+        [
+          [
+            "谁先唱完",
+            "Who finishes first?"
+          ],
+          [
+            "在纸上画四行，每听见一次 Ave 就在相应的一行落笔。哪两个声部重叠得最久？听到结尾的祈祷时，四个人的吐字又有什么变化？",
+            "Draw four rows and mark each Ave in the row for its voice. Which two voices overlap longest? Listen to the closing prayer. How closely do the four singers now pronounce their words together?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "北佐治亚大学聆听指南",
+          "University of North Georgia listening guide",
+          "https://ung.edu/university-press/_uploads/files/Understanding_Music-Past_and_Present.pdf#page=65"
+        ]
+      ],
+      "phase": 1,
+      "old": "03"
+    },
+    {
+      "id": "10",
+      "era": 1,
+      "phase": 1,
+      "title": [
+        "雅内坎《鸟之歌》中的拟声写作",
+        "Bird Calls in Janequin’s Le Chant des oiseaux"
+      ],
+      "short": [
+        "鸟之歌的拟声",
+        "Birdsong"
+      ],
+      "slides": [
+        [
+          [
+            "从歌词唱到鸟鸣",
+            "From words to birdsong"
+          ],
+          [
+            "十六世纪法国作曲家雅内坎在《鸟之歌》里，让歌者一面唱着唤人起床的法语诗句，一面模仿林间的鸟叫。",
+            "In his sixteenth-century chanson Le Chant des oiseaux, Clément Janequin mixes French verses calling on sleepers to wake with imitations of birds in the woods."
+          ]
+        ],
+        [
+          [
+            "听见一只布谷鸟",
+            "A cuckoo calls"
+          ],
+          [
+            "唱到布谷鸟，反复的两个音节格外好认。先在一条声部里找到这声啼叫，再听别的声部从什么地方插进来。",
+            "The cuckoo’s two repeated syllables are easy to recognise. Pick out the call in one voice and listen for the moment when a different voice cuts in."
+          ]
+        ],
+        [
+          [
+            "排一段林间合唱",
+            "Make a woodland chorus"
+          ],
+          [
+            "两人一组，各选一个鸟叫声。先轮流唱，再让第二个人稍早进入。哪一种安排能让人同时听清两种鸟鸣？",
+            "Work in pairs and choose a bird call each. Take turns at first, then let the second call enter a little earlier. Which arrangement keeps both calls distinct?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "普瓦捷学区聆听指南",
+          "Poitiers listening guide",
+          "https://ww2.ac-poitiers.fr/dsden16-pedagogie/IMG/pdf/Janequin-_Le_chant_des_oiseaux.pdf#page=1"
+        ]
+      ],
+      "old": "25"
+    },
+    {
+      "id": "11",
+      "era": 1,
+      "phase": 2,
+      "title": [
+        "道兰《流吧，我的泪》中的下行音型",
+        "The Falling Figure in Dowland’s Flow, My Tears"
+      ],
+      "short": [
+        "道兰的泪歌",
+        "Dowland"
+      ],
+      "slides": [
+        [
+          [
+            "歌声和鲁特琴",
+            "Voice and lute"
+          ],
+          [
+            "1600 年，道兰的第二册歌曲集出版。《流吧，我的泪》收在其中，歌声与鲁特琴一起诉说离开光明的悲伤。",
+            "John Dowland published his second book of songs in 1600. In Flow, My Tears, voice and lute tell of a sorrowful retreat from the light."
+          ]
+        ],
+        [
+          [
+            "四个音的眼泪",
+            "Four falling notes"
+          ],
+          [
+            "开头的 A 唱得很长，随后两个短音把旋律带到 E。四个音顺着音阶落下来，让人听见了眼泪滑落的轨迹。",
+            "The opening A lingers. Two short notes lead down to E. In just four notes, the voice traces a descending scale as the singer asks the tears to flow."
+          ]
+        ],
+        [
+          [
+            "唱到下落，旋律往哪走",
+            "Which way does the voice go?"
+          ],
+          [
+            "找到歌词中的 fall，在谱上圈出这个词的第一个音。它比前一个音高还是低？唱到哪里，旋律才重新向下？",
+            "Find the word “fall” and circle its first note. Is it above or below the preceding pitch? At what point does the voice resume its descent?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "道兰乐谱及分析",
+          "Dowland score analysis",
+          "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Music/2013/Unit-3-33-Dowland.pdf#page=2"
+        ]
+      ],
+      "old": "26"
+    },
+    {
+      "id": "12",
+      "era": 1,
+      "phase": 2,
+      "title": [
+        "加布里埃利《弱与强奏鸣曲》的分组对答",
+        "Two Ensembles in Gabrieli’s Sonata pian e forte"
+      ],
+      "short": [
+        "弱与强奏鸣曲",
+        "Pian e forte"
+      ],
+      "slides": [
+        [
+          [
+            "八个人，分成两组",
+            "Eight players in two groups"
+          ],
+          [
+            "1597 年，威尼斯作曲家乔瓦尼·加布里埃利出版《弱与强奏鸣曲》。乐谱把八个器乐声部分成两组，每组四条。",
+            "Venetian composer Giovanni Gabrieli published Sonata pian e forte in 1597. The score divides eight instrumental parts into two groups of four."
+          ]
+        ],
+        [
+          [
+            "一组接过另一组",
+            "One group answers another"
+          ],
+          [
+            "先听第一组轻声奏出的乐句。第二组应答时，音色已经有了变化。等两组一起奏响，力度和音响厚度也随之改变。",
+            "Listen to the quiet opening phrase. When the second group answers, the tone colour changes. Once both groups play together, the sound gains weight and volume."
+          ]
+        ],
+        [
+          [
+            "画一张演奏席位图",
+            "Draw a seating plan"
+          ],
+          [
+            "在纸的两端各画四个圆点，每听到一组乐器就指向那一边。哪些地方需要双手同时指出？对照谱上的强弱记号看看。",
+            "Draw four dots at each end of a page. Point to the side you hear. Where do you need both hands? Compare those moments with the dynamics in the score."
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "北佐治亚大学聆听指南",
+          "University of North Georgia listening guide",
+          "https://www.ung.edu/university-press/_uploads/files/Understanding_Music-Past_and_Present.pdf#page=92"
+        ]
+      ],
+      "old": "27"
+    },
+    {
+      "id": "13",
+      "era": 2,
+      "phase": 0,
+      "title": [
+        "卡契尼《阿玛丽莉》中的独唱与通奏低音",
+        "Solo Voice and Continuo in Caccini’s Amarilli"
+      ],
+      "short": [
+        "卡契尼独唱曲",
+        "Caccini"
+      ],
+      "slides": [
+        [
+          [
+            "只让一个人开口",
+            "One singer"
+          ],
+          [
+            "十七世纪初，卡契尼在《新音乐》里发表了《阿玛丽莉》。独唱者唱出一封短短的情书，伴奏由通奏低音支撑。",
+            "At the start of the seventeenth century, Caccini published Amarilli, mia bella in Le nuove musiche. One singer delivers a short love letter over a continuo accompaniment."
+          ]
+        ],
+        [
+          [
+            "呼唤她的名字",
+            "Calling her name"
+          ],
+          [
+            "开头的四个音节合起来正是阿玛丽莉的名字。先按说话的习惯念一遍，再听歌者怎样把其中一个元音拉长。",
+            "The four opening syllables spell out Amarilli’s name. Speak it first, then listen to the singer stretching a vowel. Which syllable draws your ear?"
+          ]
+        ],
+        [
+          [
+            "换一件伴奏乐器",
+            "Change the accompaniment"
+          ],
+          [
+            "找一版拨弦伴奏和一版键盘伴奏，只听开头两句。歌者换气时，哪一版的低音更容易听清？两版的留白一样长吗？",
+            "Compare a plucked-string accompaniment with a keyboard version. In the first two phrases, which bass line is clearer when the singer breathes? Are the pauses equally long?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "《阿玛丽莉》乐谱",
+          "Amarilli scores",
+          "https://imslp.org/wiki/Amarilli%2C_mia_bella_%28Caccini%2C_Giulio%29"
+        ]
+      ],
+      "old": "28"
+    },
+    {
+      "id": "14",
+      "era": 2,
+      "phase": 0,
+      "title": [
+        "蒙特威尔第《奥菲欧》开场的号角",
+        "The Opening Fanfare of Monteverdi’s Orfeo"
+      ],
+      "short": [
+        "奥菲欧的号角",
+        "Orfeo"
+      ],
+      "slides": [
+        [
+          [
+            "帷幕拉开之前",
+            "Before the curtain rises"
+          ],
+          [
+            "1607 年，蒙特威尔第的歌剧《奥菲欧》在曼图亚首演。故事还没有开始，观众先听到一段由小号领奏的托卡塔。",
+            "Monteverdi’s Orfeo had its first performance in Mantua in 1607. Before the story begins, the audience hears a toccata led by trumpets."
+          ]
+        ],
+        [
+          [
+            "接连三遍",
+            "Three times through"
+          ],
+          [
+            "乐谱要求这段开场音乐演奏三遍。留意上方小号反复吹出的短音，再把耳朵移向低处，听其他声部守住哪些音。",
+            "The score calls for three statements of the opening music. Listen to the repeated short notes in the high trumpet part. Which notes do the lower players sustain?"
+          ]
+        ],
+        [
+          [
+            "从号声到人声",
+            "From brass to voice"
+          ],
+          [
+            "听到序幕中扮演音乐女神的歌者出场时，回想刚才的小号。你会用什么动作分别给这两段音乐提示起拍？试着指挥一次。",
+            "When the singer portraying Music appears in the prologue, recall the trumpets. How would you cue each entrance with your hands? Conduct both openings."
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "《十七世纪音乐杂志》专题研究",
+          "Journal of Seventeenth-Century Music",
+          "https://sscm-jscm.org/jscm-issues/volume-25-no-1/till-a-free-and-knightly-art/"
+        ]
+      ],
+      "old": "29"
+    },
+    {
+      "id": "15",
+      "era": 2,
+      "phase": 1,
+      "title": [
+        "吕利《贵人迷》的法式序曲",
+        "The French Overture in Lully’s Le Bourgeois gentilhomme"
+      ],
+      "short": [
+        "吕利的序曲",
+        "Lully"
+      ],
+      "slides": [
+        [
+          [
+            "戏剧开场的步伐",
+            "A theatrical entrance"
+          ],
+          [
+            "1670 年，莫里哀与吕利合作创作了喜剧芭蕾《贵人迷》。开场序曲里，拖长的音后面紧接着短音，步伐从容而有弹性。",
+            "Molière and Lully collaborated on the comedy-ballet Le Bourgeois gentilhomme in 1670. In the overture, short notes follow long ones, giving the opening a measured spring."
+          ]
+        ],
+        [
+          [
+            "齐奏过后的追逐",
+            "Voices in pursuit"
+          ],
+          [
+            "慢段里，弦乐常常踩着相似的节奏前行。转入快段，同一小段旋律在不同声部先后出现，原先整齐的步伐散开了。",
+            "In the slow section, the strings often share a rhythm. In the faster music, a short idea enters successively in different parts. The players move out of step."
+          ]
+        ],
+        [
+          [
+            "跟着低音走一次",
+            "Follow the bass"
+          ],
+          [
+            "重听由慢转快的地方，只用手指敲最低声部。快段开始后，等了多久才听见它接过上方的音型？",
+            "Listen again to the change of pace. Tap only the lowest part. Once the fast music begins, how long do you wait for the bass to take up the figure from above?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "《贵人迷》总谱及分谱",
+          "Le Bourgeois gentilhomme scores",
+          "https://imslp.org/wiki/Le_bourgeois_gentilhomme%2C_LWV_43_%28Lully%2C_Jean-Baptiste%29"
+        ]
+      ],
+      "old": "30"
+    },
+    {
+      "id": "16",
+      "era": 2,
+      "phase": 1,
+      "title": [
+        "珀塞尔《狄多的哀歌》中的固定低音",
+        "The Ground Bass in Purcell’s Dido’s Lament"
+      ],
+      "short": [
+        "狄多的哀歌",
+        "Dido’s Lament"
+      ],
+      "slides": [
+        [
+          [
+            "女王最后的咏叹调",
+            "The queen’s final aria"
+          ],
+          [
+            "在珀塞尔的歌剧《狄多与埃涅阿斯》里，女王临终前向侍女告别。歌声响起之前，低音乐器先奏出一段短短的旋律。",
+            "In Purcell’s Dido and Aeneas, the dying queen bids her attendant farewell. Before Dido begins her last aria, the bass instruments play a short tune alone."
+          ]
+        ],
+        [
+          [
+            "五小节一轮",
+            "A five-bar cycle"
+          ],
+          [
+            "低音沿着半音一步步下降，走完五小节，又从原处开始。它这样反复出现，女王的歌声却时常越过这五小节的边界。",
+            "The bass descends by semitones. After five bars, it begins again. Dido’s phrases often reach across the boundaries of this repeated bass pattern."
+          ]
+        ],
+        [
+          [
+            "记住我",
+            "Remember me"
+          ],
+          [
+            "听到狄多唱出 Remember me 时，继续默数低音的五小节。她在哪一个字上停得最久？这时候低音又走到了哪里？",
+            "Keep counting the five bars when Dido sings “Remember me”. On which word does she linger longest? Where is the bass in its cycle at that moment?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "马里兰大学作品分析",
+          "University of Maryland analysis",
+          "https://api.drum.lib.umd.edu/server/api/core/bitstreams/f79ec733-ce5c-4c8e-81d1-0041719cfa01/content#page=66"
+        ]
+      ],
+      "old": "31"
+    },
+    {
+      "id": "17",
+      "era": 2,
+      "title": [
+        "巴洛克时期的复调与通奏低音",
+        "Baroque Polyphony and Basso Continuo"
+      ],
+      "short": [
+        "复调与通奏低音",
+        "Basso continuo"
+      ],
+      "slides": [
+        [
+          [
+            "四个人，三个声部",
+            "Four players, three parts"
+          ],
+          [
+            "荷兰巴赫协会演奏这首三重奏鸣曲时，台上坐着四个人。两支横笛各奏一条旋律，维奥尔琴和西奥伯琴共同承担通奏低音。",
+            "Watch the Netherlands Bach Society play this trio sonata. There are four musicians on stage. Each flute has a melody of its own, while the viola da gamba and the theorbo share the continuo part."
+          ]
+        ],
+        [
+          [
+            "笛声如何交织",
+            "Following the two flutes"
+          ],
+          [
+            "第二乐章采用赋格式写法。记住开头的短句，等另一支笛子接过它，再听先前那支笛子怎样继续自己的旋律。",
+            "The second movement unfolds like a fugue. Listen for the opening phrase, then wait for the other flute to pick it up. Can you keep following the first player’s line as the second enters?"
+          ]
+        ],
+        [
+          [
+            "听辨 · 低音里的两件乐器",
+            "Listen for two sounds in the bass"
+          ],
+          [
+            "回到第一乐章。低处有一道绵长的弓弦声，也有短促的拨弦声。哪件乐器让你听清低音的走向，哪件让你听见和弦的变化？",
+            "Return to the first movement. Beneath the flutes you can hear a sustained bowed sound and the pluck of a string. Which instrument outlines the bass line? Which helps you hear the chords change?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "荷兰巴赫协会演奏及解说",
+          "Netherlands Bach Society performance",
+          "https://www.bachvereniging.nl/en/bwv/bwv-1039"
+        ],
+        [
+          "《长笛之爱》唱片解说",
+          "Flûte Passion album notes",
+          "https://nadialabrie.com/wp-content/uploads/2020/08/an28921-booklet-livret-flute-passion-bach-nadia-labrie.pdf#page=8"
+        ]
+      ],
+      "phase": 2,
+      "old": "04"
+    },
+    {
+      "id": "18",
+      "era": 2,
+      "title": [
+        "巴赫《平均律》中的前奏曲与赋格",
+        "Prelude and Fugue in Bach’s Well-Tempered Clavier"
+      ],
+      "short": [
+        "前奏曲与赋格",
+        "Prelude & Fugue"
+      ],
+      "slides": [
+        [
+          [
+            "一对曲子",
+            "A pair of pieces"
+          ],
+          [
+            "《平均律键盘曲集》第一卷里，巴赫把每首前奏曲与一首同调的赋格配在一起。翻开第一页，两首 C 大调作品各有自己的开场白。",
+            "In Book I of The Well-Tempered Clavier, Bach pairs each prelude with a fugue in the same key. The first two pieces are both in C major, but they begin in very different ways."
+          ]
+        ],
+        [
+          [
+            "每小节只弹一次",
+            "One chord per bar"
+          ],
+          [
+            "前奏曲开头四小节，右手跑了很远，最低音却始终挨得很近。把每小节收拢成一个和弦，就能听清低音从 C 到 B 再回到 C 的经过。",
+            "The right hand covers a lot of ground at the start of the prelude. The bass hardly moves. Play one chord per bar for four bars to hear it dip from C to B and return to C."
+          ]
+        ],
+        [
+          [
+            "把主题唱到底",
+            "Stay with the subject"
+          ],
+          [
+            "换到四声部赋格，先学唱开头的主题。听到另一声部提前接唱时，试着继续唱完自己的乐句。两条主题从哪个音开始重叠？",
+            "Learn to sing the opening subject of the four-part fugue. When another part comes in early, keep singing your own phrase to the end. At which note do the two statements overlap?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "荷兰巴赫协会演奏与解说",
+          "Netherlands Bach Society performance",
+          "https://www.bachvereniging.nl/en/bwv/bwv-846"
+        ]
+      ],
+      "phase": 2,
+      "old": "05"
+    },
+    {
+      "id": "19",
+      "era": 2,
+      "title": [
+        "亨德尔的萨拉班德与键盘变奏",
+        "Handel’s Sarabande and Keyboard Variations"
+      ],
+      "short": [
+        "萨拉班德舞曲",
+        "Sarabande"
+      ],
+      "slides": [
+        [
+          [
+            "第二拍的分量",
+            "The weight of beat two"
+          ],
+          [
+            "巴洛克键盘组曲保留了许多舞曲的名字。听亨德尔《d 小调组曲》里的萨拉班德，每小节慢慢数三拍，留意哪一拍让脚步稍作停留。",
+            "Baroque keyboard suites preserve the names of many dances. Count three slow beats to a bar in the Sarabande from Handel’s D minor suite. On which beat do your feet want to linger?"
+          ]
+        ],
+        [
+          [
+            "低音沉下去",
+            "The bass drops"
+          ],
+          [
+            "第一小节里，第二拍两手一起落下。听起来像是重复了第一个和弦，再把耳朵移到键盘左端，低音已经往下走了整整一个八度。",
+            "Both hands strike together on the second beat of the first bar. It sounds like the opening chord again. Listen at the low end of the keyboard and you’ll hear the bass drop a whole octave."
+          ]
+        ],
+        [
+          [
+            "在变奏中认路",
+            "Following a variation"
+          ],
+          [
+            "把主题和两次变奏的开头连起来听。选一个你最能认出的低音，每次听到它就抬手。上方的音符多起来以后，你还能在原来的位置找到它吗？",
+            "Play the starts of the theme and both variations in succession. Pick out a bass note and raise your hand whenever you hear it. Is it still in the same place when the upper part grows busier?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "亨德尔乐谱与试听",
+          "Handel score and audio",
+          "https://www.mfiles.co.uk/scores/handel-suite-in-dm-sarabande.htm"
+        ]
+      ],
+      "phase": 2,
+      "old": "06"
+    },
+    {
+      "id": "20",
+      "era": 3,
+      "phase": 0,
+      "title": [
+        "格鲁克《奥菲欧与尤丽狄茜》中的咏叹调",
+        "Gluck’s Orfeo ed Euridice and the Aria of Lament"
+      ],
+      "short": [
+        "格鲁克歌剧",
+        "Gluck"
+      ],
+      "slides": [
+        [
+          [
+            "回头的一瞬",
+            "A backward glance"
+          ],
+          [
+            "格鲁克的歌剧于 1762 年在维也纳首演。第三幕，奥菲欧忍不住回头看了爱人一眼。尤丽狄茜再度死去，接着响起一段独唱。",
+            "Gluck’s opera opened in Vienna in 1762. In Act III, Orfeo cannot resist looking back at his beloved. Euridice dies a second time, and Orfeo begins to sing."
+          ]
+        ],
+        [
+          [
+            "为何用大调写哀歌",
+            "Grieving in a major key"
+          ],
+          [
+            "《没有尤丽狄茜我怎么办》用 C 大调唱出哀痛。听奥菲欧一遍遍呼唤爱人的名字，再听那句平缓的旋律怎样回来。",
+            "In Che farò senza Euridice, Orfeo grieves in C major. Hear him call out his beloved’s name, then listen for the return of the gentle refrain."
+          ]
+        ],
+        [
+          [
+            "把三次叠句并排听",
+            "Compare three refrains"
+          ],
+          [
+            "找出叠句的三次起头，分别记下歌者怎样吸气、怎样收住第一个长音。哪一次更像发问，哪一次更像自言自语？",
+            "Find each of the three entries of the refrain. Compare the singer’s breath and the release of the first long note. Which sounds most like a question, and which like a private thought?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "《奥菲欧与尤丽狄茜》剧情与版本",
+          "Orfeo ed Euridice synopsis and versions",
+          "https://en.wikipedia.org/wiki/Orfeo_ed_Euridice"
+        ]
+      ],
+      "old": "32"
+    },
+    {
+      "id": "21",
+      "era": 3,
+      "phase": 0,
+      "title": [
+        "海顿《告别》交响曲的终乐章",
+        "The Finale of Haydn’s Farewell Symphony"
+      ],
+      "short": [
+        "告别交响曲",
+        "Farewell"
+      ],
+      "slides": [
+        [
+          [
+            "疾跑之后",
+            "After the rush"
+          ],
+          [
+            "海顿在 1772 年写下第四十五交响曲。终乐章以急板起步，正当你以为全曲要冲向终点时，乐队忽然停住，另起一段慢板。",
+            "Haydn wrote his Symphony No. 45 in 1772. Its finale races ahead in a Presto. Just as the movement seems about to end, the orchestra stops, then begins an Adagio."
+          ]
+        ],
+        [
+          [
+            "乐手陆续离席",
+            "Leaving one by one"
+          ],
+          [
+            "在这段慢板中，乐手奏完自己的声部便离席。管乐和低音弦乐陆续消失，舞台上最终只剩两把小提琴。",
+            "As the Adagio unfolds, players leave the stage when their parts are over. The winds and lower strings fall silent, leaving just two violins."
+          ]
+        ],
+        [
+          [
+            "只凭耳朵数人",
+            "Count the players by ear"
+          ],
+          [
+            "先不看舞台，听到一种音色消失就画一道短线。再看一遍演出，哪件乐器的退场，你第一次听时完全没注意到？",
+            "Listen without watching and make a mark each time a colour disappears. Now watch the performance. Which departure did you miss completely on the first hearing?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "洛杉矶爱乐乐团节目解说",
+          "Los Angeles Philharmonic notes",
+          "https://www.laphil.com/works/symphony-no-45-farewell"
+        ]
+      ],
+      "old": "33"
+    },
+    {
+      "id": "22",
+      "era": 3,
+      "title": [
+        "莫扎特第四十交响曲的呈示部",
+        "The Exposition in Mozart’s Symphony No. 40"
+      ],
+      "short": [
+        "莫扎特的呈示部",
+        "Mozart"
+      ],
+      "slides": [
+        [
+          [
+            "伴奏先出场",
+            "The accompaniment begins"
+          ],
+          [
+            "莫扎特在 1788 年写下这部 g 小调交响曲。第一乐章开头，中提琴已经在轻声奏着八分音符，小提琴才从弱拍唱出主部主题。",
+            "Mozart wrote this G minor symphony in 1788. The violas are already playing quiet eighth notes when the violins enter on a weak beat with the first theme."
+          ]
+        ],
+        [
+          [
+            "换了调，留下了什么",
+            "What survives a key change?"
+          ],
+          [
+            "开头的降 E 向下滑到 D，又在 D 上轻点一次。到了降 B 大调的副部，弦乐和木管交替接话，熟悉的下行半音又从旋律中露了出来。",
+            "E-flat falls to D, then touches D again. In the second theme, now in B-flat major, strings and winds take turns. You can still hear the familiar falling semitone."
+          ]
+        ],
+        [
+          [
+            "给木管留出空拍",
+            "Leave room for the winds"
+          ],
+          [
+            "从第 44 小节开始，只跟唱弦乐演奏的部分。轮到木管时，用手指继续打拍子。弦乐重新进入时，接上的是前一句的结尾，还是另一句的开头？",
+            "From bar 44, sing only the string phrases. Tap the pulse while the winds play. When the strings come back, do they finish a phrase or start a new one?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "印第安纳波利斯交响乐团导赏",
+          "Indianapolis Symphony Orchestra notes",
+          "https://www.indianapolissymphony.org/backstage/program-notes/mozart-symphony-no-40/"
+        ]
+      ],
+      "phase": 1,
+      "old": "07"
+    },
+    {
+      "id": "23",
+      "era": 3,
+      "phase": 1,
+      "title": [
+        "海顿《玩笑》弦乐四重奏的休止",
+        "Silence in Haydn’s Joke Quartet"
+      ],
+      "short": [
+        "玩笑四重奏",
+        "The Joke"
+      ],
+      "slides": [
+        [
+          [
+            "记住开头两小节",
+            "Remember the first two bars"
+          ],
+          [
+            "海顿作品 33 第二首弦乐四重奏的终乐章是回旋曲。第一小提琴领出一支轻快的曲调，试着只哼开头两小节。",
+            "The finale of Haydn’s Op. 33 No. 2 is a rondo. The first violin introduces a buoyant tune. Try humming just the first two bars."
+          ]
+        ],
+        [
+          [
+            "停顿落在哪里",
+            "Where the pauses fall"
+          ],
+          [
+            "临近结尾，四件乐器一起停住，主旋律被切成几个短句。最后一次长长的沉默之后，又响起了开头两小节。",
+            "Near the end all four instruments stop together, breaking the familiar tune into fragments. A long silence is followed by the very two bars that opened the movement."
+          ]
+        ],
+        [
+          [
+            "什么时候鼓掌",
+            "When would you applaud?"
+          ],
+          [
+            "把乐谱合上，每当你觉得曲子结束就举手。再跟着谱子默数休止的小节，看看刚才哪一次举手恰好落在停顿里。",
+            "Close the score and raise a hand whenever you think the piece has ended. Then count the silent bars with the score. Which gestures fell in the middle of a rest?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "培生音乐课程作品分析",
+          "Pearson score analysis",
+          "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Music/2013/Teaching%20and%20learning%20materials/Unit-3-16-Haydn-string-quartet-in-E-flat-Op-33-No-2-The-Joke-movement-IV.pdf#page=5"
+        ]
+      ],
+      "old": "34"
+    },
+    {
+      "id": "24",
+      "era": 3,
+      "title": [
+        "贝多芬《悲怆》中的慢板引子",
+        "The Grave Introduction in Beethoven’s Pathétique Sonata"
+      ],
+      "short": [
+        "悲怆奏鸣曲",
+        "Pathétique"
+      ],
+      "slides": [
+        [
+          [
+            "一个和弦的余响",
+            "After the first chord"
+          ],
+          [
+            "《悲怆》奏鸣曲一开头，贝多芬在同一个和弦上写下了强和弱。和弦响起，音量立刻收下去，附点节奏在余响里渐渐听清了。",
+            "Beethoven marks the first chord of the Pathétique forte-piano. A forceful attack gives way to a soft sound. The dotted rhythm emerges as the chord dies away."
+          ]
+        ],
+        [
+          [
+            "快板从第十一小节开始",
+            "The Allegro at bar eleven"
+          ],
+          [
+            "左手在相隔八度的两个音之间快速交替，右手旋律一路向上。仔细看谱，快板已经走了四小节，贝多芬才写下第一个渐强记号。",
+            "The left hand alternates rapidly between two notes an octave apart while the right hand climbs. Check the score. Four bars of the Allegro pass before Beethoven asks for a crescendo."
+          ]
+        ],
+        [
+          [
+            "重逢时的调性",
+            "When the Grave returns"
+          ],
+          [
+            "展开部开头，慢板突然回来。这一次，起始和弦落在 g 小调。把它和全曲第一个和弦先后弹响，哪一处让你觉得悬念更久？",
+            "The Grave returns at the start of the development, this time in G minor. Play its first chord and the one that opens the sonata. Which holds you in suspense for longer?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "日本钢琴曲事典",
+          "PTNA Piano Encyclopedia",
+          "https://enc.piano.or.jp/en/musics/26094"
+        ]
+      ],
+      "phase": 2,
+      "old": "08"
+    },
+    {
+      "id": "25",
+      "era": 3,
+      "title": [
+        "维也纳古典乐派的交响思维",
+        "Symphonic Thinking in Classical Vienna"
+      ],
+      "short": [
+        "古典交响曲",
+        "Symphonic form"
+      ],
+      "slides": [
+        [
+          [
+            "记住节奏",
+            "Remember the rhythm"
+          ],
+          [
+            "听第一乐章开头。先把音高放在一边，敲出三短一长。第二次响起时，音高变了，节奏依然清晰。",
+            "Listen to the opening of the first movement. Set the pitches aside and tap three short notes and one long one. When the figure sounds again, the notes change, but you can still tap the same rhythm."
+          ]
+        ],
+        [
+          [
+            "旋律下面的动机",
+            "The motif beneath the melody"
+          ],
+          [
+            "圆号引出副部，小提琴随即唱出舒展的旋律。把注意力移向大提琴和低音提琴，开头的三短一长还在轻轻响着。",
+            "The horns announce the second theme, and the violins begin a long, flowing line. Turn your attention to the cellos and double basses. They are quietly playing the opening rhythm under the tune."
+          ]
+        ],
+        [
+          [
+            "听辨 · 谁打断了再现部",
+            "Listen for the interruption"
+          ],
+          [
+            "开头的音乐强势归来。到第 268 小节，哪件木管乐器突然独奏？试着继续打拍子，听听原先的步伐在哪里停住，又从哪里恢复？",
+            "The opening music returns in force. At bar 268, which woodwind instrument suddenly plays alone? Keep tapping the beat. Where does the pulse seem to stop, and when does it pick up again?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "贝多芬故居试听",
+          "Beethoven-Haus audio",
+          "https://www.beethoven.de/en/work/view/6260401733894144/Symphony%2Bno.%2B5%2B%28C%2Bminor%29%2Bop.%2B67"
+        ],
+        [
+          "MTSU 聆听指南",
+          "MTSU listening guide",
+          "https://library.mtsu.edu/Beethoven5/guide"
+        ],
+        [
+          "西蒙菲莎大学教材节选",
+          "Simon Fraser University reading",
+          "https://www.sfu.ca/scafiles/sounds/fpa289/video/Yudkin-page_146.pdf#page=1"
+        ]
+      ],
+      "phase": 2,
+      "old": "09"
+    },
+    {
+      "id": "26",
+      "era": 4,
+      "title": [
+        "门德尔松《仲夏夜之梦》序曲的配器",
+        "Orchestral Colour in Mendelssohn’s A Midsummer Night’s Dream"
+      ],
+      "short": [
+        "仲夏夜之梦",
+        "Midsummer"
+      ],
+      "slides": [
+        [
+          [
+            "先有序曲",
+            "An overture first"
+          ],
+          [
+            "1826 年，十七岁的门德尔松为莎士比亚的《仲夏夜之梦》写下一首音乐会序曲。又过了十七年，他才为这出戏补写其余的舞台配乐。",
+            "Mendelssohn was seventeen when he wrote a concert overture to Shakespeare’s A Midsummer Night’s Dream in 1826. Another seventeen years passed before he wrote the rest of the incidental music."
+          ]
+        ],
+        [
+          [
+            "四个和弦之后",
+            "Four chords later"
+          ],
+          [
+            "开头的管乐和弦几乎静止。第四个和弦消散时，把音量调到刚好能听清弦乐的程度。小提琴分成几组，极轻的短音从不同方向飞了过来。",
+            "The opening wind chords seem almost still. As the fourth dies away, listen for the quietest string sounds. The violins divide into groups, sending tiny, quick notes in different directions."
+          ]
+        ],
+        [
+          [
+            "听见精灵了吗",
+            "Can you hear the fairies?"
+          ],
+          [
+            "只听序曲的前半分钟，给舞台设计一次灯光变化。你会在管乐结束时换光，还是等小提琴跑动起来？指出促使你动手的那一个声音。",
+            "Design a single lighting change for the first thirty seconds. Do you change the light as the winds fade or wait until the violins are in motion? Pick the exact sound that cues the change."
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "洛杉矶爱乐乐团节目解说",
+          "Los Angeles Philharmonic notes",
+          "https://www.laphil.com/works/a-midsummer-nights-dream-overture-and-incidental-music"
+        ]
+      ],
+      "phase": 0,
+      "old": "10"
+    },
+    {
+      "id": "27",
+      "era": 4,
+      "title": [
+        "舒伯特艺术歌曲中的和声色彩与诗歌意象",
+        "Harmony and Poetic Imagery in Schubert’s Songs"
+      ],
+      "short": [
+        "舒伯特艺术歌曲",
+        "Schubert’s songs"
+      ],
+      "slides": [
+        [
+          [
+            "魔王的语气",
+            "The voice of the Erlking"
+          ],
+          [
+            "《魔王》里，最温柔的声音恰恰来自魔王。他用大调旋律引诱孩子，钢琴也放轻了脚步。直到他出言威胁，和声色彩才骤然转暗。",
+            "The gentlest voice in Erlkönig belongs to the Erlking himself. He coaxes the child with a tune in a major key, and the piano’s gallop eases. The harmony darkens as he finally resorts to threats."
+          ]
+        ],
+        [
+          [
+            "旅人的告别",
+            "A traveller’s farewell"
+          ],
+          [
+            "《冬之旅》首曲《晚安》从 d 小调出发。最后一节，旅人怕惊醒爱人，悄悄掩上门。熟悉的旋律转入 D 大调，脚步仍在继续。",
+            "Gute Nacht, the first song of Winterreise, begins in D minor. In the final verse, the traveller quietly closes the door so that his beloved can sleep. The familiar tune shifts into D major. The footsteps continue."
+          ]
+        ],
+        [
+          [
+            "听辨 · 同样的大调",
+            "Listen to the two major keys"
+          ],
+          [
+            "把魔王第一次招呼孩子的歌声与《晚安》最后一节连起来听。两处大调分别让你感到诱惑，还是眷恋？钢琴的节奏给了你什么线索？",
+            "Play the Erlking’s first invitation, then the last verse of Gute Nacht. Where do you hear temptation? Where do you hear tenderness? What does the rhythm of the piano tell you in each song?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "英国开放大学《魔王》试听及分析",
+          "Open University recordings of Erlkönig",
+          "https://www.open.edu/openlearn/mod/oucontent/view.php?id=1668&section=4.4"
+        ],
+        [
+          "Hyperion《冬之旅》唱片解说",
+          "Hyperion notes on Winterreise",
+          "https://www.hyperion-records.co.uk/dc.asp?dc=D_CDJ33006"
+        ]
+      ],
+      "phase": 0,
+      "old": "11"
+    },
+    {
+      "id": "28",
+      "era": 4,
+      "title": [
+        "肖邦第一叙事曲中的主题变形",
+        "The Changing Themes of Chopin’s First Ballade"
+      ],
+      "short": [
+        "肖邦第一叙事曲",
+        "Ballade No. 1"
+      ],
+      "slides": [
+        [
+          [
+            "两种语气",
+            "Two ways of speaking"
+          ],
+          [
+            "肖邦的《第一叙事曲》从一段近似朗诵的引子开始。记住第八小节开始的第一主题，再听第六十八小节展开的长句。你会在哪儿换气？",
+            "Chopin’s First Ballade opens with a passage close to recitation. Learn the first theme at bar 8, then listen to the long line beginning at bar 68. Where would you breathe?"
+          ]
+        ],
+        [
+          [
+            "第二主题又来了",
+            "A familiar tune in a new key"
+          ],
+          [
+            "第二主题初次在降 E 大调里轻轻响起。到第 106 小节，这条旋律转到 A 大调，和弦把声音托到高处，开头几个音依旧容易认出。",
+            "The second theme first sounds softly in E-flat major. At bar 106 it is in A major, carried high by full chords. The first few notes are still easy to recognise."
+          ]
+        ],
+        [
+          [
+            "再现的顺序",
+            "What comes back first?"
+          ],
+          [
+            "从第 166 小节一路听到急板尾声，给两条主题分别标上出现的时间。把记录同前半首对照，哪条旋律提早回来了？哪一条只露了片刻？",
+            "Listen from bar 166 to the fast coda and time the return of each theme. Compare your notes with the first half. Which tune comes back early? Which appears only briefly?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "日本钢琴曲事典",
+          "PTNA Piano Encyclopedia",
+          "https://enc.piano.or.jp/en/musics/462"
+        ]
+      ],
+      "phase": 1,
+      "old": "12"
+    },
+    {
+      "id": "29",
+      "era": 4,
+      "phase": 1,
+      "title": [
+        "瓦格纳《特里斯坦与伊索尔德》前奏曲中的和声",
+        "Harmony in Wagner’s Tristan und Isolde Prelude"
+      ],
+      "short": [
+        "特里斯坦和弦",
+        "Tristan"
+      ],
+      "slides": [
+        [
+          [
+            "从大提琴开始",
+            "A cello opening"
+          ],
+          [
+            "瓦格纳这部歌剧于 1865 年在慕尼黑首演。前奏曲开头，大提琴轻轻向上跳进，随即以半音下行。先把这条短句哼一遍。",
+            "Wagner’s opera premiered in Munich in 1865. The cellos open the prelude with a soft upward leap followed by descending semitones. Hum the short phrase once."
+          ]
+        ],
+        [
+          [
+            "两个方向",
+            "Two directions"
+          ],
+          [
+            "大提琴向下走时，木管吹出的高声部却一步步往上。留意两条线相遇时响起的第一个和弦，这就是特里斯坦和弦。",
+            "As the cellos descend, the upper wind line rises in small steps. Listen for the first chord where these lines meet. It is the Tristan chord."
+          ]
+        ],
+        [
+          [
+            "停下算结束吗",
+            "Does a pause mean closure?"
+          ],
+          [
+            "听到开头第一处停顿就按下暂停键，试着唱出自己期待的下一个音。接着播放，瓦格纳让哪件乐器重新起句？",
+            "Pause at the first silence and sing the note you expect next. Resume the recording. Which instrument does Wagner choose to begin the next phrase?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "印第安纳波利斯交响乐团解说",
+          "Indianapolis Symphony Orchestra notes",
+          "https://www.indianapolissymphony.org/backstage/program-notes/wagner-tristan-und-isolde/"
+        ]
+      ],
+      "old": "35"
+    },
+    {
+      "id": "30",
+      "era": 4,
+      "title": [
+        "勃拉姆斯第四交响曲中的帕萨卡利亚",
+        "Passacaglia in Brahms’s Fourth Symphony"
+      ],
+      "short": [
+        "帕萨卡利亚",
+        "Passacaglia"
+      ],
+      "slides": [
+        [
+          [
+            "八小节一轮",
+            "Eight bars at a time"
+          ],
+          [
+            "勃拉姆斯把古老的变奏手法写进第四交响曲的终乐章。开头跟着管乐和弦的最高声部唱，每小节一个音，八个音恰好构成一句。",
+            "Brahms draws on an old variation form in the finale of his Fourth Symphony. Sing the highest notes of the opening wind chords, one per bar. Eight notes make one phrase."
+          ]
+        ],
+        [
+          [
+            "从高处移到低处",
+            "From top to bottom"
+          ],
+          [
+            "前几次变奏里，弦乐的动作越来越多。到第四变奏，暂时放下小提琴的旋律，转去听低音提琴。先前唱过的八个音，已经移到了乐队底部。",
+            "The strings grow busier in the first few variations. In the fourth, leave the violins for a moment and listen to the double basses. The eight notes you sang have moved to the bottom of the orchestra."
+          ]
+        ],
+        [
+          [
+            "长笛的呼吸",
+            "A flautist’s breath"
+          ],
+          [
+            "第十二变奏里，长笛独自唱起一段长句。默数八小节，每到小节开头就用笔点一下。长笛在哪两点之间换气？换气处和你预计的句尾一样吗？",
+            "A long flute solo unfolds in variation twelve. Mark the start of each of its eight bars with a dot. Between which dots does the flautist breathe? Is that where you expected the phrase to end?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "拉纳音乐会解说档案",
+          "Gerald Larner programme notes",
+          "https://geraldlarner.com/work/brahms-symphony-no-4-in-e-minor-op-98"
+        ]
+      ],
+      "phase": 2,
+      "old": "13"
+    },
+    {
+      "id": "31",
+      "era": 4,
+      "title": [
+        "十九世纪末的调性瓦解与音色探索",
+        "Tonality and Timbre in the Late Nineteenth Century"
+      ],
+      "short": [
+        "调性与音色",
+        "Tonality & timbre"
+      ],
+      "slides": [
+        [
+          [
+            "没有伴奏的长笛",
+            "A flute on its own"
+          ],
+          [
+            "长笛从升 C 沿半音下行至 G，跨过一个三全音，又向上折返。没有低音与和弦作参照，听完这句，你能哼出一个让旋律安定下来的音吗？",
+            "The flute descends in semitones from C-sharp to G, spanning a tritone, then turns upwards. With no bass line or chords to guide you, can you hum a note that would bring the phrase to rest?"
+          ]
+        ],
+        [
+          [
+            "同一句旋律，两种和声",
+            "One melody, two harmonies"
+          ],
+          [
+            "第 11 小节，长笛主题再次响起，弦乐以平行和弦衬出 D 大调的色彩。到第 21 小节，主题的第一个音拉长了，下面的和声也换成了 E 大调。",
+            "At bar 11, the flute theme returns. The strings move in parallel chords, colouring it with D major. At bar 21 the opening note lasts longer, and this time the harmony beneath it is in E major."
+          ]
+        ],
+        [
+          [
+            "听辨 · 谁接过长笛的乐句",
+            "Listen for the handover"
+          ],
+          [
+            "从第 11 小节再听一遍。试着跟唱长笛的旋律，留意哪件木管乐器接过了句尾。你先听到音色的变化，还是先察觉旋律换了方向？",
+            "Start again at bar 11. Hum along with the flute. Which woodwind instrument takes over the end of the phrase? Do you hear the change of tone colour first, or a shift in the direction of the melody?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "法兰克福广播交响乐团演奏",
+          "Frankfurt Radio Symphony performance",
+          "https://www.hr-sinfonieorchester.de/media/videos/konzert-videos-22-23/debussy-prelude-a-lapres-midi-dun-faune-v1%2Cvideo-debussy-prelude-102.html"
+        ],
+        [
+          "伦敦交响乐团聆听指南",
+          "London Symphony Orchestra listening guide",
+          "https://playapi.lso.co.uk/download/22/Debussy_Pack_KS3.pdf#page=5"
+        ]
+      ],
+      "phase": 2,
+      "old": "14"
+    },
+    {
+      "id": "32",
+      "era": 5,
+      "title": [
+        "乔普林与拉格泰姆的切分节奏",
+        "Scott Joplin and Ragtime Syncopation"
+      ],
+      "short": [
+        "拉格泰姆",
+        "Ragtime"
+      ],
+      "slides": [
+        [
+          [
+            "双手各有步伐",
+            "Two hands, two rhythms"
+          ],
+          [
+            "1902 年出版的《演艺人》是一首钢琴拉格泰姆。左手在低音与和弦之间来回跳动，落点很稳。右手却常常抢在拍点前弹响，又把声音留到拍点之后。",
+            "Published in 1902, The Entertainer is a piano rag. The left hand jumps steadily between bass notes and chords. The right often strikes just before a beat and holds the note across it."
+          ]
+        ],
+        [
+          [
+            "听第三个高音",
+            "Listen for the third high note"
+          ],
+          [
+            "引子过后，右手从 D 经升 D 到 E，接着在 E 与上方的 C 之间交替。第三个高音 C 跨过了小节线，下一小节的强拍上只有余音。",
+            "After the introduction, D rises through D-sharp to E. The tune alternates between E and the C above. The third high C carries over the bar line without a new attack on the downbeat."
+          ]
+        ],
+        [
+          [
+            "试一次整齐的弹法",
+            "Try it on the beat"
+          ],
+          [
+            "用左手在桌面轻敲两拍，右手依照乐谱敲出主旋律。第二遍把跨小节的 C 改到下一小节第一拍再敲。哪一种敲法让你更想跟着摇摆？",
+            "Tap two steady beats with your left hand and the tune with your right. This time, delay the tied C until the next downbeat. Which version makes you want to sway?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "美国国会图书馆初版乐谱",
+          "Library of Congress score",
+          "https://www.loc.gov/item/2023864238/"
+        ]
+      ],
+      "phase": 0,
+      "old": "15"
+    },
+    {
+      "id": "33",
+      "era": 5,
+      "title": [
+        "德彪西钢琴前奏曲中的旋律与和声",
+        "Melody and Harmony in Debussy’s Piano Preludes"
+      ],
+      "short": [
+        "德彪西前奏曲",
+        "Préludes"
+      ],
+      "slides": [
+        [
+          [
+            "没听见低音之前",
+            "Before the bass arrives"
+          ],
+          [
+            "《亚麻色头发的少女》出自德彪西的《前奏曲》第一册。右手先独自唱出开头一句，听到第一组和弦时，旋律已经有了一段自己的来路。",
+            "The Girl with the Flaxen Hair comes from Debussy’s first book of Préludes. The right hand sings alone at first. By the time the first chord sounds, you already know the shape of the tune."
+          ]
+        ],
+        [
+          [
+            "三个下行三度",
+            "Three descending thirds"
+          ],
+          [
+            "降 D、降 B、降 G、降 E，开头四个音一步步往下跳，随后又沿着原路返回。等到第二句开头，那个高音停留的时间却缩短了。",
+            "D-flat, B-flat, G-flat, E-flat. The first four notes descend in thirds, then the tune retraces its steps. On its return the high note that lingered at the start has grown shorter."
+          ]
+        ],
+        [
+          [
+            "给旋律配一个低音",
+            "Choose a bass note"
+          ],
+          [
+            "试着只弹右手，唱出你觉得能接住句尾的低音。等这个音在耳边站稳，再把左手加上。你选的低音与谱上的和弦隔了多远？",
+            "Play the right hand alone and sing a bass note to support the end of the phrase. Hold the pitch in your ear and add the left hand. How far is your note from the bass Debussy wrote?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "《亚麻色头发的少女》钢琴谱",
+          "Piano score",
+          "https://www.thepianonotes.com/wp-content/uploads/2021/02/La-Fille-aux-Cheveux-de-Lin-Sheet-Music-Debussy-thepianonotes.com_.pdf"
+        ]
+      ],
+      "phase": 0,
+      "old": "16"
+    },
+    {
+      "id": "34",
+      "era": 5,
+      "title": [
+        "斯特拉文斯基《春之祭》里的重音",
+        "Accents in Stravinsky’s The Rite of Spring"
+      ],
+      "short": [
+        "春之祭与重音",
+        "Rite of Spring"
+      ],
+      "slides": [
+        [
+          [
+            "舞者脚下的节拍",
+            "A pulse for the dancers"
+          ],
+          [
+            "在芭蕾舞剧《春之祭》里，斯特拉文斯基给舞者写下了许多反复的节奏。听《春之预兆》开头，把注意力放在弦乐每一次整齐的落弓上。",
+            "In his ballet The Rite of Spring, Stravinsky gives the dancers many repeated rhythms. At the start of The Augurs of Spring, listen closely to the repeated strokes of the strings."
+          ]
+        ],
+        [
+          [
+            "同一个和弦",
+            "The same chord"
+          ],
+          [
+            "弦乐把同一个和弦接连奏响，间隔大致相等。圆号时不时加入，某一下忽然重了许多。等你觉得下一次重音快来了，它又偏偏落在别处。",
+            "The strings repeat a chord at even intervals. Every so often the horns join in, making one stroke much heavier. Just as you begin to expect another accent, it lands somewhere else."
+          ]
+        ],
+        [
+          [
+            "替舞者记一排重音",
+            "Mark the accents"
+          ],
+          [
+            "跟着弦乐在纸上画出十六个圆点。再听一次，把听到圆号的地方圈起来。相邻两个圈之间有几个点？能照着这张图拍出强弱吗？",
+            "Make sixteen dots on paper in time with the strings. Listen again and circle the strokes reinforced by horns. How many dots separate each pair of circles? Clap the pattern from your drawing."
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "克利夫兰管弦乐团导赏",
+          "Cleveland Orchestra notes",
+          "https://www.clevelandorchestra.com/works/the-rite-of-spring"
+        ]
+      ],
+      "phase": 0,
+      "old": "17"
+    },
+    {
+      "id": "35",
+      "era": 5,
+      "phase": 1,
+      "title": [
+        "梅西安《时间终结四重奏》中的单簧管独奏",
+        "The Solo Clarinet in Messiaen’s Quartet for the End of Time"
+      ],
+      "short": [
+        "时间终结",
+        "End of Time"
+      ],
+      "slides": [
+        [
+          [
+            "四人合奏",
+            "Four performers"
+          ],
+          [
+            "1941 年，梅西安的《时间终结四重奏》在战俘营首演。小提琴、大提琴、单簧管和钢琴四件乐器，轮流承担八个乐章的演奏。",
+            "Messiaen’s Quartet for the End of Time premiered in a prisoner-of-war camp in 1941. Violin, cello, clarinet and piano appear in different combinations across eight movements."
+          ]
+        ],
+        [
+          [
+            "一支单簧管",
+            "A solitary clarinet"
+          ],
+          [
+            "第三乐章《众鸟的深渊》只用一支单簧管。开头的长音慢慢增强，忽然闪出一串急促的鸟鸣。听听长音和短音之间相隔多久。",
+            "Only the clarinet plays in the third movement, Abyss of the Birds. A sustained sound grows, giving way to quick bursts of birdsong. How far apart are the long and short sounds?"
+          ]
+        ],
+        [
+          [
+            "画出一口气",
+            "Trace one breath"
+          ],
+          [
+            "在纸上画一条线，用粗细表示音量，用长短表示时值。听到停顿就把笔抬起来。哪一笔最长，哪一处又密得几乎画不下？",
+            "Draw a line whose thickness shows volume and whose length shows duration. Lift your pencil at each pause. Which line is longest, and where do the marks crowd together?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "法国声学与音乐研究所作品档案",
+          "IRCAM work catalogue",
+          "https://resources.ircam.fr/en/work/quatuor-pour-la-fin-du-temps"
+        ]
+      ],
+      "old": "36"
+    },
+    {
+      "id": "36",
+      "era": 5,
+      "phase": 1,
+      "title": [
+        "约翰·凯奇《4′33″》的三个乐章",
+        "The Three Movements of John Cage’s 4′33″"
+      ],
+      "short": [
+        "凯奇与静默",
+        "Cage"
+      ],
+      "slides": [
+        [
+          [
+            "琴盖的动作",
+            "The piano lid"
+          ],
+          [
+            "1952 年，钢琴家戴维·都铎在纽约州伍德斯托克首演《4′33″》。他坐在钢琴前，用键盘盖的开合标出三个乐章的界线。",
+            "In 1952 David Tudor premiered 4′33″ in Woodstock, New York. Seated at the piano, he opened and closed the keyboard lid to mark the three movements."
+          ]
+        ],
+        [
+          [
+            "谁在发声",
+            "Who makes the sound?"
+          ],
+          [
+            "演奏者没有按下琴键。凯奇后来忆及首演时第一乐章的风声。听一遍现场录音，留意有多少声音从观众席传来。",
+            "The pianist plays no keys. Cage later recalled hearing the wind during the first movement. In a live recording, notice how many sounds come from the audience."
+          ]
+        ],
+        [
+          [
+            "同一间教室",
+            "In the same room"
+          ],
+          [
+            "全班安静听三十秒，只记下离自己最近和最远的声音。换一个座位再听三十秒，两张记录里有哪些相同的声源？",
+            "Listen quietly for thirty seconds. Write down the nearest and most distant sounds. Change seats and repeat the exercise. Which sources turn up on both lists?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "约翰·凯奇作品档案",
+          "John Cage works catalogue",
+          "https://data-johncage.org/pp/John-Cage-Work-Detail.cfm?work_ID=17"
+        ]
+      ],
+      "old": "37"
+    },
+    {
+      "id": "37",
+      "era": 5,
+      "title": [
+        "史蒂夫·赖希《拍手音乐》的节奏错位",
+        "Rhythmic Shifts in Steve Reich’s Clapping Music"
+      ],
+      "short": [
+        "拍手音乐",
+        "Clapping Music"
+      ],
+      "slides": [
+        [
+          [
+            "两双手就能开演",
+            "Two pairs of hands"
+          ],
+          [
+            "1972 年，史蒂夫·赖希写下《拍手音乐》。两位演奏者空手上台，一起拍出同一个节奏型。几轮之后，一人照旧，另一人把起点挪了一个位置。",
+            "Steve Reich wrote Clapping Music in 1972. Two performers begin by clapping the same pattern together. After several rounds, one keeps going as before and the other changes the starting point by one unit."
+          ]
+        ],
+        [
+          [
+            "错开以后",
+            "Out of step"
+          ],
+          [
+            "听第二个人第一次挪动节奏的瞬间。刚才两个人同时停下的地方，现在多了一声拍手。有时两个人的掌声正好重合，听起来又像只剩下一双手。",
+            "Listen for the first shift. A clap sounds where both players used to rest. At other moments the two attacks coincide so closely that you might think only one pair of hands is playing."
+          ]
+        ],
+        [
+          [
+            "和同伴试一次",
+            "Try it with a partner"
+          ],
+          [
+            "在纸上画八个格子，任选三个涂黑。两人从第一格开始，遇到黑格就拍手。四轮后，一人改从第二格开始。再过几轮，哪几下恰好重合？",
+            "Draw eight boxes and fill in any three. Both players start at box one and clap on the filled boxes. After four rounds, one player starts from box two. Which claps now coincide?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "赖希自述创作缘起",
+          "Steve Reich’s programme note",
+          "https://stevereich.com/composition/clapping-music/"
+        ]
+      ],
+      "phase": 2,
+      "old": "18"
+    },
+    {
+      "id": "38",
+      "era": 5,
+      "phase": 2,
+      "title": [
+        "阿沃·帕特《镜中镜》的旋律对称",
+        "Melodic Symmetry in Arvo Pärt’s Spiegel im Spiegel"
+      ],
+      "short": [
+        "镜中镜的旋律",
+        "In the Mirror"
+      ],
+      "slides": [
+        [
+          [
+            "钢琴的三个音",
+            "Three piano notes"
+          ],
+          [
+            "帕特于 1978 年为小提琴与钢琴写下《镜中镜》。先听钢琴反复奏出的三音音型，然后把注意力移到小提琴的长音上。",
+            "Pärt wrote Spiegel im Spiegel for violin and piano in 1978. Begin with the repeating three-note figure in the piano, then shift your attention to the long violin notes."
+          ]
+        ],
+        [
+          [
+            "一上一下",
+            "Up and down"
+          ],
+          [
+            "小提琴起初只奏两个音。每一句上行的旋律都有一句下行的旋律回应。随着音符逐渐增加，弓弦上的一句话也越说越长。",
+            "The violin begins with just two notes. Each ascending line has a descending partner. As notes are added, the violin takes longer to complete a phrase."
+          ]
+        ],
+        [
+          [
+            "把旋律画在纸上",
+            "Plot the melody"
+          ],
+          [
+            "画一道水平线，把每个乐句的末音放在线上。再把其余音按高低标在上下两侧，看看相邻两句怎样围绕同一个音展开。",
+            "Place the final note of each phrase on a horizontal line. Plot the other pitches above and below it. How do neighbouring phrases unfold around the same note?"
+          ]
+        ]
+      ],
+      "refs": [
+        [
+          "阿沃·帕特中心作品解说",
+          "Arvo Pärt Centre work notes",
+          "https://www.arvopart.ee/en/arvo-part/work/546/"
+        ]
+      ],
+      "old": "38"
+    }
+  ],
+  "art": {
+    "med2": true,
+    "hildegard": true,
+    "med1": true,
+    "machaut": true,
+    "josquin": true,
+    "palestrina": true,
+    "ren1": true,
+    "ren2": true,
+    "bach": true,
+    "bar2": true,
+    "mozart": true,
+    "beethoven": true,
+    "schubert": true,
+    "chopin": true,
+    "brahms": true,
+    "mod2": true,
+    "mod1": true,
+    "pic0": true,
+    "pic1": true,
+    "april": true,
+    "unicorn": true,
+    "spring": true,
+    "hunters": true,
+    "lute": true,
+    "concert": true,
+    "wanderer": true,
+    "sunrise": true,
+    "starry": true,
+    "wave": true
+  },
+  "artFiles": {
+    "med2": "media/art/med2.webp",
+    "hildegard": "media/art/hildegard.webp",
+    "med1": "media/art/med1.webp",
+    "machaut": "media/art/machaut.webp",
+    "josquin": "media/art/josquin.webp",
+    "palestrina": "media/art/palestrina.webp",
+    "ren1": "media/art/ren1.webp",
+    "ren2": "media/art/ren2.webp",
+    "bach": "media/art/bach.webp",
+    "bar2": "media/art/bar2.webp",
+    "mozart": "media/art/mozart.webp",
+    "beethoven": "media/art/beethoven.webp",
+    "schubert": "media/art/schubert.webp",
+    "chopin": "media/art/chopin.webp",
+    "brahms": "media/art/brahms.webp",
+    "mod2": "media/art/mod2.webp",
+    "mod1": "media/art/mod1.webp",
+    "pic0": "media/art/pic0.webp",
+    "pic1": "media/art/pic1.webp",
+    "april": "media/art/april.webp",
+    "unicorn": "media/art/unicorn.webp",
+    "spring": "media/art/spring.webp",
+    "hunters": "media/art/hunters.webp",
+    "lute": "media/art/lute.webp",
+    "concert": "media/art/concert.webp",
+    "wanderer": "media/art/wanderer.webp",
+    "sunrise": "media/art/sunrise.webp",
+    "starry": "media/art/starry.webp",
+    "wave": "media/art/wave.webp"
+  },
+  "audio": {
+    "med2": "media/audio/med2.mp4",
+    "med1": "media/audio/med1.mp4",
+    "ren1": "media/audio/ren1.mp4",
+    "ren2": "media/audio/ren2.mp4",
+    "bach": "media/audio/bach.mp4",
+    "bar2": "media/audio/bar2.mp4",
+    "mozart": "media/audio/mozart.mp4",
+    "beethoven": "media/audio/beethoven.mp4",
+    "chopin": "media/audio/chopin.mp4",
+    "brahms": "media/audio/brahms.mp4",
+    "mod2": "media/audio/mod2.mp4",
+    "mod1": "media/audio/mod1.mp4"
+  },
+  "durations": {
+    "bach": 13.35,
+    "beethoven": 6.209,
+    "brahms": 13.5,
+    "mozart": 5.785,
+    "chopin": 12.47,
+    "med2": 13.564,
+    "med1": 13.198,
+    "ren1": 10.97,
+    "ren2": 13.061,
+    "bar2": 18,
+    "mod2": 8.835,
+    "mod1": 13.403
+  },
+  "credits": {
+    "april.webp": "https://commons.wikimedia.org/wiki/File:Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_avril.jpg",
+    "unicorn.webp": "https://commons.wikimedia.org/wiki/File:The_Lady_and_the_unicorn_Desire_det1.jpg",
+    "spring.webp": "https://commons.wikimedia.org/wiki/File:Botticelli_Primavera.jpg",
+    "hunters.webp": "https://commons.wikimedia.org/wiki/File:The_Hunters_in_the_Snow.jpg",
+    "lute.webp": "https://commons.wikimedia.org/wiki/File:Michelangelo_Merisi_da_Caravaggio_-_Lute_Player_-_WGA04086.jpg",
+    "concert.webp": "https://commons.wikimedia.org/wiki/File:Vermeer_The_Concert.jpg",
+    "wanderer.webp": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg",
+    "sunrise.webp": "https://commons.wikimedia.org/wiki/File:Monet_-_Impression%2C_Sunrise.jpg",
+    "starry.webp": "https://commons.wikimedia.org/wiki/File:VanGogh-starry_night_edit.jpg",
+    "wave.webp": "https://commons.wikimedia.org/wiki/File:The_Great_Wave_off_Kanagawa.jpg"
+  }
+}
