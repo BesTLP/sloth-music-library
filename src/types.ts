@@ -76,11 +76,11 @@ export type CoverLayoutStyle = 'missal' | 'full' | 'frame' | 'portrait' | 'sky' 
 
 export interface PhysicalBookSpec {
   id: string;
-  height: number;       // meters: 0.185 - 0.335
-  thickness: number;    // meters: 0.015 - 0.066
-  depth: number;        // meters: 0.148 - 0.242
-  boardThick: number;   // meters: 0.0024 - 0.0036
-  overhang: number;     // meters: 0.0030 - 0.0044
+  height: number;       // meters: 0.24 - 0.30
+  thickness: number;    // meters: 0.034 - 0.072 (driven by score count!)
+  depth: number;        // meters: 0.175 - 0.220
+  boardThick: number;   // meters: 0.0026 - 0.0034
+  overhang: number;     // meters: 0.0032 - 0.0040
   bindingKind: BindingMaterialKind;
   edgeFinish: EdgeFinishKind;
   raisedBands: number;  // 0, 4, or 5
@@ -89,9 +89,9 @@ export interface PhysicalBookSpec {
   headbandSecondary: string;
   spineFlair: number;   // 0..7
   coverStyle: CoverLayoutStyle;
-  zStagger: number;     // meters: organic front/back offset
-  microTilt: number;    // radians: subtle organic tilt
-  wearAmount: number;   // 0.15 - 0.75 patina intensity
+  zStagger: number;
+  microTilt: number;
+  wearAmount: number;
 }
 
 export interface ShelfBayLayout {
@@ -105,10 +105,86 @@ export interface PlacedBookTransform {
   era: number;
   pose: BookPose;
   lean: boolean;
-  position: [number, number, number]; // center-bottom local to bookcase
-  rotation: [number, number, number]; // Euler XYZ radians
+  position: [number, number, number];
+  rotation: [number, number, number];
   spec: PhysicalBookSpec;
 }
 
 export type SectionMode = 'scores' | 'history' | 'weekly';
 export type QualityPreset = 'ultra' | 'high' | 'balanced';
+
+// ---------------------------------------------------------------------------
+// v2.0 Composer-Centric Archive & Multi-Format Score Engine Types
+// ---------------------------------------------------------------------------
+export type ScoreFormat = 'image' | 'pdf' | 'svg' | 'musicxml' | 'mscz';
+export type ScoreListViewMode = 'cover' | 'tracklist';
+
+export interface ScoreAnnotationPin {
+  id: string;
+  page: number; // 1-based
+  x: number;    // [0..1]
+  y: number;    // [0..1]
+  label: string;
+  note?: string;
+  audioStartSec?: number;
+}
+
+export interface ScoreAssetItem {
+  id: string;
+  composerId: string;
+  order: number;
+  title: Bilingual;
+  subtitle?: Bilingual;
+  yearLabel?: Bilingual;
+  format: ScoreFormat;
+  /** Primary file URL (image / pdf / svg / musicxml / mscz) */
+  fileUrl?: string;
+  /** Optional multi-image score pages */
+  pageUrls?: string[];
+  /** First page / thumbnail cover URL */
+  coverUrl?: string;
+  audioUrl?: string;
+  audioDurationSec?: number;
+  citationUrl?: string;
+  analysisText?: Bilingual;
+  tags?: string[];
+  annotations?: ScoreAnnotationPin[];
+  /** Linked legacy BookRecord when migrated from catalog.json */
+  legacyBook?: BookRecord;
+  isUploaded?: boolean;
+  createdAt?: string;
+}
+
+export interface ComposerProfile {
+  id: string;
+  index: number; // 0-based chronological rank
+  name: Bilingual;
+  shortName: Bilingual;
+  birthYear: number;
+  deathYear?: number;
+  lifespanLabel: string;
+  era: number; // 0..5
+  portraitKey?: string;
+  portraitUrl?: string;
+  spineColor: string;
+  accentGold: string;
+  scores: ScoreAssetItem[];
+}
+
+export interface ScoresManifestData {
+  version: number;
+  updatedAt: string;
+  composerOrderOverrides?: Record<string, number>;
+  scoreOrderOverrides?: Record<string, string[]>;
+  extraScores: Omit<ScoreAssetItem, 'legacyBook'>[];
+}
+
+export interface CuratorAuthState {
+  enabled: boolean;
+  mode: 'none' | 'github' | 'local';
+  login?: string;
+  token?: string;
+  repoOwner: string;
+  repoName: string;
+  branch: string;
+}
