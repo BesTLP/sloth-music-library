@@ -19,20 +19,6 @@ export interface ConicalBookOptions {
   onHotspotClick?: (hotspot: PageHotspot) => void;
 }
 
-interface SheetCurve {
-  arc: number;
-  angleDeg: number;
-}
-
-interface SheetFlight {
-  from: number;
-  to: number;
-  direction: 1 | -1;
-  start: number;
-  duration: number;
-  launch?: number;
-}
-
 interface SheetState {
   index: number;
   isHardcover: boolean;
@@ -42,52 +28,54 @@ interface SheetState {
   uniforms: Record<string, THREE.IUniform>;
   frontTex: THREE.CanvasTexture;
   backTex: THREE.CanvasTexture;
+  /** Logical resting side: 0 = right side, 1 = left side */
+  side: 0 | 1;
+  /** Active WeChat Read finger-locked corner-peel fold state */
+  active: boolean;
+  dir: 1 | -1; // +1 = right (+1) -> left (-1), -1 = left (-1) -> right (+1)
+  cornerY: number;
+  pointerX: number;
+  pointerY: number;
+  targetX: number;
+  targetY: number;
+  /** Normalized progress in [0..1] (0 = flat on right, 1 = flat on left) */
   progress: number;
-  direction: 1 | -1;
-  directionSmooth: number;
-  curve: SheetCurve;
-  curveTarget: SheetCurve;
-  wobble: { arc: number; angle: number; tilt: number };
   liftBase: number;
   liftSpan: number;
-  flight: SheetFlight | null;
+  /** Active WeChat Read corner-turn animation */
+  flight: {
+    dir: 1 | -1;
+    cornerY: number;
+    fromX: number;
+    fromY: number;
+    toX: number;
+    toY: number;
+    commitSide: 0 | 1;
+    arcY: number;
+    start: number;
+    duration: number;
+  } | null;
+  /** Rigid hinge close animation (used when closing the whole book cleanly back to shelf!) */
+  rigidClose: {
+    from: number;
+    to: number;
+    start: number;
+    duration: number;
+  } | null;
 }
 
 const H = PAGE_ASPECT; // ~1.320
 const HALF_H = H * 0.5;
 const PI = Math.PI;
+const HALF_PI = Math.PI * 0.5;
 const NORMAL_EPSILON = 0.03;
 const WRINKLE_SCALE = 1.2;
 const WRINKLE_SEED = 46;
-
-const CURVE = {
-  arc: 0.88,
-  arcJitter: 0.18,
-  angleJitter: 0.25,
-  tiltJitterDeg: 5,
-  maxTiltDeg: 45,
-  cornerRollMax: 2.3,
-  directionSmoothTime: 0.4,
-  smoothTime: 0.45,
-  settleEpsilon: 1e-4,
-};
-
-const DRAG = {
-  distance: 0.78,
-  commitThreshold: 0.18,
-  progressSmoothTime: 0.45,
-  fallTime: 0.85,
-  fallTimeExponent: 0.5,
-  landingSpeed: 0.48,
-  clickSlopPx: 6,
-};
-
-const CLICK_FLIP_TIME = 0.78;
-const SHEET_GAP = 0.0009;
+const SHEET_GAP = 0.0012;
 
 // ---------------------------------------------------------------------------
 // Authentic LeafThrough-grade Paper Fiber Pattern Generator (384x384 cached)
-// Correlated Gaussian fiber kernel + periodic paper-pulp cloud + quantile curve
+// Correlated 4x4 Gaussian fiber kernel + periodic paper-pulp cloud + quantile curve
 // ---------------------------------------------------------------------------
 const PAPER_SIZE = 384;
 const PAPER_KERNEL = [
@@ -153,7 +141,8 @@ function getPaperPatternCanvas(): HTMLCanvasElement {
   for (let i = 0; i < noise.length; i++) {
     noise[i] = Math.sqrt(-2 * Math.log(Math.max(1e-7, 1 - random()))) * Math.cos(2 * PI * random());
   }
-  const at = (x: number, y: number) => noise[((y + PAPER_SIZE) % PAPER_SIZE) * PAPER_SIZE + ((x + PAPER_SIZE) % PAPER_SIZE)];
+  const at = (x: number, y: number) =>
+    noise[((y + PAPER_SIZE) % PAPER_SIZE) * PAPER_SIZE + ((x + PAPER_SIZE) % PAPER_SIZE)];
 
   const reach = PAPER_KERNEL.length - 1;
   const grain = new Float32Array(PAPER_SIZE * PAPER_SIZE);
@@ -217,7 +206,7 @@ function createPaperPatternTexture(renderer: THREE.WebGLRenderer): THREE.CanvasT
 }
 
 // ---------------------------------------------------------------------------
-// 3-Octave Organic Paper Wrinkle Noise (baked per vertex with finite-diff neighbors)
+// 3-Octave Organic Paper Wrinkle Noise (baked per vertex for resting LeafThrough feel)
 // ---------------------------------------------------------------------------
 function hash2(x: number, y: number): number {
   const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
@@ -250,8 +239,9 @@ function wrinkleNoise(u: number, v: number): number {
   return value;
 }
 
-function createLeafSpreadGeometry(): THREE.PlaneGeometry {
-  const geo = new THREE.PlaneGeometry(1, H, 68, Math.round(68 * H));
+function createHighResSheetGeometry(): THREE.PlaneGeometry {
+  // High-density 96 x 126 mesh -> razor-smooth diagonal WeChat Read cylindrical ridge + lush resting paper dome!
+  const geo = new THREE.PlaneGeometry(1, H, 96, 126);
   const uv = geo.attributes.uv;
   const noise = new Float32Array(uv.count * 3);
   for (let i = 0; i < uv.count; i++) {
@@ -266,7 +256,7 @@ function createLeafSpreadGeometry(): THREE.PlaneGeometry {
 }
 
 // ---------------------------------------------------------------------------
-// Vogel-Disk + Interleaved Gradient Noise Soft Shadow Patch (LeafThrough quality!)
+// Vogel-Disk + Interleaved Gradient Noise Soft Shadow Patch (LeafThrough shadow quality!)
 // ---------------------------------------------------------------------------
 function closingEndif(chunk: string, from: number): number {
   const directive = /^[ \t]*#\s*(if|ifdef|ifndef|endif)\b/gm;
@@ -338,28 +328,139 @@ function buildSoftBasicShadowChunk(): string | null {
 }
 
 const SOFT_BASIC_SHADOW_CHUNK = buildSoftBasicShadowChunk();
-const DIRECTIONAL_SHADOW_CALL =
-  'getShadow( directionalShadowMap[ i ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowIntensity, directionalLightShadow.shadowBias, directionalLightShadow.shadowRadius, vDirectionalShadowCoord[ i ] )';
 
 function patchSoftBasicShadows(fs: string): string {
   return SOFT_BASIC_SHADOW_CHUNK ? fs.replace('#include <shadowmap_pars_fragment>', SOFT_BASIC_SHADOW_CHUNK) : fs;
 }
 
-function patchContactShadow(chunk: string): string {
-  if (!chunk.includes(DIRECTIONAL_SHADOW_CALL)) return chunk;
-  return chunk.replace(
-    DIRECTIONAL_SHADOW_CALL,
-    `min( ${DIRECTIONAL_SHADOW_CALL}, sheetContactShadow( vSheetPosition, directionalLightShadow.shadowIntensity ) )`
-  );
+// ---------------------------------------------------------------------------
+// Custom WeChat Read Finger-Locked 3D Cylindrical Curl Kinematics
+// Upgraded with Spine-Taut Angle Relaxation so radius NEVER collapses diagonally -> ZERO sawtooth jaggies!
+// ---------------------------------------------------------------------------
+function clampWeChatTarget(dir: 1 | -1, cy: number, rawX: number, rawY: number): { x: number; y: number } {
+  let x = rawX;
+  let y = rawY;
+
+  if (dir > 0) x = Math.min(0.999, Math.max(-1.0, x));
+  else x = Math.max(-0.999, Math.min(1.0, x));
+
+  const acrossFrac = dir > 0 ? THREE.MathUtils.clamp((1.0 - x) * 0.5, 0, 1) : THREE.MathUtils.clamp((x + 1.0) * 0.5, 0, 1);
+  const maxVerticalDelta = HALF_H * 0.85 * Math.pow(1.0 - acrossFrac, 0.45);
+  y = THREE.MathUtils.clamp(y, cy - maxVerticalDelta, cy + maxVerticalDelta);
+  y = THREE.MathUtils.clamp(y, -HALF_H, HALF_H);
+
+  // Spine-circle 1: distance from (0, cy) <= 1.0
+  const dMid = Math.hypot(x, y - cy);
+  if (dMid > 0.999) {
+    const s = 0.999 / dMid;
+    x *= s;
+    y = cy + (y - cy) * s;
+  }
+
+  // Spine-circle 2: distance from top spine hinge (0, +HALF_H)
+  const rTop = Math.hypot(1.0, cy - HALF_H) - 0.001;
+  const dTop = Math.hypot(x, y - HALF_H);
+  if (dTop > rTop) {
+    const s = rTop / dTop;
+    x *= s;
+    y = HALF_H + (y - HALF_H) * s;
+  }
+
+  // Spine-circle 3: distance from bottom spine hinge (0, -HALF_H)
+  const rBot = Math.hypot(1.0, cy + HALF_H) - 0.001;
+  const dBot = Math.hypot(x, y + HALF_H);
+  if (dBot > rBot) {
+    const s = rBot / dBot;
+    x *= s;
+    y = -HALF_H + (y + HALF_H) * s;
+  }
+
+  return { x, y };
+}
+
+function computeWeChatFoldUniforms(dir: 1 | -1, cy: number, px: number, py: number): {
+  mx: number;
+  my: number;
+  nx: number;
+  ny: number;
+  radius: number;
+  travel: number;
+} {
+  const cx = dir;
+  const vx = cx - px;
+  const vy = cy - py;
+  const travel = Math.hypot(vx, vy);
+
+  if (travel < 1e-4) {
+    return { mx: cx, my: cy, nx: dir, ny: 0, radius: 0, travel: 0 };
+  }
+
+  let nx = vx / travel;
+  let ny = vy / travel;
+  const mx = (cx + px) * 0.5;
+  const my = (cy + py) * 0.5;
+
+  // Lush silky curl cylinder radius (~0.092 mid-turn -> spans 8-9 mesh segments, casts deep LeafThrough-grade 3D shadow!)
+  const desiredR = Math.min(0.095, travel * 0.34);
+  const reqClear = HALF_PI * desiredR + 0.008;
+
+  const spineClearanceFor = (testNx: number, testNy: number) => {
+    const clearTop = mx * testNx + (my - HALF_H) * testNy;
+    const clearBot = mx * testNx + (my + HALF_H) * testNy;
+    return Math.min(clearTop, clearBot);
+  };
+
+  let clearance = spineClearanceFor(nx, ny);
+
+  // SPINE-TAUT ANGLE RELAXATION:
+  // If a steep diagonal pull brings the crease too close to a top/bottom spine corner,
+  // smoothly relax ny -> 0 (just as real bound paper pulls taut against the binding!)
+  // so the cylinder radius NEVER collapses to zero along a diagonal -> 100% ZERO sawtooth jaggies!
+  if (clearance < reqClear && Math.abs(ny) > 1e-4) {
+    const vertClear = spineClearanceFor(dir, 0); // = mx * dir >= 0
+    if (vertClear >= reqClear) {
+      let lo = 0;
+      let hi = 1;
+      for (let iter = 0; iter < 10; iter++) {
+        const mid = (lo + hi) * 0.5;
+        const tNy = ny * mid;
+        const tNx = dir * Math.sqrt(Math.max(0, 1 - tNy * tNy));
+        if (spineClearanceFor(tNx, tNy) >= reqClear) lo = mid;
+        else hi = mid;
+      }
+      ny *= lo;
+      nx = dir * Math.sqrt(Math.max(0, 1 - ny * ny));
+      clearance = spineClearanceFor(nx, ny);
+    } else {
+      // Near final spine crossing (last ~14% of turn): fold is purely vertical (aligned with grid columns!)
+      // so tapering radius cleanly to 0 produces a razor-straight vertical crease with ZERO jaggies!
+      nx = dir;
+      ny = 0;
+      clearance = vertClear;
+    }
+  }
+
+  const rSpine = Math.max(0, (clearance - 0.002) / HALF_PI);
+  const radius = Math.max(0, Math.min(desiredR, rSpine));
+
+  return { mx, my, nx, ny, radius, travel };
 }
 
 // ---------------------------------------------------------------------------
-// LeafThrough Spread Sheet Vertex & Paper Material Shader
+// Unified Vertex + Fragment Shader:
+//  - Resting open pages: 100% LeafThrough 4-zone arch + 3-octave FBM wrinkles + cotton-rag fiber grain + ink gloss
+//  - Active interior turn: Custom WeChat Read finger-locked 3D cylindrical corner-peel + lush ridge/flap shadow!
+//  - Hardcover & Closing: Clean rigid spine-hinge rotation with ZERO interior bleed-through!
 // ---------------------------------------------------------------------------
-const LEAF_SPREAD_VERTEX_GLSL = /* glsl */ `
+const HYBRID_BOOK_VERTEX_GLSL = /* glsl */ `
 const float SHEET_ASPECT = ${H.toFixed(5)};
+const float HALF_H = ${HALF_H.toFixed(5)};
+const float PI_VAL = 3.14159265;
+const float HALF_PI_VAL = 1.57079633;
 const float NORMAL_EPSILON = ${NORMAL_EPSILON.toFixed(4)};
 const float SHADOW_OFFSET_X = 0.004;
+
+// LeafThrough resting arch profile (generous luminous dome + deep gutter valley!)
 const float LIFT_MAX_X = 0.14;
 const float LIFT_MAX_Z = 0.050;
 const float LIFT_DIP_X = 0.56;
@@ -369,96 +470,121 @@ const float LIFT_MID_Z = 0.048;
 const float LIFT_EDGE_Z = 0.033;
 const float WRINKLE_AMP = 0.13;
 
-uniform float uFlipProgress;
-uniform float uWrinkleSide;
-uniform float uWrinkleScale;
+uniform float uDir;
+uniform float uFoldActive;
+uniform float uRigidHinge;
+uniform float uHingeAngle;
+uniform vec2 uFoldM;
+uniform vec2 uFoldN;
+uniform float uRadius;
 uniform float uBulgeScale;
-uniform float uBendAngle;
-uniform vec2 uFold;
-uniform vec2 uCurl;
-uniform vec2 uFlipRotation;
-uniform float uDirection;
+uniform float uWrinkleScale;
+uniform float uWrinkleSide;
+uniform float uFlipProgress;
 uniform float uStackLift;
 uniform float uStackGap;
 
 attribute vec3 aNoise;
 
 float sheetRestingLift(float x) {
-  if (x <= LIFT_MAX_X) return LIFT_MAX_Z * sin((x / LIFT_MAX_X) * 1.57079633);
+  if (x <= LIFT_MAX_X) return LIFT_MAX_Z * sin((x / LIFT_MAX_X) * HALF_PI_VAL);
   if (x <= LIFT_DIP_X) return mix(LIFT_MAX_Z, LIFT_DIP_Z, smoothstep(LIFT_MAX_X, LIFT_DIP_X, x));
   if (x <= LIFT_MID_X) return mix(LIFT_DIP_Z, LIFT_MID_Z, smoothstep(LIFT_DIP_X, LIFT_MID_X, x));
   float t = (x - LIFT_MID_X) / (1.0 - LIFT_MID_X);
-  return mix(LIFT_MID_Z, LIFT_EDGE_Z, 1.0 - cos(t * 1.57079633));
+  return mix(LIFT_MID_Z, LIFT_EDGE_Z, 1.0 - cos(t * HALF_PI_VAL));
 }
 
-vec3 sheetPosition(vec2 uv, float noise) {
+vec3 evalBookSheet(vec2 uv, float noise, out float creaseU, out vec3 analyticN) {
   float x = uv.x;
   float y = (uv.y - 0.5) * SHEET_ASPECT;
 
-  float wrinkle = uWrinkleSide * (mix(noise, 1.0 - noise, uFlipProgress) - 0.5) * smoothstep(0.0, 0.35, x) * WRINKLE_AMP * uWrinkleScale * uStackLift;
   float lift = sheetRestingLift(x) * uBulgeScale * uStackLift;
+  float wrinkle = uWrinkleSide * (mix(noise, 1.0 - noise, uFlipProgress) - 0.5) * smoothstep(0.0, 0.35, x) * WRINKLE_AMP * uWrinkleScale * uStackLift;
 
-  // Constant-curvature sculptural 3D page bend past the tilted fold line (ZERO jagged staircase edges!)
-  float u = x * uFold.x + y * uFold.y;
-  float v = -x * uFold.y + y * uFold.x;
-  float beyond = max(0.0, u - uCurl.x);
-  float angle = (beyond / max(0.001, uCurl.y)) * uBendAngle;
-  float sinc = abs(angle) < 1e-4 ? 1.0 : sin(angle) / angle;
-  float versine = abs(angle) < 1e-4 ? 0.0 : (1.0 - cos(angle)) / angle;
-  float bentU = u - beyond + beyond * sinc;
-  float bentZ = -uDirection * beyond * versine;
+  // Mode 1: Rigid hardcover hinge (Front/Back boards & monotonic closing sequence)
+  if (uRigidHinge > 0.5) {
+    creaseU = -1.0;
+    float ca = cos(uHingeAngle);
+    float sa = sin(uHingeAngle);
+    float flatFactor = 1.0 - sin(uHingeAngle);
+    analyticN = normalize(vec3(-sa, 0.0, ca));
+    return vec3(x * ca, y, x * sa + (lift + wrinkle) * flatFactor + uStackGap);
+  }
 
-  vec3 p = vec3(bentU * uFold.x - v * uFold.y, bentU * uFold.y + v * uFold.x, bentZ);
+  vec2 basePos = vec2(uDir * x, y);
 
-  // Rotate cleanly about the spine x = 0
-  p = vec3(
-    p.x * uFlipRotation.x - p.z * uFlipRotation.y,
-    p.y,
-    p.x * uFlipRotation.y + p.z * uFlipRotation.x
-  );
+  // Mode 2: Resting open interior page (exact LeafThrough resting arch + organic FBM wrinkles!)
+  if (uFoldActive < 0.5) {
+    creaseU = -1.0;
+    analyticN = vec3(0.0, 0.0, uDir);
+    return vec3(basePos, lift + wrinkle + uStackGap);
+  }
 
-  p.z += lift + wrinkle + uStackGap;
+  // Mode 3: Custom WeChat Read finger-locked 3D cylindrical curl!
+  float dSigned = dot(basePos - uFoldM, uFoldN);
+  float u = dSigned + HALF_PI_VAL * uRadius;
+  creaseU = u;
+
+  // Smoothly blend resting arch down to 0 right as the paper enters the curl lip (C1 seamless transition!)
+  float approachFlat = smoothstep(-0.22, -0.01, u);
+  float baseZ = (lift + wrinkle * 0.45) * (1.0 - approachFlat);
+
+  vec3 p;
+  if (u <= 0.0) {
+    p = vec3(basePos, baseZ);
+    analyticN = vec3(0.0, 0.0, uDir);
+  } else if (uRadius > 1e-4 && u < PI_VAL * uRadius) {
+    float theta = u / uRadius;
+    vec2 xy = basePos + (uRadius * sin(theta) - u) * uFoldN;
+    float z = uRadius * (1.0 - cos(theta));
+    p = vec3(xy, z);
+    analyticN = normalize(vec3(-sin(theta) * uFoldN, cos(theta))) * uDir;
+  } else {
+    vec2 xy = basePos + (PI_VAL * uRadius - 2.0 * u) * uFoldN;
+    // Slight paper-thickness clearance (+0.004) guarantees folded flap NEVER z-fights with unfolded base!
+    float z = 2.0 * uRadius + 0.004;
+    p = vec3(xy, z);
+    analyticN = vec3(0.0, 0.0, -uDir);
+  }
+
+  p.z += uStackGap;
   return p;
 }
 `;
 
-function createLeafSheetMaterial(
+function createHybridSheetMaterial(
   frontTex: THREE.Texture,
   backTex: THREE.Texture,
   patternTex: THREE.Texture,
   frontIsCover: boolean,
-  backIsCover: boolean,
-  sharedShading: {
-    spineContact: THREE.IUniform<THREE.Vector3>;
-    lightDirection: THREE.IUniform<THREE.Vector3>;
-  }
+  backIsCover: boolean
 ): {
   material: THREE.MeshStandardMaterial;
   depthMaterial: THREE.MeshDepthMaterial;
   uniforms: Record<string, THREE.IUniform>;
 } {
   const uniforms: Record<string, THREE.IUniform> = {
-    uFlipProgress: { value: 0 },
-    uWrinkleSide: { value: -1 },
-    uWrinkleScale: { value: 0 },
-    uBulgeScale: { value: 0 },
-    uBendAngle: { value: 0 },
-    uFold: { value: new THREE.Vector2(1, 0) },
-    uCurl: { value: new THREE.Vector2(0, 1) },
-    uFlipRotation: { value: new THREE.Vector2(1, 0) },
-    uDirection: { value: 1 },
-    uStackLift: { value: 1 },
-    uStackGap: { value: 0 },
+    uDir: { value: 1.0 },
+    uFoldActive: { value: 0.0 },
+    uRigidHinge: { value: frontIsCover || backIsCover ? 1.0 : 0.0 },
+    uHingeAngle: { value: 0.0 },
+    uFoldM: { value: new THREE.Vector2(1, 0) },
+    uFoldN: { value: new THREE.Vector2(1, 0) },
+    uRadius: { value: 0.0 },
+    uBulgeScale: { value: 0.0 },
+    uWrinkleScale: { value: 0.0 },
+    uWrinkleSide: { value: -1.0 },
+    uFlipProgress: { value: 0.0 },
+    uStackLift: { value: 1.0 },
+    uStackGap: { value: 0.0 },
     uFrontIsCover: { value: frontIsCover ? 1.0 : 0.0 },
     uBackIsCover: { value: backIsCover ? 1.0 : 0.0 },
     uFront: { value: frontTex },
     uBack: { value: backTex },
     uPattern: { value: patternTex },
-    uSpineContact: sharedShading.spineContact,
-    uLightDirection: sharedShading.lightDirection,
   };
 
-  // Authentic LeafThrough editorial paper PBR balance (silky dome sheen + fine tooth!)
+  // Exact LeafThrough editorial paper PBR balance (silky arch sheen + tactile cotton tooth!)
   const material = new THREE.MeshStandardMaterial({
     side: THREE.DoubleSide,
     roughness: 0.50,
@@ -468,22 +594,30 @@ function createLeafSheetMaterial(
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader =
-      `${LEAF_SPREAD_VERTEX_GLSL}\nvarying vec2 vSheetUv;\nvarying vec3 vSheetPosition;\n` +
+      `${HYBRID_BOOK_VERTEX_GLSL}\nvarying vec2 vSheetUv;\nvarying float vCreaseU;\n` +
       shader.vertexShader
         .replace(
           '#include <beginnormal_vertex>',
           `#include <beginnormal_vertex>
-          vec2 sheetStep = vec2(NORMAL_EPSILON, NORMAL_EPSILON / SHEET_ASPECT);
-          vec3 sheetP = sheetPosition(uv, aNoise.x);
-          vec3 sheetPx = sheetPosition(uv + vec2(sheetStep.x, 0.0), aNoise.y);
-          vec3 sheetPy = sheetPosition(uv + vec2(0.0, sheetStep.y), aNoise.z);
-          objectNormal = normalize(cross(sheetPx - sheetP, sheetPy - sheetP));`
+          float cU0, cUx, cUy;
+          vec3 aN0, aNx, aNy;
+          vec3 sheetP = evalBookSheet(uv, aNoise.x, cU0, aN0);
+          if (uFoldActive > 0.5 && cU0 > -0.05) {
+            // Exact smooth analytic cylinder normal across the curling ridge & flap (zero stair-stepping!)
+            objectNormal = aN0;
+          } else {
+            // Exact LeafThrough finite-difference normal across the resting page dome & subtle FBM wrinkles!
+            vec2 sheetStep = vec2(NORMAL_EPSILON, NORMAL_EPSILON / SHEET_ASPECT);
+            vec3 sheetPx = evalBookSheet(uv + vec2(sheetStep.x, 0.0), aNoise.y, cUx, aNx);
+            vec3 sheetPy = evalBookSheet(uv + vec2(0.0, sheetStep.y), aNoise.z, cUy, aNy);
+            objectNormal = normalize(cross(sheetPx - sheetP, sheetPy - sheetP));
+          }`
         )
         .replace(
           '#include <begin_vertex>',
           `vec3 transformed = sheetP;
           vSheetUv = uv;
-          vSheetPosition = sheetP;`
+          vCreaseU = cU0;`
         );
 
     shader.fragmentShader =
@@ -491,31 +625,15 @@ function createLeafSheetMaterial(
       const float PATTERN_SIZE = 1.46;
       const float PATTERN_ROUGHNESS = 0.33;
       const float INK_GLOSS = 0.33;
-      const float CONTACT_REACH = 0.045;
       uniform sampler2D uFront;
       uniform sampler2D uBack;
       uniform sampler2D uPattern;
       uniform float uFrontIsCover;
       uniform float uBackIsCover;
-      uniform vec3 uSpineContact;
-      uniform vec3 uLightDirection;
+      uniform float uFoldActive;
+      uniform float uRadius;
       varying vec2 vSheetUv;
-      varying vec3 vSheetPosition;
-
-      // Exact LeafThrough spine contact shadow: eliminates light-leak seam right at the binding crease!
-      float sheetContactShadow(vec3 p, float intensity) {
-        if (uSpineContact.z < 0.5) return 1.0;
-        vec3 across = vec3(uSpineContact.x, 0.0, uSpineContact.y);
-        vec3 nrm = vec3(-uSpineContact.y, 0.0, uSpineContact.x);
-        float facing = dot(nrm, uLightDirection);
-        if (abs(facing) < 1e-4) return 1.0;
-        float t = -dot(nrm, p) / facing;
-        if (t <= 1e-4) return 1.0;
-        vec3 hit = p + t * uLightDirection;
-        float along = dot(hit, across);
-        if (along <= 0.0 || along > CONTACT_REACH || abs(hit.y) > SHEET_ASPECT * 0.5) return 1.0;
-        return 1.0 - intensity;
-      }\n` +
+      varying float vCreaseU;\n` +
       shader.fragmentShader
         .replace(
           '#include <normal_fragment_begin>',
@@ -532,12 +650,28 @@ function createLeafSheetMaterial(
           float isCoverFace = gl_FrontFacing ? uFrontIsCover : uBackIsCover;
           float isHardcoverSheet = max(uFrontIsCover, uBackIsCover);
           float showThrough = (1.0 - isHardcoverSheet) * 0.042;
-          vec4 sheetColor = faceColor;
-          sheetColor.rgb *= mix(vec3(1.0), otherColor.rgb, showThrough);
-          diffuseColor *= sheetColor;
+          vec3 sheetRgb = faceColor.rgb * mix(vec3(1.0), otherColor.rgb, showThrough);
+
+          // Subtle physical self-occlusion inside the cylindrical curl valley (enhances 3D roll depth alongside real shadow map!)
+          if (uFoldActive > 0.5 && uRadius > 0.002) {
+            float arcLen = 3.14159265 * uRadius;
+            if (vCreaseU < 0.0) {
+              float approachAO = exp(vCreaseU / max(0.035, uRadius * 1.4)) * 0.12;
+              sheetRgb *= (1.0 - approachAO);
+            } else if (vCreaseU < arcLen) {
+              float tCyl = vCreaseU / arcLen;
+              float innerValley = (1.0 - smoothstep(0.0, 0.25, tCyl)) * 0.11;
+              sheetRgb *= (1.0 - innerValley);
+            } else {
+              float backDist = vCreaseU - arcLen;
+              float flapValley = exp(-backDist / max(0.04, uRadius * 1.7)) * 0.13;
+              sheetRgb *= (1.0 - flapValley);
+            }
+          }
+
+          diffuseColor *= vec4(sheetRgb, 1.0);
           float inkAmount = 1.0 - dot(faceColor.rgb, vec3(0.299, 0.587, 0.114));`
         )
-        .replace('#include <lights_fragment_begin>', patchContactShadow(THREE.ShaderChunk.lights_fragment_begin))
         .replace(
           '#include <roughnessmap_fragment>',
           `#include <roughnessmap_fragment>
@@ -556,7 +690,7 @@ function createLeafSheetMaterial(
 
     shader.fragmentShader = patchSoftBasicShadows(shader.fragmentShader);
   };
-  material.customProgramCacheKey = () => 'leafthrough-book-sheet-v1';
+  material.customProgramCacheKey = () => 'hybrid-leaf-wechat-sheet-v1';
 
   const depthMaterial = new THREE.MeshDepthMaterial({
     depthPacking: THREE.RGBADepthPacking,
@@ -565,13 +699,15 @@ function createLeafSheetMaterial(
   depthMaterial.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader =
-      `${LEAF_SPREAD_VERTEX_GLSL}\n` +
+      `${HYBRID_BOOK_VERTEX_GLSL}\n` +
       shader.vertexShader.replace(
         '#include <begin_vertex>',
-        `vec3 transformed = sheetPosition(uv, aNoise.x) - vec3(SHADOW_OFFSET_X, 0.0, 0.0);`
+        `float dCu;
+        vec3 dAn;
+        vec3 transformed = evalBookSheet(uv, aNoise.x, dCu, dAn) - vec3(SHADOW_OFFSET_X, 0.0, 0.0);`
       );
   };
-  depthMaterial.customProgramCacheKey = () => 'leafthrough-book-depth-v1';
+  depthMaterial.customProgramCacheKey = () => 'hybrid-leaf-wechat-depth-v1';
 
   return { material, depthMaterial, uniforms };
 }
@@ -586,17 +722,12 @@ function sheetsUnder(index: number, count: number, progress: number): number {
   return count - 1 - index + (2 * index - count + 1) * t * t * (3 - 2 * t);
 }
 
-function approach(smoothTime: number, dt: number): number {
-  return 1 - Math.pow(1e-3, dt / smoothTime);
-}
-
 /**
  * Unified Single-Book 3D Reader combining:
- *  - Seamless 3D book flight directly off/onto its walnut shelf slot
- *  - Authentic LeafThrough cotton-rag paper texture, resting dome, organic wrinkles & crisp Vogel-disk turning shadows
- *  - Responsive corner-tilted smooth 3D page turns (click or press/drag only — calm on hover!)
- *  - Direct in-page clickable hotspots (audio play/pause, links, related books, PPTX download)
- *  - Strictly monotonic cover-outside closing animation with ZERO interior bleed-through!
+ *  - Custom WeChat Read (微信读书仿真翻页) 1-to-1 finger-locked 3D corner-peel cylindrical curl (with zero sawtooth jaggies!)
+ *  - Authentic LeafThrough cotton-rag paper texture, resting page dome, organic FBM wrinkles, ink gloss & 2048px Vogel-disk soft cast shadows
+ *  - Seamless single-book 3D shelf flight & strictly monotonic cover-outside closing (plus solid 180° flip close from Back Cover!)
+ *  - Direct in-page clickable hotspots & calm hover behavior (only turns on click or press/drag!)
  */
 export class ConicalBookReader {
   private mountEl: HTMLElement;
@@ -613,11 +744,6 @@ export class ConicalBookReader {
   private hotspotHighlightMesh: THREE.Mesh;
   private shadowFloor: THREE.Mesh;
   private sunLight: THREE.DirectionalLight;
-  private sunWorldPos = new THREE.Vector3();
-  private sharedShading = {
-    spineContact: { value: new THREE.Vector3(1, 0, 0) },
-    lightDirection: { value: new THREE.Vector3(-3.5, 1.3, 4.1).normalize() },
-  };
   private sheets: SheetState[] = [];
   private hotspots: PageHotspot[];
   private disposables: { dispose: () => void }[] = [];
@@ -639,7 +765,7 @@ export class ConicalBookReader {
   private flightMode: 'idle' | 'opening' | 'closing-pages' | 'closing-fly' = 'idle';
   private flightProgress = 1;
   private flightStart = 0;
-  private flightDuration = 580;
+  private flightDuration = 560;
   private coverTriggered = false;
   private closingFromBack = false;
   private openEnvSmooth = 0;
@@ -655,26 +781,21 @@ export class ConicalBookReader {
     onHotspotClick?: (hotspot: PageHotspot) => void;
   };
 
-  // Drag & Hotspot interaction state (calm on hover — no auto-curl!)
+  // Drag & Hotspot state (calm on hover — never auto-curls!)
   private raycaster = new THREE.Raycaster();
   private bookPlane = new THREE.Plane();
   private hitVec = new THREE.Vector3();
-  private tempLightDir = new THREE.Vector3();
-  private tempInvQuat = new THREE.Quaternion();
-  private dragWidthPx = 800;
-
   private drag: {
     pointerId: number;
     sheetIdx: number;
-    forward: boolean;
-    base: number;
-    targetProgress: number;
-    speed: number;
+    dir: 1 | -1;
+    cornerY: number;
     startClientX: number;
     startClientY: number;
+    lastLocalX: number;
+    velX: number;
     moved: boolean;
     pressedHotspot: PageHotspot | null;
-    targetCurve: SheetCurve;
     cornerTag: string;
   } | null = null;
 
@@ -709,7 +830,7 @@ export class ConicalBookReader {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 2, 2.5));
     this.renderer.setSize(w, h);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    // Match LeafThrough crisp luminous archival paper tonality (avoids muddy gray ACES crush on white/ivory paper!)
+    // Authentic LeafThrough luminous archival paper tonality (zero muddy ACES gray crush!)
     this.renderer.toneMapping = THREE.NoToneMapping;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = SOFT_BASIC_SHADOW_CHUNK ? THREE.BasicShadowMap : THREE.PCFSoftShadowMap;
@@ -739,19 +860,19 @@ export class ConicalBookReader {
 
     this.computeReadingAndShelfPoses(w, h, lp ?? null);
 
-    // Authentic LeafThrough studio lighting: bright neutral-warm sky + raking directional sun from (-3.5, 1.3, 4.1)
-    // Produces sweeping silky specular sheen across the page arch, deep gutter depth, & crisp cast turning shadows!
+    // Authentic LeafThrough studio lighting: luminous sky bounce + raking side sun (-3.5, 1.3, 4.1)
+    // Produces sweeping silky arch highlights, deep gutter depth, and crisp soft shadows under the curled flap!
     const hemi = new THREE.HemisphereLight('#fffdf9', '#a69d94', 1.46);
     this.scene.add(hemi);
 
     const S = this.readScale.y;
     this.sunLight = new THREE.DirectionalLight('#fffbf4', 2.02);
-    this.sunWorldPos
-      .copy(this.readCenterPos)
+    const sunWorldPos = this.readCenterPos
+      .clone()
       .addScaledVector(this.camRight, -3.5 * S)
       .addScaledVector(this.camUp, 1.3 * S)
       .addScaledVector(this.camForward, -4.1 * S);
-    this.sunLight.position.copy(this.sunWorldPos);
+    this.sunLight.position.copy(sunWorldPos);
     this.sunLight.target.position.copy(this.readCenterPos);
     this.sunLight.castShadow = true;
     this.sunLight.shadow.mapSize.set(2048, 2048);
@@ -765,7 +886,7 @@ export class ConicalBookReader {
     this.sunLight.shadow.radius = 2.6;
     this.scene.add(this.sunLight, this.sunLight.target);
 
-    // Soft floating drop shadow receiver directly behind the book (catches crisp LeafThrough outer turn shadow!)
+    // Soft floating drop shadow receiver directly behind the book (Vogel-disk filtered!)
     const shadowFloorGeo = new THREE.PlaneGeometry(5.2, 3.8);
     const shadowFloorMat = new THREE.ShadowMaterial({ opacity: 0.24 });
     shadowFloorMat.onBeforeCompile = (program) => {
@@ -777,7 +898,7 @@ export class ConicalBookReader {
     this.bookGroup.add(this.shadowFloor);
     this.disposables.push(shadowFloorGeo, shadowFloorMat);
 
-    // Subtle warm golden in-page hover highlight quad (for clickable audio/links/recommended books)
+    // Subtle warm golden in-page hover highlight quad
     const hlGeo = new THREE.PlaneGeometry(1, 1);
     const hlMat = new THREE.MeshBasicMaterial({
       color: new THREE.Color('#c88b32'),
@@ -821,7 +942,7 @@ export class ConicalBookReader {
     this.spineBridgeMesh.position.set(0, 0, -0.016);
     this.spineBridgeMesh.castShadow = true;
 
-    // Closed-book physical 3D spine (exact original spine canvas!) & layered page block
+    // Closed-book physical 3D spine, layered page block & solid Back Cover
     const closedSpineGeo = new THREE.PlaneGeometry(this.closedThickness, H);
     closedSpineGeo.rotateY(-Math.PI / 2);
     let spineShellMat: THREE.MeshStandardMaterial;
@@ -861,8 +982,7 @@ export class ConicalBookReader {
 
     const closedBackGeo = new THREE.PlaneGeometry(1, H);
     closedBackGeo.rotateY(Math.PI);
-    const backCoverCanvas = opts.canvases[opts.canvases.length - 1];
-    const closedBackTex = new THREE.CanvasTexture(backCoverCanvas);
+    const closedBackTex = new THREE.CanvasTexture(opts.canvases[opts.canvases.length - 1]);
     closedBackTex.colorSpace = THREE.SRGBColorSpace;
     closedBackTex.anisotropy = Math.min(8, this.renderer.capabilities.getMaxAnisotropy());
     closedBackTex.needsUpdate = true;
@@ -886,7 +1006,7 @@ export class ConicalBookReader {
     );
     this.scene.add(this.bookGroup);
 
-    const sheetGeo = createLeafSpreadGeometry();
+    const sheetGeo = createHighResSheetGeometry();
     const patternTex = createPaperPatternTexture(this.renderer);
     this.disposables.push(sheetGeo, patternTex);
 
@@ -917,13 +1037,12 @@ export class ConicalBookReader {
       const frontIsCover = i === 0;
       const backIsCover = i === sheetCount - 1;
       const isHardcover = frontIsCover || backIsCover;
-      const { material, depthMaterial, uniforms } = createLeafSheetMaterial(
+      const { material, depthMaterial, uniforms } = createHybridSheetMaterial(
         frontTex,
         backTex,
         patternTex,
         frontIsCover,
-        backIsCover,
-        this.sharedShading
+        backIsCover
       );
       this.disposables.push(material, depthMaterial);
 
@@ -934,7 +1053,7 @@ export class ConicalBookReader {
       mesh.frustumCulled = false;
       this.bookGroup.add(mesh);
 
-      const initProg = i < this.current ? 1 : 0;
+      const initialSide: 0 | 1 = i < this.current ? 1 : 0;
       const lift0 = stackLift(i, sheetCount, 0);
       const lift1 = stackLift(i, sheetCount, 1);
 
@@ -947,15 +1066,19 @@ export class ConicalBookReader {
         uniforms,
         frontTex,
         backTex,
-        progress: initProg,
-        direction: 1,
-        directionSmooth: 1,
-        curve: { arc: 0, angleDeg: 0 },
-        curveTarget: { arc: 0, angleDeg: 0 },
-        wobble: { arc: 0.5, angle: 0.5, tilt: 0 },
+        side: initialSide,
+        active: false,
+        dir: initialSide === 1 ? -1 : 1,
+        cornerY: -HALF_H,
+        pointerX: initialSide === 1 ? -1 : 1,
+        pointerY: -HALF_H,
+        targetX: initialSide === 1 ? -1 : 1,
+        targetY: -HALF_H,
+        progress: initialSide,
         liftBase: lift0,
         liftSpan: lift1 - lift0,
         flight: null,
+        rigidClose: null,
       });
     }
 
@@ -993,8 +1116,6 @@ export class ConicalBookReader {
     const fitH = 1.40 * H * S;
     const dRead = Math.max((fitH * 0.5) / tanHalf, (fitW * 0.5) / (tanHalf * aspect));
     const visibleH = 2 * dRead * tanHalf;
-    const visibleW = visibleH * aspect;
-    this.dragWidthPx = Math.max(260, ((2.0 * S) / Math.max(1e-4, visibleW)) * w);
 
     this.readCenterPos
       .copy(this.camera.position)
@@ -1036,56 +1157,6 @@ export class ConicalBookReader {
     if (!this.raycaster.ray.intersectPlane(this.bookPlane, this.hitVec)) return null;
     this.bookGroup.updateMatrixWorld();
     return this.bookGroup.worldToLocal(this.hitVec.clone());
-  }
-
-  private randomWobble(): { arc: number; angle: number; tilt: number } {
-    return {
-      arc: Math.random(),
-      angle: Math.random(),
-      tilt: 2 * Math.random() - 1,
-    };
-  }
-
-  private arcLimit(angleDeg: number): number {
-    const t = (Math.abs(angleDeg) * PI) / 180;
-    const reach = Math.cos(t) / Math.max(0.15, 1 - HALF_H * Math.sin(t));
-    return CURVE.cornerRollMax / (PI * reach);
-  }
-
-  private restingArc(wobble: { arc: number }, angleDeg: number): number {
-    return Math.min(CURVE.arc * (1 - wobble.arc * CURVE.arcJitter), this.arcLimit(angleDeg));
-  }
-
-  /**
-   * LeafThrough directional tilt curve: grabbing near the top tilts the top edge first,
-   * grabbing near the bottom tilts the bottom edge first, grabbing middle sweeps cleanly!
-   */
-  private curveForLocal(local: THREE.Vector3 | null, sheet: SheetState): SheetCurve {
-    if (sheet.isHardcover) {
-      return { arc: 0, angleDeg: 0 };
-    }
-    let angleDeg = 0;
-    if (local) {
-      let deg = (Math.atan2(local.y, local.x) * 180) / PI;
-      if (deg > 90) deg = 180 - deg;
-      if (deg < -90) deg = -180 - deg;
-      const jitter = 1 - sheet.wobble.angle * CURVE.angleJitter;
-      angleDeg = THREE.MathUtils.clamp(
-        -(deg / 90) * CURVE.maxTiltDeg * Math.hypot(local.x, local.y) * jitter + sheet.wobble.tilt * CURVE.tiltJitterDeg,
-        -CURVE.maxTiltDeg,
-        CURVE.maxTiltDeg
-      );
-    }
-    return { arc: this.restingArc(sheet.wobble, angleDeg), angleDeg };
-  }
-
-  private setSheetCurve(sheet: SheetState, curve: SheetCurve, snap: boolean): void {
-    sheet.curveTarget.arc = curve.arc;
-    sheet.curveTarget.angleDeg = curve.angleDeg;
-    if (snap) {
-      sheet.curve.arc = curve.arc;
-      sheet.curve.angleDeg = curve.angleDeg;
-    }
   }
 
   private findHotspotAt(local: THREE.Vector3): PageHotspot | null {
@@ -1150,9 +1221,11 @@ export class ConicalBookReader {
         if (this.flightMode !== 'idle') return;
 
         if (this.drag && e.pointerId === this.drag.pointerId) {
+          const local = this.screenToBookLocal(e.clientX, e.clientY);
+          if (!local) return;
           const dx = e.clientX - this.drag.startClientX;
           const dy = e.clientY - this.drag.startClientY;
-          if (!this.drag.moved && dx * dx + dy * dy > DRAG.clickSlopPx * DRAG.clickSlopPx) {
+          if (!this.drag.moved && dx * dx + dy * dy > 36) {
             this.drag.moved = true;
             this.drag.pressedHotspot = null;
             this.updateHotspotHighlight(null);
@@ -1163,14 +1236,18 @@ export class ConicalBookReader {
           const sheet = this.sheets[this.drag.sheetIdx];
           if (!sheet) return;
 
-          this.drag.targetProgress = THREE.MathUtils.clamp(
-            this.drag.base - dx / this.dragWidthPx / DRAG.distance,
-            0,
-            1
-          );
-          const local = this.screenToBookLocal(e.clientX, e.clientY);
-          this.drag.targetCurve = this.curveForLocal(local, sheet);
-          this.mountEl.dataset.curlState = `${this.drag.cornerTag}|p=${this.drag.targetProgress.toFixed(2)}|tilt=${this.drag.targetCurve.angleDeg.toFixed(1)}`;
+          const clamped = clampWeChatTarget(this.drag.dir, this.drag.cornerY, local.x, local.y);
+          sheet.active = true;
+          sheet.dir = this.drag.dir;
+          sheet.cornerY = this.drag.cornerY;
+          sheet.targetX = clamped.x;
+          sheet.targetY = clamped.y;
+
+          this.drag.velX = (clamped.x - this.drag.lastLocalX) / 0.016;
+          this.drag.lastLocalX = clamped.x;
+
+          const fold = computeWeChatFoldUniforms(sheet.dir, sheet.cornerY, clamped.x, clamped.y);
+          this.mountEl.dataset.curlState = `${this.drag.cornerTag}|px=${clamped.x.toFixed(2)},py=${clamped.y.toFixed(2)}|nx=${fold.nx.toFixed(2)},ny=${fold.ny.toFixed(2)}|r=${fold.radius.toFixed(3)}`;
           return;
         }
 
@@ -1193,7 +1270,7 @@ export class ConicalBookReader {
         this.updateHotspotHighlight(null);
         dom.title = '';
 
-        // Calm pages on hover — never auto-curl until click or press/drag!
+        // Calm pages on hover — never auto-curl until the user clicks or presses/drags!
         const isRight = local.x >= 0;
         const canTurn = isRight ? this.current < this.sheets.length : this.current > 0;
         dom.style.cursor = canTurn ? 'grab' : 'default';
@@ -1223,6 +1300,7 @@ export class ConicalBookReader {
 
         const pressedHotspot = this.findHotspotAt(local);
         const isRight = local.x >= 0;
+        const dir: 1 | -1 = isRight ? 1 : -1;
         const canTurn = isRight ? this.current < this.sheets.length : this.current > 0;
 
         if (!canTurn) {
@@ -1234,29 +1312,34 @@ export class ConicalBookReader {
         const sheet = this.sheets[sheetIdx];
         if (!sheet) return;
 
+        // Snap grabbed corner cleanly to Top Corner, Bottom Corner, or exact Middle-Edge Y
         const yNorm = local.y / HALF_H;
+        const cornerY = yNorm > 0.28 ? HALF_H : yNorm < -0.28 ? -HALF_H : THREE.MathUtils.clamp(local.y, -HALF_H, HALF_H);
         const vTag = yNorm > 0.28 ? 'top' : yNorm < -0.28 ? 'bottom' : 'middle';
         const hTag = isRight ? 'right' : 'left';
 
-        if (!sheet.flight) {
-          sheet.wobble = this.randomWobble();
-          this.setSheetCurve(sheet, this.curveForLocal(local, sheet), true);
-        }
         sheet.flight = null;
-        sheet.direction = isRight ? 1 : -1;
+        sheet.rigidClose = null;
+        if (!sheet.active) {
+          sheet.dir = dir;
+          sheet.cornerY = cornerY;
+          sheet.pointerX = dir * 0.995;
+          sheet.pointerY = cornerY;
+          sheet.targetX = dir * 0.995;
+          sheet.targetY = cornerY;
+        }
 
         this.drag = {
           pointerId: e.pointerId,
           sheetIdx,
-          forward: isRight,
-          base: sheet.progress,
-          targetProgress: sheet.progress,
-          speed: 0,
+          dir,
+          cornerY,
           startClientX: e.clientX,
           startClientY: e.clientY,
+          lastLocalX: dir,
+          velX: 0,
           moved: false,
           pressedHotspot,
-          targetCurve: { ...sheet.curveTarget },
           cornerTag: `${vTag}-${hTag}`,
         };
 
@@ -1288,6 +1371,7 @@ export class ConicalBookReader {
 
       // Clean click on an in-page hotspot -> activate without turning!
       if (!d.moved && !cancelled && d.pressedHotspot) {
+        sheet.active = false;
         this.callbacks.onHotspotClick?.(d.pressedHotspot);
         return;
       }
@@ -1295,59 +1379,87 @@ export class ConicalBookReader {
       if (!d.moved) {
         if (!cancelled) {
           this.callbacks.onTurnStart?.();
-          this.flySheet(d.sheetIdx, d.forward, d.forward ? 1 : 0, CLICK_FLIP_TIME);
+          this.launchWeChatTurn(d.sheetIdx, d.dir, d.cornerY, d.dir > 0 ? 1 : 0, 560);
+        } else {
+          sheet.active = false;
         }
         return;
       }
 
-      const travelled = d.forward ? d.targetProgress - d.base : d.base - d.targetProgress;
-      const flick = d.forward ? d.speed > 1.3 : d.speed < -1.3;
-      const committed = !cancelled && (travelled >= DRAG.commitThreshold || flick);
-      const to = d.forward === committed ? 1 : 0;
-      const speed = to === 1 ? d.speed : -d.speed;
-      const remaining = Math.max(Math.abs(to - sheet.progress), 1e-3);
-      const durationSec = DRAG.fallTime * Math.pow(remaining, DRAG.fallTimeExponent);
-      const launch = THREE.MathUtils.clamp((speed * durationSec) / remaining, 0, 2);
+      // Release after drag: commit turn if dragged > 20% across OR flicked briskly; otherwise spring cleanly back!
+      const draggedFrac = d.dir > 0 ? (1.0 - sheet.pointerX) * 0.5 : (sheet.pointerX + 1.0) * 0.5;
+      const flickCommit = d.dir > 0 ? d.velX < -1.8 : d.velX > 1.8;
+      const commit = !cancelled && (draggedFrac >= 0.20 || flickCommit);
+      const targetSide: 0 | 1 = d.dir > 0 ? (commit ? 1 : 0) : commit ? 0 : 1;
+      const toX = targetSide === 1 ? -1.0 : 1.0;
+      const toY = d.cornerY;
+      const rem = Math.hypot(toX - sheet.pointerX, toY - sheet.pointerY);
+      const dur = 180 + Math.sqrt(Math.max(0.05, rem)) * 270;
 
-      this.commitSheet(d.sheetIdx, to);
-      sheet.direction = d.forward ? 1 : -1;
       sheet.flight = {
-        from: sheet.progress,
-        to,
-        direction: d.forward ? 1 : -1,
+        dir: d.dir,
+        cornerY: d.cornerY,
+        fromX: sheet.pointerX,
+        fromY: sheet.pointerY,
+        toX,
+        toY,
+        commitSide: targetSide,
+        arcY: commit ? -Math.sign(d.cornerY || -1) * 0.14 : 0,
         start: performance.now(),
-        duration: Math.max(160, durationSec * 1000),
-        launch,
+        duration: dur,
       };
+      this.commitSheetSide(d.sheetIdx, targetSide);
     };
 
     dom.addEventListener('pointerup', finishDrag, { signal: sig });
     dom.addEventListener('pointercancel', finishDrag, { signal: sig });
   }
 
-  private commitSheet(sheetIdx: number, toProgress: 0 | 1): void {
-    if (toProgress === 1 && sheetIdx >= this.current) {
+  private commitSheetSide(sheetIdx: number, targetSide: 0 | 1): void {
+    if (targetSide === 1 && sheetIdx >= this.current) {
       this.current = sheetIdx + 1;
       this.emitPageDetail();
-    } else if (toProgress === 0 && sheetIdx < this.current) {
+    } else if (targetSide === 0 && sheetIdx < this.current) {
       this.current = sheetIdx;
       this.emitPageDetail();
     }
   }
 
-  private flySheet(sheetIdx: number, forward: boolean, toProgress: 0 | 1, flipTimeSec = CLICK_FLIP_TIME): void {
+  private launchWeChatTurn(
+    sheetIdx: number,
+    dir: 1 | -1,
+    cornerY: number,
+    targetSide: 0 | 1,
+    durationMs = 560
+  ): void {
     const sheet = this.sheets[sheetIdx];
     if (!sheet) return;
-    this.commitSheet(sheetIdx, toProgress);
-    const from = sheet.progress;
-    sheet.direction = forward ? 1 : -1;
+    const fromX = sheet.active ? sheet.pointerX : dir * 0.995;
+    const fromY = sheet.active ? sheet.pointerY : cornerY;
+    const toX = targetSide === 1 ? -1.0 : 1.0;
+    const toY = cornerY;
+
+    sheet.rigidClose = null;
+    sheet.active = true;
+    sheet.dir = dir;
+    sheet.cornerY = cornerY;
+    sheet.pointerX = fromX;
+    sheet.pointerY = fromY;
+    sheet.targetX = fromX;
+    sheet.targetY = fromY;
     sheet.flight = {
-      from,
-      to: toProgress,
-      direction: forward ? 1 : -1,
+      dir,
+      cornerY,
+      fromX,
+      fromY,
+      toX,
+      toY,
+      commitSide: targetSide,
+      arcY: cornerY >= 0 ? -0.15 : 0.15,
       start: performance.now(),
-      duration: Math.max(180, flipTimeSec * 1000 * Math.max(0.22, Math.abs(toProgress - from))),
+      duration: Math.max(180, durationMs),
     };
+    this.commitSheetSide(sheetIdx, targetSide);
   }
 
   public getDetail(): PageChangeDetail {
@@ -1380,33 +1492,15 @@ export class ConicalBookReader {
 
   public next(): boolean {
     if (this.flightMode !== 'idle' || this.current >= this.sheets.length) return false;
-    const sheet = this.sheets[this.current];
-    if (!sheet) return false;
-    sheet.wobble = this.randomWobble();
-    if (!sheet.isHardcover) {
-      const angleDeg = -10 + sheet.wobble.tilt * CURVE.tiltJitterDeg;
-      this.setSheetCurve(sheet, { arc: this.restingArc(sheet.wobble, angleDeg), angleDeg }, true);
-    } else {
-      this.setSheetCurve(sheet, { arc: 0, angleDeg: 0 }, true);
-    }
     this.callbacks.onTurnStart?.();
-    this.flySheet(this.current, true, 1, CLICK_FLIP_TIME);
+    this.launchWeChatTurn(this.current, 1, -HALF_H, 1, 560);
     return true;
   }
 
   public prev(): boolean {
     if (this.flightMode !== 'idle' || this.current <= 0) return false;
-    const sheet = this.sheets[this.current - 1];
-    if (!sheet) return false;
-    sheet.wobble = this.randomWobble();
-    if (!sheet.isHardcover) {
-      const angleDeg = 10 + sheet.wobble.tilt * CURVE.tiltJitterDeg;
-      this.setSheetCurve(sheet, { arc: this.restingArc(sheet.wobble, angleDeg), angleDeg }, true);
-    } else {
-      this.setSheetCurve(sheet, { arc: 0, angleDeg: 0 }, true);
-    }
     this.callbacks.onTurnStart?.();
-    this.flySheet(this.current - 1, false, 0, CLICK_FLIP_TIME);
+    this.launchWeChatTurn(this.current - 1, -1, -HALF_H, 0, 560);
     return true;
   }
 
@@ -1416,8 +1510,10 @@ export class ConicalBookReader {
       this.current = targetPos;
       for (const s of this.sheets) {
         s.flight = null;
-        s.progress = s.index < targetPos ? 1 : 0;
-        s.direction = s.directionSmooth = 1;
+        s.rigidClose = null;
+        s.active = false;
+        s.side = s.index < targetPos ? 1 : 0;
+        s.progress = s.side;
       }
       this.emitPageDetail();
       return;
@@ -1426,13 +1522,7 @@ export class ConicalBookReader {
       let delay = 0;
       for (let i = this.current; i < targetPos; i++) {
         window.setTimeout(() => {
-          if (this.disposed) return;
-          const s = this.sheets[i];
-          if (s && !s.isHardcover) {
-            s.wobble = this.randomWobble();
-            this.setSheetCurve(s, { arc: this.restingArc(s.wobble, -8), angleDeg: -8 }, true);
-          }
-          this.flySheet(i, true, 1, 0.54);
+          if (!this.disposed) this.launchWeChatTurn(i, 1, -HALF_H, 1, 480);
         }, delay);
         delay += 110;
       }
@@ -1440,13 +1530,7 @@ export class ConicalBookReader {
       let delay = 0;
       for (let i = this.current - 1; i >= targetPos; i--) {
         window.setTimeout(() => {
-          if (this.disposed) return;
-          const s = this.sheets[i];
-          if (s && !s.isHardcover) {
-            s.wobble = this.randomWobble();
-            this.setSheetCurve(s, { arc: this.restingArc(s.wobble, 8), angleDeg: 8 }, true);
-          }
-          this.flySheet(i, false, 0, 0.54);
+          if (!this.disposed) this.launchWeChatTurn(i, -1, -HALF_H, 0, 480);
         }, delay);
         delay += 110;
       }
@@ -1455,7 +1539,7 @@ export class ConicalBookReader {
 
   /**
    * ONE continuous single-book motion:
-   * Pulls THIS EXACT 3D BOOK off its walnut shelf slot -> glides up to eyes -> swings Front Cover open cleanly!
+   * Pulls THIS EXACT 3D BOOK off its walnut shelf slot -> glides up to eyes -> directly opens its Front Cover!
    */
   public flyFromShelfAndOpen(): Promise<void> {
     return new Promise((resolve) => {
@@ -1467,9 +1551,8 @@ export class ConicalBookReader {
         this.flightProgress = 1;
         this.flightMode = 'idle';
         this.callbacks.onBackdropTarget?.(true);
-        this.setSheetCurve(this.sheets[0], { arc: 0, angleDeg: 0 }, true);
-        this.flySheet(0, true, 1, 0.56);
-        window.setTimeout(() => resolve(), 520);
+        this.launchWeChatTurn(0, 1, -HALF_H, 1, 520);
+        window.setTimeout(() => resolve(), 480);
         return;
       }
       this.flightMode = 'opening';
@@ -1477,6 +1560,7 @@ export class ConicalBookReader {
       this.flightStart = performance.now();
       this.flightDuration = 560;
       this.coverTriggered = false;
+      this.closingFromBack = false;
       this.flightResolve = resolve;
       this.callbacks.onBackdropTarget?.(true);
     });
@@ -1484,8 +1568,9 @@ export class ConicalBookReader {
 
   /**
    * Reverse continuous single-book motion (100% ZERO interior page bleed-through!):
-   * Step 1 ('closing-pages'): Smoothly sweeps all left pages tucked strictly INSIDE the closing Front Cover (innermost first!).
-   * Step 2 ('closing-fly'): ONLY once every sheet is 100% closed (progress === 0), glides the solid closed hardcover cleanly back into its shelf slot!
+   *  - From Back Cover: locks into solid closed hardcover rotated 180° and flips smoothly back onto the shelf!
+   *  - From any Spread: closes ALL open sheets via strictly monotonic rigid hinge (innermost first, Front Cover outside!),
+   *    and ONLY launches the closed-book return flight once every single sheet reaches 0!
    */
   public closeAndFlyBackToShelf(): Promise<void> {
     return new Promise((resolve) => {
@@ -1496,19 +1581,16 @@ export class ConicalBookReader {
       this.drag = null;
       this.updateHotspotHighlight(null);
       this.flightResolve = resolve;
-
       const now = performance.now();
 
       // Special case: book is ALREADY closed on its Back Cover!
-      // Instead of fanning every sheet open again just to close it, lock into the solid closed hardcover
-      // rotated 180° around Y (showing Back Cover identically!) and flip it smoothly back onto the shelf!
       if (this.current >= this.sheets.length) {
         for (const s of this.sheets) {
           s.flight = null;
+          s.rigidClose = null;
+          s.active = false;
+          s.side = 0;
           s.progress = 0;
-          s.direction = 1;
-          s.directionSmooth = 1;
-          this.setSheetCurve(s, { arc: 0, angleDeg: 0 }, true);
         }
         this.current = 0;
         this.openEnvSmooth = 0;
@@ -1536,24 +1618,21 @@ export class ConicalBookReader {
       for (let i = this.sheets.length - 1; i >= 0; i--) {
         const s = this.sheets[i];
         s.flight = null;
+        s.active = false;
         if (s.progress > 0.001) {
           anyOpen = true;
-          // Innermost pages close slightly faster than outer Front Cover so Front Cover ALWAYS sweeps cleanly OVER them!
           const distFromInner = Math.max(0, openTop - i);
           const durMs = 240 + Math.min(distFromInner, 5) * 28;
-          // Zero tilt + zero curl during close so every page tucks cleanly inside the rigid cover!
-          this.setSheetCurve(s, { arc: 0, angleDeg: 0 }, true);
-          s.direction = -1;
-          s.directionSmooth = -1;
-          s.flight = {
+          s.rigidClose = {
             from: s.progress,
             to: 0,
-            direction: -1,
             start: now,
             duration: durMs,
           };
         } else {
+          s.side = 0;
           s.progress = 0;
+          s.rigidClose = null;
         }
       }
 
@@ -1584,7 +1663,6 @@ export class ConicalBookReader {
     const coverP = this.sheets[0]?.progress ?? 0;
     const backP = this.sheets[this.sheets.length - 1]?.progress ?? 0;
     const flipAngle = this.closingFromBack ? PI * t : 0;
-    // When flipping from Back Cover (flipAngle=PI at t=1), book local x∈[0,1] maps to [-1,0], so shift +0.5*cos(flipAngle) keeps it dead-centered!
     const closedCenterShift = this.closingFromBack ? -0.5 * Math.cos(flipAngle) : -0.5 * (1 - coverP) + 0.5 * backP;
     const openShiftWorld = closedCenterShift * this.readScale.x;
     const targetEyePos = this.readCenterPos.clone().addScaledVector(this.camRight, openShiftWorld);
@@ -1609,24 +1687,16 @@ export class ConicalBookReader {
 
     this.bookGroup.scale.lerpVectors(this.shelfScale, this.readScale, t);
     (this.shadowFloor.material as THREE.ShadowMaterial).opacity = 0.24 * t * t;
-
-    // Keep local-space light direction exact for LeafThrough spine contact shadow
-    this.tempLightDir.copy(this.sunWorldPos).sub(this.bookGroup.position).normalize();
-    this.tempInvQuat.copy(this.bookGroup.quaternion).invert();
-    this.tempLightDir.applyQuaternion(this.tempInvQuat).normalize();
-    this.sharedShading.lightDirection.value.copy(this.tempLightDir);
   }
 
   private updateAllSheets(dt: number, now: number): void {
-    // Advance overall book flight state machine
     if (this.flightMode === 'opening') {
       const u = THREE.MathUtils.clamp((now - this.flightStart) / this.flightDuration, 0, 1);
       this.flightProgress = u;
       if (!this.coverTriggered && u >= 0.54) {
         this.coverTriggered = true;
         this.callbacks.onTurnStart?.();
-        this.setSheetCurve(this.sheets[0], { arc: 0, angleDeg: 0 }, true);
-        this.flySheet(0, true, 1, 0.54);
+        this.launchWeChatTurn(0, 1, -HALF_H, 1, 520);
       }
       if (u >= 1) {
         this.flightProgress = 1;
@@ -1647,48 +1717,59 @@ export class ConicalBookReader {
       }
     }
 
-    const dirStep = approach(CURVE.directionSmoothTime, dt);
-    const curveStep = approach(CURVE.smoothTime, dt);
+    const smoothDrag = 1 - Math.exp(-dt * 24);
+    const smoothRelax = 1 - Math.exp(-dt * 14);
 
-    // 1. Advance active sheet flights & drag tracking
+    // 1. Update each sheet's flight / drag / rigid-close progress
     for (const s of this.sheets) {
-      if (s.flight) {
-        const f = s.flight;
-        const t = THREE.MathUtils.clamp((now - f.start) / f.duration, 0, 1);
-        let k: number;
-        if (f.launch === undefined) {
-          k = 0.5 * (1 - Math.cos(t * PI));
-        } else {
-          const t2 = t * t;
-          const t3 = t2 * t;
-          k = (t3 - 2 * t2 + t) * f.launch + (3 * t2 - 2 * t3) + (t3 - t2) * DRAG.landingSpeed;
+      if (s.rigidClose) {
+        const rc = s.rigidClose;
+        const u = THREE.MathUtils.clamp((now - rc.start) / rc.duration, 0, 1);
+        const k = 0.5 * (1 - Math.cos(u * PI));
+        s.progress = THREE.MathUtils.clamp(rc.from + (rc.to - rc.from) * k, 0, 1);
+        if (u >= 1) {
+          s.progress = rc.to;
+          s.side = 0;
+          s.rigidClose = null;
         }
-        s.progress = THREE.MathUtils.clamp(f.from + (f.to - f.from) * k, 0, 1);
-        s.direction = f.direction;
-        if (t >= 1) {
-          s.progress = f.to;
+      } else if (s.flight) {
+        const f = s.flight;
+        const u = THREE.MathUtils.clamp((now - f.start) / f.duration, 0, 1);
+        const k = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+        const rawX = THREE.MathUtils.lerp(f.fromX, f.toX, k);
+        const rawY = THREE.MathUtils.lerp(f.fromY, f.toY, k) + Math.sin(k * PI) * f.arcY;
+        const clamped = clampWeChatTarget(f.dir, f.cornerY, rawX, rawY);
+        s.active = true;
+        s.dir = f.dir;
+        s.cornerY = f.cornerY;
+        s.pointerX = clamped.x;
+        s.pointerY = clamped.y;
+        s.progress = THREE.MathUtils.clamp((1.0 - s.pointerX) * 0.5, 0, 1);
+        if (u >= 1) {
+          s.side = f.commitSide;
+          s.progress = f.commitSide;
+          s.active = false;
           s.flight = null;
         }
       } else if (this.drag && this.drag.sheetIdx === s.index && this.drag.moved) {
-        const step =
-          (this.drag.targetProgress - s.progress) * (1 - Math.pow(0.01, dt / DRAG.progressSmoothTime));
-        s.progress = THREE.MathUtils.clamp(s.progress + step, 0, 1);
-        this.drag.speed = dt > 0 ? step / dt : 0;
-        this.setSheetCurve(s, this.drag.targetCurve, false);
+        s.pointerX += (s.targetX - s.pointerX) * smoothDrag;
+        s.pointerY += (s.targetY - s.pointerY) * smoothDrag;
+        s.progress = THREE.MathUtils.clamp((1.0 - s.pointerX) * 0.5, 0, 1);
+      } else if (s.active) {
+        const restX = s.side === 1 ? -1.0 : 1.0;
+        s.pointerX += (restX - s.pointerX) * smoothRelax;
+        s.pointerY += (s.cornerY - s.pointerY) * smoothRelax;
+        s.progress = THREE.MathUtils.clamp((1.0 - s.pointerX) * 0.5, 0, 1);
+        if (Math.hypot(restX - s.pointerX, s.cornerY - s.pointerY) < 0.008) {
+          s.active = false;
+          s.progress = s.side;
+        }
+      } else {
+        s.progress = s.side;
       }
-
-      // Smooth direction & bend curve
-      const dd = s.direction - s.directionSmooth;
-      s.directionSmooth = Math.abs(dd) < CURVE.settleEpsilon ? s.direction : s.directionSmooth + dd * dirStep;
-
-      const da = s.curveTarget.arc - s.curve.arc;
-      s.curve.arc = Math.abs(da) < CURVE.settleEpsilon ? s.curveTarget.arc : s.curve.arc + da * curveStep;
-
-      const dg = s.curveTarget.angleDeg - s.curve.angleDeg;
-      s.curve.angleDeg = Math.abs(dg) < CURVE.settleEpsilon ? s.curveTarget.angleDeg : s.curve.angleDeg + dg * curveStep;
     }
 
-    // 2. STRICT CLOSING INVARIANT: while closing-pages, guarantee every interior sheet stays strictly INSIDE the closing Front Cover!
+    // 2. STRICT CLOSING INVARIANT: every interior page stays tucked strictly INSIDE the closing Front Cover!
     if (this.flightMode === 'closing-pages') {
       const coverP = this.sheets[0]?.progress ?? 0;
       let maxProg = coverP;
@@ -1700,11 +1781,12 @@ export class ConicalBookReader {
         maxProg = Math.max(maxProg, this.sheets[i].progress);
       }
 
-      // Transition cleanly to closing-fly ONLY AFTER every single sheet is 100% closed!
-      if (maxProg <= 0.002 && this.sheets.every((s) => !s.flight)) {
+      if (maxProg <= 0.002 && this.sheets.every((s) => !s.rigidClose)) {
         for (const s of this.sheets) {
           s.progress = 0;
-          s.flight = null;
+          s.side = 0;
+          s.active = false;
+          s.rigidClose = null;
         }
         if (!this.hasLaunchPose) {
           this.callbacks.onBackdropTarget?.(false);
@@ -1721,8 +1803,7 @@ export class ConicalBookReader {
       }
     }
 
-    // 3. Compute smooth book open envelope: 0 when closed or closing (100% flat clean cover & tucked pages!),
-    // smoothly 1.0 when open in two-page spread for full LeafThrough resting arch & paper wrinkles!
+    // 3. Smooth open envelope for LeafThrough resting arch & paper wrinkles (0 when closed/closing!)
     const coverP = this.sheets[0]?.progress ?? 1;
     const backP = this.sheets[this.sheets.length - 1]?.progress ?? 0;
     const targetOpenEnv =
@@ -1734,33 +1815,17 @@ export class ConicalBookReader {
     const fullyClosed = coverP < 0.012;
     const count = this.sheets.length;
 
-    // 4. Push exact LeafThrough spread uniforms, polygonOffset layering, & spine contact shadow
-    let contactSheet: SheetState | null = null;
-    let bestUpright = 0;
-
+    // 4. Push exact Hybrid LeafThrough Paper + Custom WeChat Read Curl uniforms
     for (const s of this.sheets) {
       const i = s.index;
-      // When completely closed on Front Cover (during shelf flight or closed cover view), ONLY render Sheet 0!
-      // Eliminates any possibility of interior pages peeking or z-fighting through the closed cover!
       s.mesh.visible = fullyClosed ? i === 0 : true;
 
-      const u = s.uniforms;
-      const turn = s.progress * PI;
-      const isRigidClose = this.flightMode === 'closing-pages' || s.isHardcover;
-      const effectiveArc = isRigidClose ? 0 : s.curve.arc;
-      const bend = Math.sin(turn) * PI * effectiveArc;
-      const tilt = isRigidClose ? 0 : (s.curve.angleDeg * PI) / 180;
-      const cosT = Math.cos(tilt);
-      const sinT = Math.sin(tilt);
-      const curlLength = Math.max(0.05, 1 - HALF_H * Math.sin(Math.abs(tilt)));
-      const curlStart = 1 - curlLength;
-      const reach = Math.max(0, cosT + sinT * HALF_H * Math.sign(sinT) - curlStart);
-      const tipAngle = (reach / curlLength) * bend;
-      const tipLift = reach * (Math.abs(tipAngle) < 1e-4 ? 0 : (1 - Math.cos(tipAngle)) / tipAngle);
-      const rotation = turn + 0.5 * s.directionSmooth * tipLift;
+      const depth = i >= this.current ? i - this.current : this.current - 1 - i;
+      const turning = s.active || s.rigidClose !== null;
+      const rawLift = s.liftBase + s.liftSpan * s.progress;
+      const topBoost = Math.max(0, 1 - depth * 0.28);
+      const effectiveLift = Math.max(rawLift, 0.35 + 0.65 * topBoost);
 
-      // Interior pages get full LeafThrough organic arch & wrinkles when open; hardcover boards stay flat while swinging,
-      // with a balanced inner-endpaper arch once landed so Spread 1 (Page 01 & 02) has matched 3D dome & gutter depth!
       let bulgeScale = openEnv;
       let wrinkleScale = openEnv;
       if (s.frontIsCover) {
@@ -1773,48 +1838,47 @@ export class ConicalBookReader {
         wrinkleScale = openEnv * landedRight * 0.45;
       }
 
-      const depth = i >= this.current ? i - this.current : this.current - 1 - i;
-      const turning = s.flight !== null || (this.drag !== null && this.drag.sheetIdx === i && this.drag.moved);
-      // Strictly monotonic stack lift where the currently visible top pages always get rich 0.92-1.0 arch!
-      const rawLift = s.liftBase + s.liftSpan * s.progress;
-      const topBoost = Math.max(0, 1 - depth * 0.28);
-      const effectiveLift = Math.max(rawLift, 0.35 + 0.65 * topBoost);
-
+      const u = s.uniforms;
+      const activeLiftGap = s.active ? 0.004 : 0.0;
       u.uFlipProgress.value = s.progress;
-      u.uWrinkleSide.value = -Math.cos(turn);
-      u.uWrinkleScale.value = wrinkleScale;
+      u.uWrinkleSide.value = -Math.cos(s.progress * PI);
       u.uBulgeScale.value = bulgeScale;
-      u.uDirection.value = s.directionSmooth;
+      u.uWrinkleScale.value = wrinkleScale;
       u.uStackLift.value = effectiveLift;
-      u.uStackGap.value = SHEET_GAP * sheetsUnder(i, count, s.progress);
-      u.uBendAngle.value = bend;
-      u.uFold.value.set(cosT, sinT);
-      u.uCurl.value.set(curlStart, curlLength);
-      u.uFlipRotation.value.set(Math.cos(rotation), Math.sin(rotation));
+      u.uStackGap.value = SHEET_GAP * sheetsUnder(i, count, s.progress) + activeLiftGap;
+
+      if (this.flightMode === 'closing-pages' || s.isHardcover) {
+        // Hardcover Front/Back covers & closing sequence use clean rigid spine-hinge rotation!
+        u.uRigidHinge.value = 1.0;
+        u.uHingeAngle.value = s.progress * PI;
+        u.uFoldActive.value = 0.0;
+        u.uRadius.value = 0.0;
+      } else if (s.active) {
+        // Custom WeChat Read finger-locked 3D cylindrical corner-peel (with Spine-Taut Relaxation -> ZERO jaggies!)
+        const fold = computeWeChatFoldUniforms(s.dir, s.cornerY, s.pointerX, s.pointerY);
+        u.uRigidHinge.value = 0.0;
+        u.uDir.value = s.dir;
+        u.uFoldActive.value = 1.0;
+        u.uFoldM.value.set(fold.mx, fold.my);
+        u.uFoldN.value.set(fold.nx, fold.ny);
+        u.uRadius.value = fold.radius;
+      } else {
+        // Resting open interior page: pure LeafThrough resting arch + organic FBM wrinkles!
+        u.uRigidHinge.value = 0.0;
+        u.uDir.value = s.side === 1 ? -1.0 : 1.0;
+        u.uFoldActive.value = 0.0;
+        u.uRadius.value = 0.0;
+      }
 
       s.mesh.castShadow = s.mesh.visible && (depth < 3 || turning);
-
       const mat = s.mesh.material as THREE.MeshStandardMaterial;
       mat.polygonOffset = true;
       mat.polygonOffsetFactor = 0;
       mat.polygonOffsetUnits = turning ? -(count + 4) : -(count - Math.min(depth, count));
-      s.mesh.renderOrder = depth;
-
-      const upright = Math.abs(Math.sin(rotation));
-      if (turning && upright > bestUpright) {
-        bestUpright = upright;
-        contactSheet = s;
-      }
+      s.mesh.renderOrder = turning ? 50 + i : depth;
     }
 
-    if (contactSheet) {
-      const rot = contactSheet.uniforms.uFlipRotation.value as THREE.Vector2;
-      this.sharedShading.spineContact.value.set(rot.x, rot.y, 1);
-    } else {
-      this.sharedShading.spineContact.value.set(1, 0, 0);
-    }
-
-    // 5. Morph closed 3D spine & page block cleanly into open hardcover boards
+    // 5. Morph closed 3D spine, page block & back cover cleanly with open hardcover boards
     const closedFrac = THREE.MathUtils.clamp(1 - coverP * 2.2, 0, 1);
 
     this.closedSpineMesh.visible = closedFrac > 0.02;
