@@ -50,11 +50,11 @@ export function createPostPipeline(
   composer.addPass(renderPass);
 
   const n8aoPass = new N8AOPostPass(scene, camera, width, height);
-  // Deep obsidian crevice occlusion (crisp dark separation between adjacent spines & shelf contact!)
-  n8aoPass.configuration.color = new THREE.Color('#060509');
-  n8aoPass.configuration.aoRadius = 0.085;
+  // Rich warm walnut crevice occlusion (sharpens every book gap, raised spine band & shelf contact line!)
+  n8aoPass.configuration.color = new THREE.Color('#180a03');
+  n8aoPass.configuration.aoRadius = 0.095;
   n8aoPass.configuration.distanceFalloff = 1.15;
-  n8aoPass.configuration.intensity = 2.05;
+  n8aoPass.configuration.intensity = 2.15;
   n8aoPass.configuration.denoiseRadius = 10;
   n8aoPass.configuration.denoiseSamples = 6;
   n8aoPass.configuration.gammaCorrection = false;
@@ -62,9 +62,9 @@ export function createPostPipeline(
 
   const bloomEffect = new BloomEffect({
     mipmapBlur: true,
-    luminanceThreshold: 1.14,
+    luminanceThreshold: 1.22,
     luminanceSmoothing: 0.28,
-    intensity: 0.24,
+    intensity: 0.22,
   });
 
   const toneMappingEffect = new ToneMappingEffect({

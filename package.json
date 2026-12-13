@@ -15,7 +15,6 @@
   "dependencies": {
     "leafthrough": "^0.1.8",
     "n8ao": "^2.1.1",
-    "pdfjs-dist": "^6.5.438",
     "postprocessing": "^6.39.6",
     "three": "0.187.0",
     "three-gpu-pathtracer": "^0.0.31",
