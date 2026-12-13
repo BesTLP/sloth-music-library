@@ -132,6 +132,7 @@ export class SlothLibraryApp {
       onBookHoverSound: () => this.foley.playHoverBrush(),
       onBookCloseSound: () => this.foley.playBookClose(),
       onCyclesSample: (active, spp, label) => this.updateCyclesBadge(active, spp, label),
+      onFocusBook: (item) => this.handleFocusCarouselBook(item),
     });
   }
 
@@ -196,7 +197,6 @@ export class SlothLibraryApp {
           <button class="pill-btn" data-action="lang">${this.lang === 1 ? '中文' : 'EN'}</button>
           <button class="round-btn" data-action="search" title="${this.say('搜索书目 (Ctrl+K)', 'Search (Ctrl+K)')}">${ICONS.search}</button>
           <button class="round-btn" data-action="saved" title="${this.say('我的收藏', 'Bookmarks')}">${ICONS.saved}</button>
-          <button class="round-btn" data-action="adjust" title="${this.say('整理书架', 'Arrange Shelf')}" ${this.section !== 'scores' ? 'hidden' : ''}>${ICONS.adjust}</button>
         </div>
       </header>
 
@@ -206,12 +206,13 @@ export class SlothLibraryApp {
         <span id="cycles-badge-text">Cycles Path Tracing</span>
       </div>
 
-      <!-- Shelf Arranger Top Bar -->
+      <!-- Shelf Arranger Top Bar (unused in bookcase-free infinite row) -->
       <div id="arranger-bar" class="arranger-bar" hidden></div>
 
-      <!-- Floating Camera Framing Helpers -->
-      <div id="shelf-camera-tools" class="shelf-camera-tools">
-        <button class="pill-btn" data-action="overview">${ICONS.overview}<span>${this.say('书墙全景', 'Full Wall')}</span></button>
+      <!-- Subtle Warm-Brass Infinite Carousel Edge Navigation Arrows -->
+      <div id="shelf-camera-tools" class="carousel-arrows" ${this.section === 'weekly' ? 'hidden' : ''}>
+        <button class="carousel-arrow-btn prev" data-action="carousel-prev" title="${this.say('上一册 (←)', 'Previous (←)')}">${ICONS.prev}</button>
+        <button class="carousel-arrow-btn next" data-action="carousel-next" title="${this.say('下一册 (→)', 'Next (→)')}">${ICONS.next}</button>
       </div>
 
       <!-- Bottom Brushed Brass Timeline Ruler -->
@@ -376,9 +377,14 @@ export class SlothLibraryApp {
       switch (target.dataset.action) {
         case 'overview':
           if (this.readingItem) this.closeReader();
-          this.activeEraFocus = null;
-          this.scene3d.focusEra(null);
-          this.syncEraButtons();
+          break;
+        case 'carousel-prev':
+          this.foley.playHoverBrush();
+          this.scene3d.stepCarousel(-1);
+          break;
+        case 'carousel-next':
+          this.foley.playHoverBrush();
+          this.scene3d.stepCarousel(1);
           break;
         case 'cycles':
           this.toggleCyclesMode();
@@ -454,22 +460,23 @@ export class SlothLibraryApp {
       };
     }
 
-    // Brass Timeline Scrubber Pointer Drag
+    // Brass Timeline Scrubber Pointer Drag (works for both 96 scores & 38 lessons!)
     const scrubAt = (clientX: number) => {
       const rect = this.railTrackEl.getBoundingClientRect();
       const t = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
-      const idx = Math.min(books.length - 1, Math.floor(t * books.length));
-      const book = books[idx];
-      if (!book) return;
-      this.chosenBookId = book.id;
+      const list = this.section === 'history' ? lessons : books;
+      const idx = Math.min(list.length - 1, Math.floor(t * list.length));
+      const item = list[idx];
+      if (!item) return;
+      this.chosenBookId = item.id;
       this.railPinEl.style.left = `${t * 100}%`;
-      this.scene3d.focusBook(book.id);
-      this.syncEraButtons(book.era);
-      this.handleHoverBook(book, clientX, rect.top - 16);
+      this.scene3d.focusBook(item.id);
+      this.syncEraButtons(item.era);
+      this.handleHoverBook(item, clientX, rect.top - 16);
     };
 
     this.railTrackEl.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0 || this.section !== 'scores') return;
+      if (e.button !== 0 || this.section === 'weekly') return;
       this.scrubbing = true;
       this.railTrackEl.setPointerCapture(e.pointerId);
       scrubAt(e.clientX);
@@ -506,14 +513,23 @@ export class SlothLibraryApp {
 
   private handleEraClick(era: number): void {
     if (this.readingItem) return;
-    if (this.activeEraFocus === era) {
-      this.activeEraFocus = null;
-      this.scene3d.focusEra(null);
+    this.activeEraFocus = era;
+    this.scene3d.focusEra(era);
+    this.syncEraButtons(era);
+  }
+
+  private handleFocusCarouselBook(item: BookRecord | LessonRecord): void {
+    this.chosenBookId = item.id;
+    this.activeEraFocus = item.era;
+    this.syncEraButtons(item.era);
+    if (isLesson(item)) {
+      const idx = lessons.findIndex((l) => l.id === item.id);
+      if (idx >= 0 && this.railPinEl) {
+        this.railPinEl.style.left = `${((idx + 0.5) / lessons.length) * 100}%`;
+      }
     } else {
-      this.activeEraFocus = era;
-      this.scene3d.focusEra(era);
+      this.updateTimelinePin(item.id);
     }
-    this.syncEraButtons();
   }
 
   private syncEraButtons(highlightEra?: number): void {
@@ -1091,6 +1107,27 @@ export class SlothLibraryApp {
         if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
           e.preventDefault();
           this.activeReader?.prev();
+          return;
+        }
+      } else if (!this.readingItem && this.section !== 'weekly') {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          this.foley.playHoverBrush();
+          this.scene3d.stepCarousel(1);
+          return;
+        }
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          this.foley.playHoverBrush();
+          this.scene3d.stepCarousel(-1);
+          return;
+        }
+        if (e.key === 'Enter') {
+          const focused = this.scene3d.getFocusedItem();
+          if (focused) {
+            e.preventDefault();
+            this.openReader(focused, null);
+          }
           return;
         }
       }

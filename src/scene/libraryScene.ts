@@ -11,25 +11,15 @@ import type {
   BookRecord,
   LessonRecord,
   PhysicalBookSpec,
-  PlacedBookTransform,
   QualityPreset,
   ShelfBayLayout,
 } from '../types';
-import { buildBookcase, type BookcaseAssembly } from './bookcaseBuilder';
 import { buildBookDimensionsMap } from './bookDimensionsHelper';
 import { buildBookAssembly, type BookAssembly } from './bookGeometry';
 import { createDustMotes, type DustMotesSystem } from './dustMotes';
 import { createLibraryLighting, type LibraryLighting } from './lighting';
 import { createCyclesRefineController, type CyclesRefineController } from './pathTracer';
 import { createPostPipeline, type PostPipeline } from './postprocessing';
-import { computeSameEraDragReorder } from './shelfDragHelper';
-import {
-  BOOKCASE_METRICS,
-  computeBayPlacement,
-  computeHistoryBayPlacement,
-  getBayOrigin,
-  getBookcaseTotalSize,
-} from './shelfLayout';
 
 export interface SceneCallbacks {
   onHoverBook: (item: BookRecord | LessonRecord | null, screenX: number, screenY: number) => void;
@@ -39,6 +29,7 @@ export interface SceneCallbacks {
   onBookHoverSound: () => void;
   onBookCloseSound: () => void;
   onCyclesSample?: (active: boolean, spp: number, label: string) => void;
+  onFocusBook?: (item: BookRecord | LessonRecord) => void;
 }
 
 export interface BookLaunchPose {
@@ -51,15 +42,27 @@ export interface BookLaunchPose {
   spineTexture: THREE.CanvasTexture;
 }
 
-interface AnimState {
-  targetPos: THREE.Vector3;
-  targetQuat: THREE.Quaternion;
-  basePos: THREE.Vector3;
-  baseQuat: THREE.Quaternion;
-  pose: 'up' | 'face' | 'flat';
+interface CarouselNode {
+  id: string;
   era: number;
+  isLesson: boolean;
+  item: BookRecord | LessonRecord;
+  spec: PhysicalBookSpec;
+  assembly: BookAssembly;
+  focusBlend: number;
+  hoverLift: number;
 }
 
+const BOOK_GAP = 0.0045; // Crisp 4.5 mm breathing gap between spines
+
+/**
+ * Bookcase-free Single-Row Continuous Infinite-Looping 3D Library Carousel:
+ *  - Preserves 100% of the warm classical studio lighting, vivid leather/cloth hardcovers,
+ *    varied physical heights & thicknesses, raised spine bands, headbands & satin ribbons
+ *  - Removes the 3×2 wooden bookcase wall completely; books stand in ONE infinite continuous row
+ *    casting soft contact shadows onto a seamless warm studio ground plane
+ *  - Centered hero book gently parts neighbors, pulls forward & pivots 90° to display its front cover
+ */
 export class LibraryScene {
   public readonly container: HTMLElement;
   public readonly renderer: THREE.WebGLRenderer;
@@ -67,35 +70,27 @@ export class LibraryScene {
   public readonly camera: THREE.PerspectiveCamera;
   public pbr!: PbrLibrary;
 
-  private bookcase!: BookcaseAssembly;
   private lighting!: LibraryLighting;
   private post!: PostPipeline;
   private dust!: DustMotesSystem;
   private cyclesRefine!: CyclesRefineController;
+  private floorGroup = new THREE.Group();
+  private floorDisposables: { dispose: () => void }[] = [];
 
   private scoreGroup = new THREE.Group();
   private historyGroup = new THREE.Group();
   private scoreBooks = new Map<string, BookAssembly>();
   private historyBooks = new Map<string, BookAssembly>();
+  private scoreNodes: CarouselNode[] = [];
+  private historyNodes: CarouselNode[] = [];
   private scoreSpecs = new Map<string, PhysicalBookSpec>();
   private historySpecs = new Map<string, PhysicalBookSpec>();
-  private bayPlacements: PlacedBookTransform[][] = [[], [], [], [], [], []];
-  private animMap = new Map<string, AnimState>();
 
-  // Same-Era 3D Physical Drag-and-Drop Reorder State
-  private dragBook: {
-    id: string;
-    era: number;
-    active: boolean;
-    startClientX: number;
-    startClientY: number;
-    worldX: number;
-    prevWorldX: number;
-    tiltVel: number;
-    changed: boolean;
-  } | null = null;
-  private dragPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -(BOOKCASE_METRICS.bayD / 2 + 0.06));
-  private dragHitPoint = new THREE.Vector3();
+  // Continuous infinite-loop scroll state per mode (wraps seamlessly modulo N!)
+  private scrollState: Record<'scores' | 'history', { pos: number; target: number; vel: number; activeIndex: number }> = {
+    scores: { pos: 0, target: 0, vel: 0, activeIndex: 0 },
+    history: { pos: 0, target: 0, vel: 0, activeIndex: 0 },
+  };
 
   private activeShelfMode: 'scores' | 'history' = 'scores';
   private historyBooksBuilt = false;
@@ -104,37 +99,27 @@ export class LibraryScene {
   private lang: 0 | 1 = 0;
   private quality: QualityPreset = 'high';
   private favorites = new Set<string>();
-  private editing = false;
-  private selectedEditId = '';
   private hoveredId: string | null = null;
-  private focusedEra: number | null = null;
 
-  // Dignified 26° architectural lens for full-bleed edge-to-edge library wall framing
-  private camPos = new THREE.Vector3(0, 0, 2.85);
-  private camLook = new THREE.Vector3(0, 0, 0);
-  private camTargetPos = new THREE.Vector3(0, 0, 2.85);
-  private camTargetLook = new THREE.Vector3(0, 0, 0);
-  private camTransition = {
-    active: false,
-    elapsed: 0,
-    duration: 0.55,
-    startPos: new THREE.Vector3(),
-    startLook: new THREE.Vector3(),
-  };
+  // Close-up architectural lens (26° FOV)
+  private camPos = new THREE.Vector3(0, 0.18, 1.32);
+  private camLook = new THREE.Vector3(0, 0.142, 0.02);
+  private camTargetPos = new THREE.Vector3(0, 0.18, 1.32);
+  private camTargetLook = new THREE.Vector3(0, 0.142, 0.02);
 
   private pointerNdc = new THREE.Vector2(0, 0);
-  private userZoomOffset = 0;
-  private userPan = new THREE.Vector2(0, 0);
-  private isPanning = false;
-  private panStart = { x: 0, y: 0, panX: 0, panY: 0 };
-  private pointerDownPos = { x: 0, y: 0 };
-  private didDragPan = false;
+  private pointerDown = false;
+  private pointerMoved = false;
+  private dragStartX = 0;
+  private dragStartScroll = 0;
+  private lastDragX = 0;
+  private lastDragTime = 0;
+  private wheelSnapTimer = 0;
 
   private raycaster = new THREE.Raycaster();
   private clock = new THREE.Clock();
   private rafId = 0;
   private callbacks: SceneCallbacks;
-  private currentLayouts: ShelfBayLayout[] = [];
   private disposed = false;
 
   constructor(container: HTMLElement, callbacks: SceneCallbacks) {
@@ -159,11 +144,14 @@ export class LibraryScene {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.domElement.style.touchAction = 'none';
     container.appendChild(this.renderer.domElement);
 
+    this.floorGroup.name = 'studio-shadow-floor';
     this.scoreGroup.name = 'score-books-group';
     this.historyGroup.name = 'history-books-group';
     this.historyGroup.visible = false;
+    this.scene.add(this.floorGroup);
     this.scene.add(this.scoreGroup);
     this.scene.add(this.historyGroup);
   }
@@ -173,13 +161,12 @@ export class LibraryScene {
   }
 
   public async init(
-    layouts: ShelfBayLayout[],
+    _layouts: ShelfBayLayout[],
     favorites: Set<string>,
     lang: 0 | 1,
     quality: QualityPreset,
     onProgress?: (pct: number, label: string) => void
   ): Promise<void> {
-    this.currentLayouts = layouts;
     this.favorites = new Set(favorites);
     this.lang = lang;
     this.quality = quality;
@@ -188,13 +175,10 @@ export class LibraryScene {
     this.pbr = await loadPbrLibrary(this.renderer, (pct, msg) => onProgress?.(Math.round(pct * 0.65), msg));
     const tPbr = performance.now();
 
-    onProgress?.(72, '建造嵌入式胡桃木书墙与拉丝黄铜时代铭牌...');
-    this.bookcase = buildBookcase(this.pbr, lang);
-    this.scene.add(this.bookcase.group);
-
-    onProgress?.(78, '搭建午后窗棂 4K 软阴影、N8AO 与 ACES 电影光影管线...');
+    onProgress?.(74, '搭建午后窗棂 4K 软阴影、N8AO 与 ACES 电影光影管线...');
     this.lighting = createLibraryLighting(this.scene, this.pbr);
     this.lighting.setQuality(quality);
+    this.buildSeamlessShadowFloor();
 
     const w = this.container.clientWidth || window.innerWidth;
     const h = this.container.clientHeight || window.innerHeight;
@@ -221,8 +205,17 @@ export class LibraryScene {
     this.scoreSpecs = scoreSpecs;
     this.historySpecs = historySpecs;
 
-    this.buildAllScoreBooks(layouts);
-    this.applyScoreLayouts(layouts, true);
+    this.buildAllScoreBooks();
+
+    // Start centered on Mozart (or index 0 fallback)
+    const mozartIdx = books.findIndex((b) => b.id === 'mozart');
+    const startIdx = mozartIdx >= 0 ? mozartIdx : 0;
+    this.scrollState.scores = { pos: startIdx, target: startIdx, vel: 0, activeIndex: startIdx };
+    if (this.scoreNodes[startIdx]) {
+      this.scoreNodes[startIdx].focusBlend = 1;
+      this.scoreNodes[startIdx].assembly.upgradeCoverToHero();
+    }
+
     const tBooks = performance.now();
 
     this.computeShelfOverviewCamera();
@@ -231,31 +224,82 @@ export class LibraryScene {
     this.camera.position.copy(this.camPos);
     this.camera.lookAt(this.camLook);
 
+    this.layoutCarouselBooks(1);
     this.bindEvents();
     this.post.render(0.016);
     const tRender = performance.now();
     document.documentElement.dataset.loadTiming = `pbr=${Math.round(tPbr - t0)}ms stage=${Math.round(tStage - tPbr)}ms books=${Math.round(tBooks - tStage)}ms render1=${Math.round(tRender - tBooks)}ms initTotal=${Math.round(tRender - t0)}ms pageTotal=${Math.round(tRender)}ms`;
     onProgress?.(100, '书房就绪');
+
+    if (this.scoreNodes[startIdx]) {
+      this.callbacks.onFocusBook?.(this.scoreNodes[startIdx].item);
+    }
+
     this.startLoop();
 
-    // Defer building the 38 hidden History PPT books silently until after initial paint is smooth
+    // Silently build History PPT volumes after first paint
     window.setTimeout(() => {
       if (!this.disposed && !this.historyBooksBuilt) {
         this.ensureHistoryBooksBuilt();
       }
-    }, 1800);
+    }, 1500);
+  }
+
+  /**
+   * Seamless bookcase-free shadow catcher + subtle warm studio spotlight pool beneath the standing books,
+   * fading completely into the warm #190c06 background at its edges (ZERO shelf/cabinet geometry!).
+   */
+  private buildSeamlessShadowFloor(): void {
+    const glowCanvas = document.createElement('canvas');
+    glowCanvas.width = 512;
+    glowCanvas.height = 512;
+    const ctx = glowCanvas.getContext('2d')!;
+    const grad = ctx.createRadialGradient(256, 256, 12, 256, 256, 250);
+    grad.addColorStop(0, 'rgba(66, 36, 18, 0.52)');
+    grad.addColorStop(0.45, 'rgba(42, 22, 11, 0.28)');
+    grad.addColorStop(0.82, 'rgba(25, 12, 6, 0.08)');
+    grad.addColorStop(1, 'rgba(25, 12, 6, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 512, 512);
+
+    const glowTex = new THREE.CanvasTexture(glowCanvas);
+    glowTex.colorSpace = THREE.SRGBColorSpace;
+    const poolGeo = new THREE.PlaneGeometry(5.6, 1.8);
+    poolGeo.rotateX(-Math.PI / 2);
+    const poolMat = new THREE.MeshBasicMaterial({
+      map: glowTex,
+      transparent: true,
+      depthWrite: false,
+    });
+    const poolMesh = new THREE.Mesh(poolGeo, poolMat);
+    poolMesh.position.set(0, -0.001, 0.04);
+
+    const shadowGeo = new THREE.PlaneGeometry(9.0, 3.2);
+    shadowGeo.rotateX(-Math.PI / 2);
+    const shadowMat = new THREE.ShadowMaterial({ opacity: 0.46 });
+    const shadowMesh = new THREE.Mesh(shadowGeo, shadowMat);
+    shadowMesh.position.set(0, 0.0002, 0.04);
+    shadowMesh.receiveShadow = true;
+
+    this.floorGroup.add(poolMesh, shadowMesh);
+    this.floorDisposables.push(glowTex, poolGeo, poolMat, shadowGeo, shadowMat);
   }
 
   private ensureHistoryBooksBuilt(): void {
     if (this.historyBooksBuilt) return;
     this.historyBooksBuilt = true;
     this.buildAllHistoryBooks();
-    this.applyHistoryLayout(true);
+    if (this.historyNodes[0]) {
+      this.historyNodes[0].focusBlend = 1;
+      this.historyNodes[0].assembly.upgradeCoverToHero();
+    }
+    if (this.activeShelfMode === 'history') {
+      this.layoutCarouselBooks(1);
+    }
   }
 
-  private buildAllScoreBooks(layouts: ShelfBayLayout[]) {
-    const faceSet = new Set(layouts.map((g) => g.face).filter(Boolean));
-    const flatSet = new Set(layouts.flatMap((g) => g.stack));
+  private buildAllScoreBooks(): void {
+    this.scoreNodes = [];
     for (const book of books) {
       const spec = this.scoreSpecs.get(book.id)!;
       const asm = buildBookAssembly(
@@ -264,15 +308,28 @@ export class LibraryScene {
         this.pbr,
         this.lang,
         this.favorites.has(favKey(book)),
-        faceSet.has(book.id),
-        flatSet.has(book.id)
+        false,
+        false
       );
+      asm.setEaselVisible(false);
+      asm.setSpineOrientation(false);
       this.scoreBooks.set(book.id, asm);
       this.scoreGroup.add(asm.group);
+      this.scoreNodes.push({
+        id: book.id,
+        era: book.era,
+        isLesson: false,
+        item: book,
+        spec,
+        assembly: asm,
+        focusBlend: 0,
+        hoverLift: 0,
+      });
     }
   }
 
-  private buildAllHistoryBooks() {
+  private buildAllHistoryBooks(): void {
+    this.historyNodes = [];
     for (const lesson of lessons) {
       const spec = this.historySpecs.get(lesson.id)!;
       const asm = buildBookAssembly(
@@ -284,63 +341,47 @@ export class LibraryScene {
         false,
         false
       );
+      asm.setEaselVisible(false);
+      asm.setSpineOrientation(false);
       this.historyBooks.set(lesson.id, asm);
       this.historyGroup.add(asm.group);
+      this.historyNodes.push({
+        id: lesson.id,
+        era: lesson.era,
+        isLesson: true,
+        item: lesson,
+        spec,
+        assembly: asm,
+        focusBlend: 0,
+        hoverLift: 0,
+      });
     }
   }
 
-  public applyScoreLayouts(layouts: ShelfBayLayout[], instant = false) {
-    this.currentLayouts = layouts;
-    for (let era = 0; era < 6; era++) {
-      const placements = computeBayPlacement(era, layouts[era], this.scoreSpecs);
-      this.bayPlacements[era] = placements;
-      this.assignPlacements(placements, this.scoreBooks, instant);
-    }
+  // Kept as no-op signature compatibility with app.ts
+  public applyScoreLayouts(_layouts: ShelfBayLayout[], _instant = false): void {}
+
+  private getActiveNodes(): CarouselNode[] {
+    return this.activeShelfMode === 'scores' ? this.scoreNodes : this.historyNodes;
   }
 
-  private applyHistoryLayout(instant = false) {
-    for (let era = 0; era < 6; era++) {
-      const eraLessons = lessons.filter((l) => l.era === era).map((l) => l.id);
-      const placements = computeHistoryBayPlacement(era, eraLessons, this.historySpecs);
-      this.assignPlacements(placements, this.historyBooks, instant);
-    }
+  private getActiveScroll() {
+    return this.scrollState[this.activeShelfMode];
   }
 
-  private assignPlacements(
-    placements: PlacedBookTransform[],
-    map: Map<string, BookAssembly>,
-    instant: boolean
-  ) {
-    for (const p of placements) {
-      const asm = map.get(p.id);
-      if (!asm) continue;
-      asm.setEaselVisible(p.pose === 'face');
-      asm.setSpineOrientation(p.pose === 'flat');
-      if (p.pose === 'face') asm.upgradeCoverToHero();
+  private wrapMod(v: number, n: number): number {
+    return ((v % n) + n) % n;
+  }
 
-      const pos = new THREE.Vector3(...p.position);
-      const euler = new THREE.Euler(p.rotation[0], p.rotation[1], p.rotation[2], 'XYZ');
-      const quat = new THREE.Quaternion().setFromEuler(euler);
-
-      const state: AnimState = {
-        targetPos: pos.clone(),
-        targetQuat: quat.clone(),
-        basePos: pos.clone(),
-        baseQuat: quat.clone(),
-        pose: p.pose,
-        era: p.era,
-      };
-      this.animMap.set(asm.group.name, state);
-
-      if (instant) {
-        asm.group.position.copy(pos);
-        asm.group.quaternion.copy(quat);
-      }
-    }
+  private shortestDelta(index: number, center: number, n: number): number {
+    let d = index - center;
+    const half = n * 0.5;
+    while (d > half) d -= n;
+    while (d < -half) d += n;
+    return d;
   }
 
   public computeShelfOverviewCamera(): void {
-    const { totalW, totalH } = getBookcaseTotalSize();
     const w = this.container.clientWidth || window.innerWidth;
     const h = this.container.clientHeight || window.innerHeight;
     const aspect = w / Math.max(1, h);
@@ -348,45 +389,53 @@ export class LibraryScene {
 
     const mastEl = document.querySelector<HTMLElement>('.mast');
     const timelineEl = document.querySelector<HTMLElement>('.timeline');
-    const topChrome = mastEl ? mastEl.getBoundingClientRect().height || 84 : 84;
+    const topChrome = mastEl ? mastEl.getBoundingClientRect().height || 66 : 66;
     const botChrome =
-      timelineEl && !timelineEl.hidden ? timelineEl.getBoundingClientRect().height || 112 : 112;
-    const visibleFracH = Math.max(0.55, (h - topChrome - botChrome) / Math.max(1, h));
-    const centerBiasY = ((botChrome - topChrome) / 2 / Math.max(1, h)) * totalH * 1.15;
+      timelineEl && !timelineEl.hidden ? timelineEl.getBoundingClientRect().height || 92 : 92;
+    const visibleFracH = Math.max(0.58, (h - topChrome - botChrome) / Math.max(1, h));
 
-    const distH = (totalH * 0.505) / (Math.tan(vFov / 2) * visibleFracH);
-    const distW = (totalW * 0.498) / (Math.tan(vFov / 2) * aspect);
-    const baseDist = Math.max(distH, distW) + BOOKCASE_METRICS.bayD * 0.48;
+    // Close-up framing: standing books (~0.29–0.34 m tall) fill ~66% of the clear stage cleanly!
+    const desiredVisibleH = (aspect < 1.25 ? 0.54 : 0.455) / visibleFracH;
+    const camZ = (desiredVisibleH * 0.5) / Math.tan(vFov * 0.5) + 0.14;
+    const chromeShiftY = ((botChrome - topChrome) / Math.max(1, h)) * desiredVisibleH * 0.32;
+    const lookY = 0.152 - chromeShiftY;
 
-    if (this.focusedEra !== null) {
-      const bay = getBayOrigin(this.focusedEra);
-      const bayDistW = (BOOKCASE_METRICS.bayW * 0.53) / (Math.tan(vFov / 2) * aspect);
-      const bayDistH = (BOOKCASE_METRICS.bayH * 0.60) / (Math.tan(vFov / 2) * visibleFracH);
-      const bayDist = Math.max(bayDistW, bayDistH, 1.32) + BOOKCASE_METRICS.bayD * 0.45;
-      const focusY = bay.floorY + BOOKCASE_METRICS.bayH * 0.48 - centerBiasY * 0.25;
-      this.camTargetPos.set(
-        bay.cx + this.userPan.x * 0.35,
-        focusY + this.userPan.y * 0.25,
-        THREE.MathUtils.clamp(bayDist + this.userZoomOffset, 0.85, 3.2)
-      );
-      this.camTargetLook.set(
-        bay.cx + this.userPan.x * 0.30,
-        focusY + this.userPan.y * 0.22,
-        0.04
-      );
-    } else {
-      const z = THREE.MathUtils.clamp(baseDist + this.userZoomOffset, 1.15, 4.8);
-      this.camTargetPos.set(this.userPan.x, -centerBiasY + this.userPan.y, z);
-      this.camTargetLook.set(this.userPan.x * 0.85, -centerBiasY + this.userPan.y * 0.85, 0);
-    }
+    this.camTargetPos.set(0, lookY + 0.042, camZ);
+    this.camTargetLook.set(0, lookY, 0.02);
   }
 
-  private startCameraTransition(durationSec = 0.55): void {
-    this.camTransition.active = true;
-    this.camTransition.elapsed = 0;
-    this.camTransition.duration = durationSec;
-    this.camTransition.startPos.copy(this.camPos);
-    this.camTransition.startLook.copy(this.camLook);
+  public getFocusedItem(): BookRecord | LessonRecord | null {
+    const nodes = this.getActiveNodes();
+    const st = this.getActiveScroll();
+    return nodes[st.activeIndex]?.item ?? null;
+  }
+
+  public stepCarousel(delta: number): void {
+    this.stopCyclesRefine();
+    const st = this.getActiveScroll();
+    st.target = Math.round(st.target) + delta;
+    st.vel = 0;
+  }
+
+  public scrollToIndex(idx: number, instant = false): void {
+    const nodes = this.getActiveNodes();
+    const n = nodes.length;
+    if (!n) return;
+    this.stopCyclesRefine();
+    const st = this.getActiveScroll();
+    const targetMod = this.wrapMod(idx, n);
+    if (instant) {
+      st.pos = targetMod;
+      st.target = targetMod;
+      st.vel = 0;
+      return;
+    }
+    const curMod = this.wrapMod(st.target, n);
+    let delta = targetMod - curMod;
+    if (delta > n * 0.5) delta -= n;
+    if (delta < -n * 0.5) delta += n;
+    st.target += delta;
+    st.vel = 0;
   }
 
   public setModalPaused(paused: boolean): void {
@@ -394,18 +443,16 @@ export class LibraryScene {
     if (paused) {
       this.stopCyclesRefine();
       this.hoveredId = null;
-      this.dragBook = null;
-      this.isPanning = false;
+      this.pointerDown = false;
       this.callbacks.onHoverBook(null, 0, 0);
     } else {
-      // Reset delta clock so returning from paused reading never produces a huge dt jump!
       this.clock.getDelta();
     }
   }
 
   /**
-   * Captures the exact 3D world-space camera & clicked book transform so the unified foreground
-   * ConicalBookReader spawns on top of the exact shelf book pixel with ZERO swap or jump!
+   * Captures the exact 3D world-space camera & clicked book transform so ConicalBookReader
+   * lifts THIS EXACT hardcover book straight off the single row with ZERO jump!
    */
   public getBookWorldLaunchPose(bookId: string, isLessonBook: boolean): BookLaunchPose | null {
     if (isLessonBook) this.ensureHistoryBooksBuilt();
@@ -413,6 +460,22 @@ export class LibraryScene {
     const asm = map.get(bookId);
     if (!asm) return null;
 
+    // If opened from Search/Bookmarks while off-screen in the infinite row, snap it into center focus first!
+    if (!asm.group.visible) {
+      const targetMode: 'scores' | 'history' = isLessonBook ? 'history' : 'scores';
+      if (this.activeShelfMode !== targetMode) {
+        this.setShelfMode(targetMode);
+      }
+      this.focusBook(bookId, true);
+      const nodes = this.getActiveNodes();
+      const idx = nodes.findIndex((n) => n.id === bookId);
+      if (idx >= 0) {
+        nodes[idx].focusBlend = 1;
+      }
+      this.layoutCarouselBooks(1);
+    }
+
+    asm.upgradeCoverToHero();
     this.camera.updateMatrixWorld();
     asm.group.updateWorldMatrix(true, false);
 
@@ -427,10 +490,6 @@ export class LibraryScene {
     };
   }
 
-  /**
-   * Hides the clicked shelf book (and immediately renders 1 clean frame!) so the blurred
-   * background walnut shelf shows the authentic EMPTY SLOT instead of a frozen duplicate book!
-   */
   public setShelfBookTaken(bookId: string | null, isLessonBook = false): void {
     if (this.hiddenReadingBook) {
       this.hiddenReadingBook.group.visible = true;
@@ -445,28 +504,20 @@ export class LibraryScene {
         this.hiddenReadingBook = asm;
       }
     }
-    // Render one clean frame right now so the empty shelf gap (or restored book) updates immediately!
     this.post.render(0.016);
   }
 
   public focusEra(era: number | null): void {
-    this.stopCyclesRefine();
-    this.focusedEra = era;
-    this.userPan.set(0, 0);
-    this.userZoomOffset = 0;
-    if (era !== null) this.bookcase.setActiveEraPlaque(era);
-    this.computeShelfOverviewCamera();
-    this.startCameraTransition(0.55);
+    if (era === null) return;
+    const nodes = this.getActiveNodes();
+    const idx = nodes.findIndex((n) => n.era === era);
+    if (idx >= 0) this.scrollToIndex(idx);
   }
 
-  public focusBook(bookId: string): void {
-    const book = bookById.get(bookId);
-    if (!book) return;
-    this.bookcase.setActiveEraPlaque(book.era);
-    this.hoveredId = bookId;
-    if (this.focusedEra !== null && this.focusedEra !== book.era) {
-      this.focusEra(book.era);
-    }
+  public focusBook(bookId: string, instant = false): void {
+    const nodes = this.getActiveNodes();
+    const idx = nodes.findIndex((n) => n.id === bookId);
+    if (idx >= 0) this.scrollToIndex(idx, instant);
   }
 
   public setShelfMode(mode: 'scores' | 'history'): void {
@@ -477,13 +528,12 @@ export class LibraryScene {
     this.historyGroup.visible = mode === 'history';
     this.hoveredId = null;
     this.callbacks.onHoverBook(null, 0, 0);
+    this.layoutCarouselBooks(1);
+    const focused = this.getFocusedItem();
+    if (focused) this.callbacks.onFocusBook?.(focused);
   }
 
-  public setEditing(editing: boolean, selectedId = ''): void {
-    this.editing = editing;
-    this.selectedEditId = selectedId;
-    if (editing) this.stopCyclesRefine();
-  }
+  public setEditing(_editing: boolean, _selectedId = ''): void {}
 
   public setFavorites(favs: Set<string>): void {
     this.favorites = new Set(favs);
@@ -530,62 +580,174 @@ export class LibraryScene {
 
   public rebuildLanguageTextures(lang: 0 | 1): void {
     this.lang = lang;
-    this.bookcase.updatePlaqueLabels(lang);
 
-    const faceSet = new Set(this.currentLayouts.map((g) => g.face).filter(Boolean));
-    const flatSet = new Set(this.currentLayouts.flatMap((g) => g.stack));
-    for (const [id, asm] of this.scoreBooks) {
-      this.scoreGroup.remove(asm.group);
-      asm.dispose();
-      const book = bookById.get(id)!;
-      const spec = this.scoreSpecs.get(id)!;
+    for (const node of this.scoreNodes) {
+      this.scoreGroup.remove(node.assembly.group);
+      node.assembly.dispose();
+      const book = bookById.get(node.id)!;
       const fresh = buildBookAssembly(
         book,
-        spec,
+        node.spec,
         this.pbr,
         lang,
-        this.favorites.has(id),
-        faceSet.has(id),
-        flatSet.has(id)
+        this.favorites.has(node.id),
+        node.focusBlend > 0.3,
+        false
       );
-      this.scoreBooks.set(id, fresh);
+      fresh.setEaselVisible(false);
+      fresh.setSpineOrientation(false);
+      node.assembly = fresh;
+      this.scoreBooks.set(node.id, fresh);
       this.scoreGroup.add(fresh.group);
     }
-    this.applyScoreLayouts(this.currentLayouts, true);
 
     if (this.historyBooksBuilt) {
-      for (const [id, asm] of this.historyBooks) {
-        this.historyGroup.remove(asm.group);
-        asm.dispose();
-        const lesson = lessonById.get(id)!;
-        const spec = this.historySpecs.get(id)!;
-        const fresh = buildBookAssembly(lesson, spec, this.pbr, lang, this.favorites.has('l' + id), false, false);
-        this.historyBooks.set(id, fresh);
+      for (const node of this.historyNodes) {
+        this.historyGroup.remove(node.assembly.group);
+        node.assembly.dispose();
+        const lesson = lessonById.get(node.id)!;
+        const fresh = buildBookAssembly(
+          lesson,
+          node.spec,
+          this.pbr,
+          lang,
+          this.favorites.has('l' + node.id),
+          node.focusBlend > 0.3,
+          false
+        );
+        fresh.setEaselVisible(false);
+        fresh.setSpineOrientation(false);
+        node.assembly = fresh;
+        this.historyBooks.set(node.id, fresh);
         this.historyGroup.add(fresh.group);
       }
-      this.applyHistoryLayout(true);
+    }
+
+    this.layoutCarouselBooks(1);
+  }
+
+  private layoutCarouselBooks(dt: number): void {
+    const nodes = this.getActiveNodes();
+    const n = nodes.length;
+    if (!n) return;
+
+    const st = this.getActiveScroll();
+    const smoothPos = dt >= 1 ? 1 : 1 - Math.exp(-dt * 10.5);
+    const smoothFocus = dt >= 1 ? 1 : 1 - Math.exp(-dt * 9.0);
+
+    // Smooth inertia coasting after drag release, then crisp snap onto nearest book
+    if (!this.pointerDown) {
+      if (Math.abs(st.vel) > 0.02) {
+        st.target += st.vel * dt;
+        st.vel *= Math.exp(-dt * 5.2);
+        if (Math.abs(st.vel) <= 0.08) {
+          st.target = Math.round(st.target);
+          st.vel = 0;
+        }
+      }
+    }
+    st.pos += (st.target - st.pos) * smoothPos;
+
+    const centerMod = this.wrapMod(st.pos, n);
+    const nearestIdx = this.wrapMod(Math.round(st.pos), n);
+
+    if (nearestIdx !== st.activeIndex) {
+      st.activeIndex = nearestIdx;
+      const focusedNode = nodes[nearestIdx];
+      if (focusedNode) {
+        focusedNode.assembly.upgradeCoverToHero();
+        this.callbacks.onFocusBook?.(focusedNode.item);
+      }
+    }
+
+    // Upgrade hero cover textures lazily for focused book and immediate neighbors
+    nodes[nearestIdx]?.assembly.upgradeCoverToHero();
+    nodes[this.wrapMod(nearestIdx - 1, n)]?.assembly.upgradeCoverToHero();
+    nodes[this.wrapMod(nearestIdx + 1, n)]?.assembly.upgradeCoverToHero();
+
+    const speedFrac = THREE.MathUtils.clamp(Math.abs(st.target - st.pos) * 0.85, 0, 1);
+    for (let i = 0; i < n; i++) {
+      const node = nodes[i];
+      const d = Math.abs(this.shortestDelta(i, centerMod, n));
+      const wantFocus = d < 0.42 ? (1 - d / 0.42) * (1 - speedFrac * 0.55) : 0;
+      node.focusBlend += (wantFocus - node.focusBlend) * smoothFocus;
+
+      const wantHover = !this.pointerDown && this.hoveredId === node.id && node.focusBlend < 0.5 ? 1 : 0;
+      node.hoverLift += (wantHover - node.hoverLift) * smoothFocus;
+    }
+
+    // Walk outward left & right from center book so varied real thicknesses NEVER overlap!
+    const visibleHalfWindow = Math.min(18, Math.floor((n - 1) / 2));
+    const xPositions = new Float32Array(n);
+    const visibleFlags = new Uint8Array(n);
+
+    const effectiveWidth = (idx: number) => {
+      const node = nodes[idx];
+      const spineW = node.spec.thickness;
+      const coverW = node.spec.depth + 0.036;
+      return THREE.MathUtils.lerp(spineW, coverW, node.focusBlend);
+    };
+
+    const centerIdx = nearestIdx;
+    const fracOffset = this.shortestDelta(centerIdx, centerMod, n);
+    const centerW = effectiveWidth(centerIdx);
+    xPositions[centerIdx] = fracOffset * (centerW + BOOK_GAP);
+    visibleFlags[centerIdx] = 1;
+
+    // Walk right (+1 .. +visibleHalfWindow)
+    let cursorRight = xPositions[centerIdx] + centerW * 0.5;
+    for (let step = 1; step <= visibleHalfWindow; step++) {
+      const idx = this.wrapMod(centerIdx + step, n);
+      const w = effectiveWidth(idx);
+      xPositions[idx] = cursorRight + BOOK_GAP + w * 0.5;
+      cursorRight = xPositions[idx] + w * 0.5;
+      visibleFlags[idx] = 1;
+    }
+
+    // Walk left (-1 .. -visibleHalfWindow)
+    let cursorLeft = xPositions[centerIdx] - centerW * 0.5;
+    for (let step = 1; step <= visibleHalfWindow; step++) {
+      const idx = this.wrapMod(centerIdx - step, n);
+      const w = effectiveWidth(idx);
+      xPositions[idx] = cursorLeft - BOOK_GAP - w * 0.5;
+      cursorLeft = xPositions[idx] - w * 0.5;
+      visibleFlags[idx] = 1;
+    }
+
+    for (let i = 0; i < n; i++) {
+      const node = nodes[i];
+      const isVis = visibleFlags[i] === 1 && node.assembly !== this.hiddenReadingBook;
+      node.assembly.group.visible = isVis;
+      if (!isVis) continue;
+
+      const fb = node.focusBlend;
+      const easeFb = fb * fb * (3 - 2 * fb);
+      const hl = node.hoverLift;
+
+      // Focused book pulls gently forward & pivots -90° (+0.10 rad gleam) to show its vivid hero cover!
+      const zPull = easeFb * 0.088 + hl * 0.030;
+      const yLift = easeFb * 0.006 + hl * 0.005;
+      const rotY = -easeFb * (Math.PI * 0.5 - 0.10);
+
+      node.assembly.group.position.set(xPositions[i], yLift, zPull);
+      node.assembly.group.rotation.set(0, rotY, 0);
     }
   }
 
-  private getRaycastHit(clientX: number, clientY: number): { bookId?: string; isLesson?: boolean; eraPlaque?: number } | null {
+  private getRaycastHit(clientX: number, clientY: number): { bookId: string; isLesson: boolean } | null {
     const rect = this.renderer.domElement.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
     const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
     const ny = -((clientY - rect.top) / rect.height) * 2 + 1;
     this.raycaster.setFromCamera(new THREE.Vector2(nx, ny), this.camera);
 
-    const targets: THREE.Object3D[] = [
-      this.activeShelfMode === 'scores' ? this.scoreGroup : this.historyGroup,
-      ...this.bookcase.plaqueMeshes,
-    ];
-    const hits = this.raycaster.intersectObjects(targets, true);
+    const target = this.activeShelfMode === 'scores' ? this.scoreGroup : this.historyGroup;
+    const hits = this.raycaster.intersectObjects(target.children, true);
     for (const h of hits) {
       let cur: THREE.Object3D | null = h.object;
       while (cur) {
         if (cur.userData?.bookId) {
-          return { bookId: cur.userData.bookId, isLesson: cur.userData.isLesson };
-        }
-        if (typeof cur.userData?.eraPlaque === 'number') {
-          return { eraPlaque: cur.userData.eraPlaque };
+          return { bookId: cur.userData.bookId, isLesson: Boolean(cur.userData.isLesson) };
         }
         cur = cur.parent;
       }
@@ -596,87 +758,64 @@ export class LibraryScene {
   private bindEvents(): void {
     const dom = this.renderer.domElement;
 
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.button !== 0 || this.modalPaused || this.hiddenReadingBook) return;
+      this.pointerDown = true;
+      this.pointerMoved = false;
+      this.dragStartX = e.clientX;
+      this.lastDragX = e.clientX;
+      this.lastDragTime = performance.now();
+      const st = this.getActiveScroll();
+      this.dragStartScroll = st.target;
+      st.vel = 0;
+      dom.style.cursor = 'grabbing';
+      try {
+        dom.setPointerCapture(e.pointerId);
+      } catch {
+        // ignore
+      }
+    };
+
     const onPointerMove = (e: PointerEvent) => {
       if (this.modalPaused || this.hiddenReadingBook) return;
 
       const rect = dom.getBoundingClientRect();
       this.pointerNdc.set(
-        ((e.clientX - rect.left) / rect.width) * 2 - 1,
-        -((e.clientY - rect.top) / rect.height) * 2 + 1
+        ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1,
+        -((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 + 1
       );
 
-      if (this.dragBook) {
-        const dx = e.clientX - this.dragBook.startClientX;
-        const dy = e.clientY - this.dragBook.startClientY;
-        if (!this.dragBook.active && Math.hypot(dx, dy) > 8) {
-          this.dragBook.active = true;
+      if (this.pointerDown) {
+        const dx = e.clientX - this.dragStartX;
+        if (!this.pointerMoved && Math.abs(dx) > 6) {
+          this.pointerMoved = true;
           this.stopCyclesRefine();
           this.callbacks.onHoverBook(null, 0, 0);
-          this.callbacks.onBookHoverSound();
         }
-        if (this.dragBook.active) {
-          dom.style.cursor = 'grabbing';
-          this.raycaster.setFromCamera(this.pointerNdc, this.camera);
-          if (this.raycaster.ray.intersectPlane(this.dragPlane, this.dragHitPoint)) {
-            const bay = getBayOrigin(this.dragBook.era);
-            const halfSpan = BOOKCASE_METRICS.bayW / 2 - 0.045;
-            const clampedX = THREE.MathUtils.clamp(this.dragHitPoint.x, bay.cx - halfSpan, bay.cx + halfSpan);
-            this.dragBook.tiltVel = clampedX - this.dragBook.prevWorldX;
-            this.dragBook.prevWorldX = clampedX;
-            this.dragBook.worldX = clampedX;
-
-            const era = this.dragBook.era;
-            const res = computeSameEraDragReorder(
-              this.currentLayouts[era],
-              this.bayPlacements[era],
-              this.dragBook.id,
-              clampedX
-            );
-            if (res.changed) {
-              this.currentLayouts[era] = res.nextLayout;
-              const nextPlacements = computeBayPlacement(era, res.nextLayout, this.scoreSpecs);
-              this.bayPlacements[era] = nextPlacements;
-              this.assignPlacements(nextPlacements, this.scoreBooks, false);
-              this.dragBook.changed = true;
-              this.callbacks.onBookHoverSound();
-            }
-          }
+        if (this.pointerMoved) {
+          const st = this.getActiveScroll();
+          const pxPerBook = Math.max(46, (this.container.clientWidth || 1280) / 14);
+          st.target = this.dragStartScroll - dx / pxPerBook;
+          const now = performance.now();
+          const dtMs = Math.max(8, now - this.lastDragTime);
+          st.vel = -((e.clientX - this.lastDragX) / pxPerBook) / (dtMs / 1000);
+          this.lastDragX = e.clientX;
+          this.lastDragTime = now;
         }
-        return;
-      }
-
-      if (this.isPanning) {
-        const dx = e.clientX - this.panStart.x;
-        const dy = e.clientY - this.panStart.y;
-        if (Math.hypot(dx, dy) > 5) {
-          this.didDragPan = true;
-          this.stopCyclesRefine();
-        }
-        const panScale = 0.0022 * Math.max(0.6, this.camPos.z / 2.2);
-        this.userPan.set(
-          THREE.MathUtils.clamp(this.panStart.panX - dx * panScale, -1.25, 1.25),
-          THREE.MathUtils.clamp(this.panStart.panY + dy * panScale, -0.75, 0.75)
-        );
-        this.computeShelfOverviewCamera();
-        dom.style.cursor = 'grabbing';
         return;
       }
 
       const hit = this.getRaycastHit(e.clientX, e.clientY);
       if (hit?.bookId) {
-        dom.style.cursor = this.editing ? 'grab' : 'pointer';
+        dom.style.cursor = 'pointer';
         if (this.hoveredId !== hit.bookId) {
           this.hoveredId = hit.bookId;
           this.callbacks.onBookHoverSound();
         }
         const rec = hit.isLesson ? lessonById.get(hit.bookId) : bookById.get(hit.bookId);
         this.callbacks.onHoverBook(rec || null, e.clientX, e.clientY);
-      } else if (typeof hit?.eraPlaque === 'number') {
-        dom.style.cursor = 'pointer';
-        this.hoveredId = null;
-        this.callbacks.onHoverBook(null, 0, 0);
       } else {
-        dom.style.cursor = 'default';
+        dom.style.cursor = 'grab';
         if (this.hoveredId !== null) {
           this.hoveredId = null;
           this.callbacks.onHoverBook(null, 0, 0);
@@ -684,77 +823,53 @@ export class LibraryScene {
       }
     };
 
-    const onPointerDown = (e: PointerEvent) => {
-      if (e.button !== 0 || this.modalPaused || this.hiddenReadingBook) return;
-      this.pointerDownPos = { x: e.clientX, y: e.clientY };
-      this.didDragPan = false;
-
-      const hit = this.getRaycastHit(e.clientX, e.clientY);
-      if (hit?.bookId && !hit.isLesson && this.activeShelfMode === 'scores') {
-        const book = bookById.get(hit.bookId);
-        const asm = this.scoreBooks.get(hit.bookId);
-        if (book && asm) {
-          this.dragBook = {
-            id: book.id,
-            era: book.era,
-            active: false,
-            startClientX: e.clientX,
-            startClientY: e.clientY,
-            worldX: asm.group.position.x,
-            prevWorldX: asm.group.position.x,
-            tiltVel: 0,
-            changed: false,
-          };
-          this.isPanning = false;
-          return;
-        }
+    const finishPointer = (e: PointerEvent) => {
+      if (!this.pointerDown) return;
+      this.pointerDown = false;
+      dom.style.cursor = 'grab';
+      try {
+        dom.releasePointerCapture(e.pointerId);
+      } catch {
+        // ignore
       }
 
-      this.isPanning = true;
-      this.panStart = { x: e.clientX, y: e.clientY, panX: this.userPan.x, panY: this.userPan.y };
-    };
-
-    const onPointerUp = (e: PointerEvent) => {
-      if (this.modalPaused) return;
-
-      if (this.dragBook) {
-        const finished = this.dragBook;
-        this.dragBook = null;
-        dom.style.cursor = 'pointer';
-        if (finished.active) {
-          const placements = computeBayPlacement(finished.era, this.currentLayouts[finished.era], this.scoreSpecs);
-          this.bayPlacements[finished.era] = placements;
-          this.assignPlacements(placements, this.scoreBooks, false);
-          if (finished.changed) {
-            this.callbacks.onLayoutChanged(this.currentLayouts);
+      const st = this.getActiveScroll();
+      if (!this.pointerMoved && e.type === 'pointerup') {
+        const hit = this.getRaycastHit(e.clientX, e.clientY);
+        if (hit?.bookId) {
+          const nodes = this.getActiveNodes();
+          const idx = nodes.findIndex((n) => n.id === hit.bookId);
+          if (idx >= 0) {
+            const node = nodes[idx];
+            if (idx === st.activeIndex && node.focusBlend > 0.60) {
+              // Clicking the centered hero cover -> launch 3D single-book open!
+              this.callbacks.onSelectBook(node.item);
+            } else {
+              // Clicking any side spine -> smoothly glide it into center hero cover view!
+              this.scrollToIndex(idx);
+              this.callbacks.onBookHoverSound();
+            }
           }
-          this.callbacks.onBookCloseSound();
-          return;
         }
-        const rec = bookById.get(finished.id);
-        if (rec) this.callbacks.onSelectBook(rec);
-        return;
-      }
-
-      this.isPanning = false;
-      const dist = Math.hypot(e.clientX - this.pointerDownPos.x, e.clientY - this.pointerDownPos.y);
-      if (this.didDragPan || dist > 6) return;
-
-      const hit = this.getRaycastHit(e.clientX, e.clientY);
-      if (hit?.bookId) {
-        const rec = hit.isLesson ? lessonById.get(hit.bookId) : bookById.get(hit.bookId);
-        if (rec) this.callbacks.onSelectBook(rec);
-      } else if (typeof hit?.eraPlaque === 'number') {
-        this.callbacks.onSelectEraPlaque(hit.eraPlaque);
+      } else if (Math.abs(st.vel) < 0.25) {
+        st.target = Math.round(st.target);
       }
     };
 
     const onWheel = (e: WheelEvent) => {
-      if (this.modalPaused) return;
+      if (this.modalPaused || this.hiddenReadingBook) return;
       e.preventDefault();
       this.stopCyclesRefine();
-      this.userZoomOffset = THREE.MathUtils.clamp(this.userZoomOffset + e.deltaY * 0.0014, -1.65, 1.15);
-      this.computeShelfOverviewCamera();
+      const st = this.getActiveScroll();
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      st.target += delta * 0.0042;
+      st.vel = 0;
+      window.clearTimeout(this.wheelSnapTimer);
+      this.wheelSnapTimer = window.setTimeout(() => {
+        if (!this.pointerDown) {
+          st.target = Math.round(st.target);
+        }
+      }, 160);
     };
 
     const onResize = () => {
@@ -767,9 +882,10 @@ export class LibraryScene {
       this.computeShelfOverviewCamera();
     };
 
-    dom.addEventListener('pointermove', onPointerMove);
     dom.addEventListener('pointerdown', onPointerDown);
-    window.addEventListener('pointerup', onPointerUp);
+    dom.addEventListener('pointermove', onPointerMove);
+    dom.addEventListener('pointerup', finishPointer);
+    dom.addEventListener('pointercancel', finishPointer);
     dom.addEventListener('wheel', onWheel, { passive: false });
     window.addEventListener('resize', onResize);
   }
@@ -779,70 +895,25 @@ export class LibraryScene {
       if (this.disposed) return;
       this.rafId = requestAnimationFrame(step);
 
-      // Pause 3D bookcase GPU rendering cleanly while the floating LeafThrough book overlay is open!
       if (this.modalPaused) return;
 
       const dt = Math.min(0.05, this.clock.getDelta());
       const elapsed = this.clock.elapsedTime;
       const smooth = 1 - Math.exp(-dt * 7.5);
-      const bookSmooth = 1 - Math.exp(-dt * 11.5);
 
-      const parallaxX = !this.cyclesRefine.active ? this.pointerNdc.x * 0.042 : 0;
-      const parallaxY = !this.cyclesRefine.active ? this.pointerNdc.y * 0.022 : 0;
+      const parallaxX = !this.cyclesRefine.active ? this.pointerNdc.x * 0.028 : 0;
+      const parallaxY = !this.cyclesRefine.active ? this.pointerNdc.y * 0.014 : 0;
 
       const desiredPos = this.camTargetPos.clone();
       desiredPos.x += parallaxX;
       desiredPos.y += parallaxY;
 
-      if (this.camTransition.active) {
-        this.camTransition.elapsed += dt;
-        const u = Math.min(1, this.camTransition.elapsed / this.camTransition.duration);
-        const eased = 1 - Math.pow(1 - u, 3);
-        this.camPos.lerpVectors(this.camTransition.startPos, desiredPos, eased);
-        this.camLook.lerpVectors(this.camTransition.startLook, this.camTargetLook, eased);
-        if (u >= 1) this.camTransition.active = false;
-      } else {
-        this.camPos.lerp(desiredPos, smooth);
-        this.camLook.lerp(this.camTargetLook, smooth);
-      }
+      this.camPos.lerp(desiredPos, smooth);
+      this.camLook.lerp(this.camTargetLook, smooth);
       this.camera.position.copy(this.camPos);
       this.camera.lookAt(this.camLook);
 
-      const activeMap = this.activeShelfMode === 'scores' ? this.scoreBooks : this.historyBooks;
-      for (const [id, asm] of activeMap) {
-        const st = this.animMap.get(asm.group.name);
-        if (!st) continue;
-
-        const isDragged = Boolean(this.dragBook?.active && this.dragBook.id === id);
-        const isHovered = !this.dragBook?.active && this.hoveredId === id;
-        const isPicked = this.editing && this.selectedEditId === id;
-
-        st.targetPos.copy(st.basePos);
-        st.targetQuat.copy(st.baseQuat);
-
-        if (isDragged && this.dragBook) {
-          const bay = getBayOrigin(this.dragBook.era);
-          st.targetPos.set(this.dragBook.worldX, bay.floorY + 0.022, bay.zFront + 0.088);
-          const carryTilt = THREE.MathUtils.clamp(-this.dragBook.tiltVel * 5.2, -0.15, 0.15);
-          this.dragBook.tiltVel *= 0.82;
-          st.targetQuat.setFromEuler(new THREE.Euler(0.06, 0, carryTilt, 'XYZ'));
-        } else if (isPicked) {
-          st.targetPos.z += 0.062;
-          st.targetPos.y += 0.012;
-        } else if (isHovered) {
-          st.targetPos.z += st.pose === 'face' ? 0.032 : 0.044;
-          st.targetPos.y += st.pose === 'flat' ? 0.004 : 0.005;
-          if (st.pose === 'up') {
-            const slightTip = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.045, 0.02, 0));
-            st.targetQuat.multiply(slightTip);
-          }
-        }
-
-        const lerpAlpha = isDragged ? 1 - Math.exp(-dt * 24) : bookSmooth;
-        asm.group.position.lerp(st.targetPos, lerpAlpha);
-        asm.group.quaternion.slerp(st.targetQuat, lerpAlpha);
-      }
-
+      this.layoutCarouselBooks(dt);
       this.dust.update(elapsed);
 
       if (!this.cyclesRefine.active || this.cyclesRefine.modeLabel !== 'WebGPU Cycles Path Tracing') {
@@ -856,11 +927,12 @@ export class LibraryScene {
   public dispose(): void {
     this.disposed = true;
     cancelAnimationFrame(this.rafId);
+    window.clearTimeout(this.wheelSnapTimer);
     this.cyclesRefine?.dispose();
     this.dust?.dispose();
     this.lighting?.dispose();
     this.post?.dispose();
-    this.bookcase?.dispose();
+    for (const d of this.floorDisposables) d.dispose();
     for (const a of this.scoreBooks.values()) a.dispose();
     for (const a of this.historyBooks.values()) a.dispose();
     this.renderer.dispose();

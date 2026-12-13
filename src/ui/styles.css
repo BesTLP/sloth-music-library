@@ -938,3 +938,54 @@ button {
     display: none;
   }
 }
+
+/* Warm-Brass Edge Arrows for Bookcase-Free Infinite Carousel */
+.carousel-arrows {
+  position: fixed;
+  inset: 0;
+  z-index: 22;
+  pointer-events: none;
+}
+
+.carousel-arrow-btn {
+  position: fixed;
+  top: 49%;
+  transform: translateY(-50%);
+  pointer-events: auto;
+  width: clamp(40px, 3vw, 54px);
+  height: clamp(40px, 3vw, 54px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  background: var(--walnut-glass);
+  border: 1px solid var(--border-gold);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.carousel-arrow-btn svg {
+  width: 48%;
+  height: 48%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.carousel-arrow-btn:hover {
+  color: #fff6dc;
+  background: rgba(54, 30, 14, 0.88);
+  border-color: rgba(235, 208, 150, 0.65);
+  transform: translateY(-50%) scale(1.07);
+}
+
+.carousel-arrow-btn.prev {
+  left: clamp(16px, 2vw, 36px);
+}
+
+.carousel-arrow-btn.next {
+  right: clamp(16px, 2vw, 36px);
+}
